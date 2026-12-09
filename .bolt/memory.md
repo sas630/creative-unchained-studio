@@ -31,9 +31,12 @@
 - Sentence playback uses a "ticket" ref to guard stale `onend`/`onerror` callbacks; only `cancel()` when queue non-empty; ignore false "canceled" errors; auto-retry on browser speech failures.
 - Google voice: single `Audio` instance with `pause()`/`play()`; on HTTP 429/quota failure fall back to device voice from current position. Emotion: Google TTS reads full message internally but speaks only the quoted portion.
 - Prefetch/queue pattern: next chunk generated while one plays; on prefetch failure retry generation immediately (rotating keys) before device fallback.
-- Embedded-preview fallback (Lovable iframe and other browsers with no speech engine): device-voice mode silently fails there, so when no device voice is available the app auto-switches to Google voice (audio file plays in any browser) and notifies ("Este navegador não tem voz própria. Usando a voz do Google."). If no device voice AND no Google key exists, message directs user to register a key in Ajustes.
+- Server-side key scanning must be parallel (batches of ~4 keys concurrently), not sequential: with 30+ exhausted keys a sequential sweep exceeded the 25s request deadline, causing "Google indisponível" even with valid keys later in the pool. Parallel batching guarantees the full pool is swept within the deadline.
+- App-side rotation memory fix: when a key fails mid-chunk, the cycle must shorten so freshly failed/exhausted keys aren't retried on the next chunk.
+- If all keys lack quota, fallback is device voice or a "wait for quota reset (~1 min)" notice; this is an honest communicated limit.
+- Embedded-preview fallback (Lovable iframe and other browsers with no speech engine): device-voice mode silently fails there, so when no device voice is available the app auto-switches to Google voice and notifies ("Este navegador não tem voz própria. Usando a voz do Google."). If no device voice AND no Google key, message directs user to register a key in Ajustes.
 - Madrugada as boolean `midnightMode` forcing dark mode; token overrides under `[data-midnight="true"]` above theme blocks.
-- Test suite at 86 passing; build verified after latest changes.
+- Test suite at 87 passing (incl. parallel-batch pool tests: 40 keys with 25 exhausted finds the valid one; 40 all-exhausted sweeps within deadline); build verified.
 
 ## Open questions & assumptions
 
@@ -41,5 +44,5 @@
 - Fallback chain (pt-BR → any pt → default) means non-Brazilian users may hear different accents; untested across locales.
 - Whether automatic day/night rotation should also toggle midnightMode is undecided.
 - Comfort intensity slider mapping may need tuning; lighter themes (Peach, Café) with comfort on may feel too amber.
-- Whether immediate-retry on prefetch failure handles repeated quota exhaustion in long sessions is untested.
+- Whether parallel-batch scanning holds up under repeated quota exhaustion in long sessions (all keys exhausted) is untested in production.
 - Whether Madrugada should preserve more theme color vs. staying near-black is untested.

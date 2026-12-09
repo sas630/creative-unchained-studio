@@ -67,10 +67,12 @@ export async function handleTtsRequest(
   const failed: number[] = [];
   const headers = () => ({ "X-TTS-Failed-Indices": failed.join(",") });
   const model = TTS_MODEL;
-    for (const keyIndex of order) {
+    type Attempt =
+      | { kind: "audio"; keyIndex: number; wav: Uint8Array }
+      | { kind: "http"; keyIndex: number; status: number }
+      | { kind: "network"; keyIndex: number };
+    async function attempt(keyIndex: number): Promise<Attempt> {
       const key = keys[keyIndex];
-      if (!key) continue;
-      if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });
       try {
         const res = await fetchAudio(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -100,28 +102,46 @@ export async function handleTtsRequest(
           },
         );
         if (!res.ok) {
-          lastError = `${model}: HTTP ${res.status}`;
           if ([401, 403, 429].includes(res.status)) failed.push(keyIndex);
           await res.body?.cancel();
-          if (res.status === 404) break; // mesmo modelo indisponível: não gastar outra chave
-          continue;
+          return { kind: "http", keyIndex, status: res.status };
         }
         const json = (await res.json()) as {
           candidates?: { content?: { parts?: { inlineData?: { data?: string } }[] } }[];
         };
         const b64 = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)
           ?.inlineData?.data;
-        if (!b64) {
-          lastError = `${model}: resposta sem áudio`;
+        if (!b64) return { kind: "http", keyIndex, status: res.status };
+        return { kind: "audio", keyIndex, wav: pcmToWav(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))) };
+      } catch {
+        return { kind: "network", keyIndex };
+      }
+    }
+    // Tente várias chaves EM PARALELO: com dezenas de chaves, a varredura sequencial
+    // não caberia no prazo. Em lote, cabe qualquer quantidade dentro do deadline.
+    const retried = new Set<number>();
+    const pending = [...order];
+    sweep: while (pending.length) {
+      if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });
+      const results = await Promise.all(pending.splice(0, 4).map(attempt));
+      for (const result of results) {
+        if (result.kind === "audio")
+          return new Response(result.wav, { headers: { "Content-Type": "audio/wav", "X-TTS-Key-Index": String(result.keyIndex), ...headers() } });
+        if (result.kind === "http") {
+          lastError = `${model}: HTTP ${result.status}`;
+          // Mesmo modelo indisponível: não gastar as outras chaves.
+          if (result.status === 404) break sweep;
           continue;
         }
-        const wav = pcmToWav(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
-        return new Response(wav, { headers: { "Content-Type": "audio/wav", "X-TTS-Key-Index": String(keyIndex), ...headers() } });
-      } catch {
         if (request.signal.aborted) return new Response("Reprodução cancelada.", { status: 499 });
         if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });
         lastError =
           "A conexão com o serviço de voz falhou ou demorou demais. Tente ouvir novamente.";
+        // Falha de rede pode ser momentânea: cada chave tem direito a uma segunda chance.
+        if (!retried.has(result.keyIndex)) {
+          retried.add(result.keyIndex);
+          pending.push(result.keyIndex);
+        }
       }
     }
   return new Response(lastError, { status: 424, headers: headers() });
