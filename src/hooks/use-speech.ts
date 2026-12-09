@@ -67,8 +67,11 @@ export function useSpeech(keys: string, options: VoiceOptions) {
 
     function pickDeviceVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
       const all = synth.getVoices();
+      if (!all.length) return null;
       const pt = all.filter((voice) => isBrazilianVoice(voice.lang));
-      const pool = pt.length ? pt : all.filter((voice) => /^pt/i.test(voice.lang));
+      const portuguese = pt.length ? pt : all.filter((voice) => /^pt/i.test(voice.lang));
+      // Sem voz portuguesa, qualquer voz do aparelho é melhor que não falar.
+      const pool = portuguese.length ? portuguese : all;
       return pool.find((voice) => voice.voiceURI === options.deviceVoice) ?? pool[0] ?? null;
     }
 
@@ -79,16 +82,19 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         setState(IDLE);
         return true;
       }
-      const voice = pickDeviceVoice(synth);
-      if (!voice) return false;
       if (!ticket.current()) return false;
       sentenceIndex.current = index;
+      const voice = pickDeviceVoice(synth);
       const utterance = new SpeechSynthesisUtterance(sentencesList.current[index] ?? "");
-      utterance.lang = voice.lang;
-      utterance.voice = voice;
+      // Sem voz instalada, o lang guia o motor para pt-BR em vez de desistir.
+      utterance.lang = voice?.lang ?? "pt-BR";
+      if (voice) utterance.voice = voice;
       utterance.rate = options.rate;
       utterance.pitch = options.pitch;
+      let watchdog = 0;
+      const clearWatchdog = () => window.clearTimeout(watchdog);
       utterance.onend = () => {
+        clearWatchdog();
         if (!ticket.current()) return;
         playDeviceSentence(index + 1, id);
       };
@@ -100,6 +106,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         // não são falhas. Alguns navegadores (Chrome/Android) também falham a primeira
         // fala logo após um cancel(): tentar de novo resolve.
         if (reason === "canceled" || reason === "interrupted") return;
+        clearWatchdog();
         if (!ticket.current()) return;
         if (attempt < 2) {
           window.setTimeout(() => {
@@ -112,6 +119,13 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         setState(IDLE);
         toast.error("A voz do aparelho não conseguiu reproduzir.");
       };
+      // Alguns navegadores (aba em segundo plano, Samsung Internet) nunca disparam
+      // onend: o cronômetro de segurança avança para a próxima frase sozinho.
+      watchdog = window.setTimeout(() => {
+        if (!ticket.current()) return;
+        if (synth.speaking || synth.pending) synth.cancel();
+        playDeviceSentence(index + 1, id);
+      }, Math.max(8000, ((sentencesList.current[index]?.length ?? 0) * 120) / options.rate));
       setState({
         id,
         phase: "playing",
@@ -131,20 +145,14 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       if (!synth || typeof SpeechSynthesisUtterance === "undefined") return false;
       sentencesList.current = splitSentences(remaining);
       resumeDevice.current = (index: number) => playDeviceSentence(index, id);
-      // Chrome/Android só lista as vozes depois de voiceschanged; espere um pouco.
-      if (!synth.getVoices().length) {
-        await new Promise<void>((resolve) => {
-          synth.addEventListener("voiceschanged", () => resolve(), { once: true });
-          window.setTimeout(resolve, 1500);
-        });
-        if (!ticket.current()) return false;
-      }
+      // Fale já dentro do toque: iOS/Safari só permite a primeira fala no gesto do
+      // usuário. As vozes terminam de carregar para as frases seguintes.
       return playDeviceSentence(0, id);
     }
 
     if (options.mode === "device" || !keys.trim()) {
       if (!(await device(text)))
-        toast.error("Nenhuma voz pt-BR disponível no aparelho. Escolha Google em Voz e leitura.");
+        toast.error("Este navegador não tem voz de leitura. Escolha Google em Voz e leitura.");
       return;
     }
 
@@ -155,37 +163,47 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       const count = new Set(keys.split(/[\s,;]+/).filter(Boolean)).size;
       const keyPositions = keyRotation.current.select(count, offset);
       if (!keyPositions.length) throw new Error("As chaves estão temporariamente sem cota.");
-      const response = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: chunk,
-          keys,
-          voice: options.voice,
-          keyPositions,
-          ...(hasContext ? { context: contextText.slice(0, 4000) } : {}),
-        }),
-        signal: AbortSignal.any([ticket.signal, AbortSignal.timeout(28_000)]),
-      });
-      if (!ticket.current()) {
-        await response.body?.cancel();
-        throw new Error("Cancelado");
+      // AbortSignal.any/timeout não existem em navegadores mais antigos.
+      const controller = new AbortController();
+      const abort = () => controller.abort();
+      ticket.signal.addEventListener("abort", abort, { once: true });
+      const timer = window.setTimeout(abort, 28_000);
+      try {
+        const response = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: chunk,
+            keys,
+            voice: options.voice,
+            keyPositions,
+            ...(hasContext ? { context: contextText.slice(0, 4000) } : {}),
+          }),
+          signal: controller.signal,
+        });
+        if (!ticket.current()) {
+          await response.body?.cancel();
+          throw new Error("Cancelado");
+        }
+        const failures = (response.headers.get("X-TTS-Failed-Indices") ?? "")
+          .split(",")
+          .filter(Boolean)
+          .map(Number);
+        keyRotation.current.failed(failures);
+        if (!response.ok) {
+          await response.body?.cancel();
+          throw new Error("Google indisponível");
+        }
+        const blob = await response.blob();
+        if (!ticket.current()) throw new Error("Cancelado");
+        const selected = response.headers.get("X-TTS-Key-Index");
+        if (selected !== null) keyRotation.current.succeeded(Number(selected));
+        cache.current.put(cacheKey, blob);
+        return blob;
+      } finally {
+        ticket.signal.removeEventListener("abort", abort);
+        window.clearTimeout(timer);
       }
-      const failures = (response.headers.get("X-TTS-Failed-Indices") ?? "")
-        .split(",")
-        .filter(Boolean)
-        .map(Number);
-      keyRotation.current.failed(failures);
-      if (!response.ok) {
-        await response.body?.cancel();
-        throw new Error("Google indisponível");
-      }
-      const blob = await response.blob();
-      if (!ticket.current()) throw new Error("Cancelado");
-      const selected = response.headers.get("X-TTS-Key-Index");
-      if (selected !== null) keyRotation.current.succeeded(Number(selected));
-      cache.current.put(cacheKey, blob);
-      return blob;
     }
     // Only one generation in flight; prepare the next bounded block while this one plays.
     let prepared: Promise<Blob | null> | null = null;

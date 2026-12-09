@@ -90,9 +90,20 @@ export function VoiceControls({ options, update, preview, state, stop }: {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     const synth = window.speechSynthesis;
-    function load() { setVoices(synth?.getVoices().filter((v) => isBrazilianVoice(v.lang)) ?? []); }
-    load(); synth?.addEventListener("voiceschanged", load);
-    return () => synth?.removeEventListener("voiceschanged", load);
+    function load() {
+      const all = synth?.getVoices() ?? [];
+      const pt = all.filter((v) => isBrazilianVoice(v.lang));
+      // Navegadores sem pt-BR instalado ainda oferecem as outras vozes.
+      setVoices(pt.length ? pt : all.filter((v) => /^pt/i.test(v.lang)));
+    }
+    load();
+    synth?.addEventListener("voiceschanged", load);
+    // Firefox e Samsung Internet demoram a listar vozes: tente mais duas vezes.
+    const retries = [500, 2000].map((delay) => window.setTimeout(load, delay));
+    return () => {
+      synth?.removeEventListener("voiceschanged", load);
+      retries.forEach((t) => window.clearTimeout(t));
+    };
   }, []);
   const active = state.id === "voice-preview";
   return (

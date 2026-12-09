@@ -15,6 +15,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { BackendStatusBanner } from "@/components/BackendStatusBanner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppearanceSync } from "@/hooks/use-appearance";
+import { installSpeechUnlock } from "@/lib/speech-unlock";
 
 function NotFoundComponent() {
   return (
@@ -141,6 +142,11 @@ function AuthSync({ queryClient }: { queryClient: QueryClient }) {
   return null;
 }
 
+function SpeechUnlock() {
+  useEffect(() => installSpeechUnlock(), []);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -148,6 +154,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthSync queryClient={queryClient} />
       <AppearanceSync />
+      <SpeechUnlock />
       <BackendStatusBanner />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
