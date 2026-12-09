@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LoaderCircle, Pause, Play, Square, Star, Volume2 } from "lucide-react";
+import { LoaderCircle, Pause, Play, RotateCcw, RotateCw, Square, Star, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
@@ -204,12 +204,21 @@ export function VoicePlayer({ state, audio, togglePause, stop }: {
     sync(); audio.addEventListener("timeupdate", sync); audio.addEventListener("loadedmetadata", sync);
     return () => { audio.removeEventListener("timeupdate", sync); audio.removeEventListener("loadedmetadata", sync); };
   }, [audio]);
+  function skip(delta: number) {
+    if (!audio) return;
+    const limit = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : audio.currentTime + delta;
+    audio.currentTime = Math.max(0, Math.min(limit, audio.currentTime + delta));
+    setPosition(audio.currentTime);
+  }
   if (!state.id) return null;
   return (
     <div role="region" aria-label="Reprodutor de voz" className="shrink-0 border-t border-border bg-background px-4 py-2">
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <Button size="icon" variant="ghost" aria-label={state.phase === "loading" ? "Cancelar geração" : state.phase === "paused" ? "Retomar áudio" : "Pausar áudio"} onClick={togglePause}>
           {state.phase === "loading" ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : state.phase === "paused" ? <Play className="size-4" /> : <Pause className="size-4" />}
+        </Button>
+        <Button size="icon" variant="ghost" aria-label="Voltar 10 segundos" disabled={!audio} onClick={() => skip(-10)}>
+          <RotateCcw className="size-4" />
         </Button>
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex justify-between gap-2 text-xs text-muted-foreground">
@@ -218,6 +227,9 @@ export function VoicePlayer({ state, audio, togglePause, stop }: {
           </div>
           {audio && <Slider aria-label="Posição do áudio" value={[position]} min={0} max={duration || 1} step={0.1} disabled={!duration} onValueChange={([value]) => { if (value !== undefined) { audio.currentTime = value; setPosition(value); } }} />}
         </div>
+        <Button size="icon" variant="ghost" aria-label="Avançar 10 segundos" disabled={!audio} onClick={() => skip(10)}>
+          <RotateCw className="size-4" />
+        </Button>
         <Button size="icon" variant="ghost" aria-label="Parar áudio" onClick={stop}><Square className="size-4" /></Button>
       </div>
     </div>

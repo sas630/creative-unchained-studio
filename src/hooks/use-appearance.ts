@@ -19,26 +19,37 @@ function applyAppearance() {
   root.dataset["appearance"] = activeTheme(snapshot, new Date());
   root.dataset["mode"] = snapshot.mode;
   root.dataset["comfort"] = snapshot.comfortMode ? "true" : "false";
+  root.dataset["comfortTone"] = snapshot.comfortTone ?? "amber";
   root.dataset["midnight"] = snapshot.midnightMode ? "true" : "false";
+  root.dataset["wallpaperMotion"] = snapshot.wallpaper && snapshot.animatedWallpaper ? "true" : "false";
   root.dataset["readingFont"] = snapshot.font;
   root.dataset["bubbles"] = snapshot.bubbles;
   root.style.setProperty("--reading-size", `${snapshot.textSize}px`);
   root.style.setProperty("--comfort-opacity", `${(snapshot.comfortIntensity ?? 40) / 100}`);
-  // Papel de parede do tema em todo o app; optativo, e some no ultra-escuro.
-  // No conforto ocular, o papel fica com uma sobreposição mais forte (função abaixo).
+  // Papel de parede do tema em todo o app; optativo. Na Madrugada, o cenário ganha
+  // tratamento noturno (escuro e dessaturado) em vez de sumir; motion é outra opção à parte.
   const body = document.body;
-  if (!snapshot.wallpaper || snapshot.midnightMode) {
+  if (!snapshot.wallpaper) {
     body.style.backgroundImage = "none";
+    body.style.animation = "none";
     return;
   }
   const wallpaper = getThemeWallpaperUrl(activeTheme(snapshot, new Date()), snapshot.mode, snapshot.midnightMode);
   const overlay = snapshot.comfortMode
     ? Math.min(96, 76 + (snapshot.comfortIntensity ?? 40) / 3)
     : 76;
+  if (snapshot.midnightMode) {
+    // Madrugada: o tema empresta a cor; o cenário passa por trás, quase apagado.
+    root.style.setProperty("--midnight-wallpaper", `url("${wallpaper}")`);
+    body.style.backgroundImage = "";
+    body.style.animation = "none";
+    return;
+  }
   body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) ${overlay}%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
-  body.style.backgroundSize = "cover";
+  body.style.backgroundSize = snapshot.animatedWallpaper ? "118% auto" : "cover";
   body.style.backgroundPosition = "center";
   body.style.backgroundAttachment = "fixed";
+  body.style.animation = "none";
 }
 export function useAppearance() {
   return useSyncExternalStore(subscribe, () => snapshot, () => DEFAULT_APPEARANCE);

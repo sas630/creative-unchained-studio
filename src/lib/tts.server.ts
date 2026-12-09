@@ -102,7 +102,9 @@ export async function handleTtsRequest(
           },
         );
         if (!res.ok) {
-          if ([401, 403, 429].includes(res.status)) failed.push(keyIndex);
+          // Cota (429), chave inválida/bloqueada (401/403) e chave sem acesso ao modelo (400)
+          // são falhas da CHAVE: marque para o cliente pular na próxima. 404 é do modelo.
+          if ([400, 401, 403, 429].includes(res.status)) failed.push(keyIndex);
           await res.body?.cancel();
           return { kind: "http", keyIndex, status: res.status };
         }

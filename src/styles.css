@@ -1302,7 +1302,7 @@ html[data-appearance][data-bubbles="minimal"] .chat-bubble {
 
 html[data-appearance][data-comfort="true"] {
   /* Luz âmbar de noite: tinge a paleta do modo atual (claro OU escuro), não a clara fixa. */
-  --comfort-mix: calc(var(--comfort-opacity, 0.4) * 60%);
+  --comfort-mix: calc(var(--comfort-opacity, 0.4) * 38%);
   --background: color-mix(in oklab, var(--comfort-base-bg) calc(100% - var(--comfort-mix)), #3a2a18);
   --card: color-mix(in oklab, var(--comfort-base-card) calc(100% - var(--comfort-mix)), #46331f);
   --popover: var(--card);
@@ -1315,26 +1315,48 @@ html[data-appearance][data-comfort="true"] {
   --bubble-assistant: color-mix(in oklab, var(--comfort-base-assistant) calc(100% - var(--comfort-mix) * 0.4), #4a3722);
 }
 
-/* Madrugada ultra-escura: preto real, texto cinza suave, sem reflexos fortes. */
-html[data-appearance][data-midnight="true"] {
-  --background: color-mix(in oklab, var(--theme-bg) 14%, #070709);
-  --card: color-mix(in oklab, var(--theme-card) 22%, #0d0d12);
+/* Filtro azul/noturno: frio, escuro e de baixo contraste, para leitura noturna e olhos cansados. */
+html[data-appearance][data-comfort="true"][data-comfort-tone="blue"] {
+  --comfort-mix: calc(var(--comfort-opacity, 0.4) * 42%);
+  --background: color-mix(in oklab, var(--comfort-base-bg) calc(100% - var(--comfort-mix)), #10151f);
+  --card: color-mix(in oklab, var(--comfort-base-card) calc(100% - var(--comfort-mix)), #151c2a);
   --popover: var(--card);
-  --secondary: color-mix(in oklab, var(--theme-secondary) 20%, #14141a);
+  --secondary: color-mix(in oklab, var(--comfort-base-secondary) calc(100% - var(--comfort-mix)), #131a28);
+  --muted: var(--secondary);
+  --foreground: color-mix(in oklab, var(--comfort-base-ink) calc(100% - var(--comfort-mix) * 0.5), #c8d4e6);
+  --muted-foreground: color-mix(in oklab, var(--foreground) 70%, #7f8ea8);
+  --border: color-mix(in oklab, var(--comfort-base-border) calc(100% - var(--comfort-mix) * 0.5), #2a3548);
+  --bubble-user: color-mix(in oklab, var(--comfort-base-user) calc(100% - var(--comfort-mix) * 0.4), #1b2536);
+  --bubble-assistant: color-mix(in oklab, var(--comfort-base-assistant) calc(100% - var(--comfort-mix) * 0.4), #16202f);
+}
+
+/* Madrugada ultra-escura: nasce da paleta do tema ativo — escurece e dessatura, sem capa cinza genérica. */
+html[data-appearance][data-midnight="true"] {
+  --background: oklch(from var(--theme-bg) 0.12 min(0.02, c) h);
+  --card: oklch(from var(--theme-card) 0.15 min(0.025, c) h);
+  --popover: var(--card);
+  --secondary: oklch(from var(--theme-secondary) 0.17 min(0.03, c) h);
   --muted: var(--secondary);
   --accent: var(--secondary);
-  --foreground: #d1d5db;
-  --card-foreground: #d1d5db;
-  --muted-foreground: #9aa1ac;
-  --border: color-mix(in oklab, var(--theme-border) 28%, #1b1b22);
+  --foreground: oklch(from var(--theme-ink) 0.86 min(0.02, c) h);
+  --card-foreground: var(--foreground);
+  --muted-foreground: oklch(from var(--foreground) 0.62 min(0.015, c) h);
+  --border: oklch(from var(--theme-border) 0.28 min(0.03, c) h);
   --input: var(--border);
-  --bubble-user: color-mix(in oklab, var(--theme-primary) 16%, #15151b);
-  --bubble-assistant: color-mix(in oklab, var(--theme-card) 22%, #0f0f14);
+  --bubble-user: oklch(from var(--bubble-user, var(--theme-primary)) 0.2 min(0.05, c) h);
+  --bubble-assistant: oklch(from var(--bubble-assistant, var(--theme-card)) 0.18 min(0.04, c) h);
   --bubble-shadow: none;
 }
 
 html[data-appearance][data-midnight="true"] body {
-  background-image: none;
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--theme-bg) 22%, oklch(0.08 0.01 260)),
+    color-mix(in oklab, var(--theme-bg) 14%, oklch(0.08 0.01 260))
+  ), var(--midnight-wallpaper, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  image-rendering: auto;
 }
 
 html[data-appearance][data-midnight="true"] .chat-bubble {
@@ -1350,4 +1372,32 @@ html[data-appearance="glass"][data-comfort="true"] .chat-bubble {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background: var(--bubble-assistant);
+}
+
+/* Fundo móvel: deriva e zoom muito lentos no papel de parede; o conteúdo nunca se move. */
+@keyframes wallpaper-drift {
+  0% {
+    background-position: 50% 50%;
+    background-size: 118% auto;
+  }
+  50% {
+    background-position: 46% 54%;
+    background-size: 126% auto;
+  }
+  100% {
+    background-position: 50% 50%;
+    background-size: 118% auto;
+  }
+}
+
+html[data-wallpaper-motion="true"] body {
+  animation: wallpaper-drift 90s ease-in-out infinite;
+  will-change: background-position, background-size;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-wallpaper-motion="true"] body {
+    animation: none;
+    background-size: cover;
+  }
 }

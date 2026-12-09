@@ -23,6 +23,7 @@ import {
   selectTheme,
   selectMode,
   selectMidnight,
+  selectComfortTone,
   type Appearance,
   type ThemeCategory,
 } from "@/lib/appearance";
@@ -124,36 +125,58 @@ export function AppearanceControls() {
           <div className="space-y-0.5">
             <div className="flex items-center gap-2 text-sm font-medium">
               <Eye className="size-4" />
-              <span>Conforto ocular (luz âmbar)</span>
+              <span>Conforto ocular</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Filtro âmbar quente regulável para reduzir o cansaço visual.
+              Filtro regulável para reduzir o cansaço visual: âmbar quente de dia, azul noturno
+              para leitura à noite.
             </p>
           </div>
           <Switch
             checked={isComfort}
             onCheckedChange={(comfortMode) => updateAppearance({ comfortMode })}
-            aria-label="Alternar conforto ocular para madrugada"
+            aria-label="Alternar conforto ocular"
           />
         </div>
 
         {isComfort && (
-          <div className="space-y-2 border-t border-border/50 pt-3">
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Intensidade do filtro</span>
-              <span>{preferences.comfortIntensity ?? 40}%</span>
+          <div className="space-y-3 border-t border-border/50 pt-3">
+            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Tom do filtro">
+              {(
+                [
+                  ["amber", "Âmbar (quente)"],
+                  ["blue", "Azul (noturno)"],
+                ] as const
+              ).map(([tone, label]) => (
+                <Button
+                  key={tone}
+                  type="button"
+                  size="sm"
+                  variant={(preferences.comfortTone ?? "amber") === tone ? "secondary" : "outline"}
+                  aria-pressed={(preferences.comfortTone ?? "amber") === tone}
+                  onClick={() => updateAppearance(selectComfortTone(preferences, tone))}
+                >
+                  {label}
+                </Button>
+              ))}
             </div>
-            <Slider
-              aria-label="Intensidade do filtro de conforto"
-              min={10}
-              max={90}
-              step={5}
-              value={[preferences.comfortIntensity ?? 40]}
-              onValueChange={(values) => {
-                const comfortIntensity = values[0];
-                if (comfortIntensity !== undefined) updateAppearance({ comfortIntensity });
-              }}
-            />
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Intensidade do filtro</span>
+                <span>{preferences.comfortIntensity ?? 40}%</span>
+              </div>
+              <Slider
+                aria-label="Intensidade do filtro de conforto"
+                min={10}
+                max={90}
+                step={5}
+                value={[preferences.comfortIntensity ?? 40]}
+                onValueChange={(values) => {
+                  const comfortIntensity = values[0];
+                  if (comfortIntensity !== undefined) updateAppearance({ comfortIntensity });
+                }}
+              />
+            </div>
           </div>
         )}
       </div>
@@ -237,6 +260,22 @@ export function AppearanceControls() {
           Cada tema ganha um cenário ilustrado no fundo do app, que muda com o dia e a noite. Desligue
           para voltar às cores puras.
         </p>
+        {preferences.wallpaper && (
+          <label className="flex items-center justify-between gap-3 text-sm">
+            Fundo em movimento
+            <Switch
+              checked={Boolean(preferences.animatedWallpaper)}
+              onCheckedChange={(animatedWallpaper) => updateAppearance({ animatedWallpaper })}
+              aria-label="Fundo em movimento"
+            />
+          </label>
+        )}
+        {preferences.wallpaper && Boolean(preferences.animatedWallpaper) && (
+          <p className="text-xs text-muted-foreground">
+            O cenário flutua e dá um zoom muito lento, sem afetar a leitura. Respeita a opção de
+            reduzir movimentos do aparelho.
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

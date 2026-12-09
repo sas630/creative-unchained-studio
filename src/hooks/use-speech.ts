@@ -167,7 +167,13 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       if (cached) return cached;
       const count = new Set(keys.split(/[\s,;]+/).filter(Boolean)).size;
       const keyPositions = keyRotation.current.select(count, offset);
-      if (!keyPositions.length) throw new Error("As chaves estão temporariamente sem cota.");
+      if (!keyPositions.length) {
+        // As chaves falhadas ficam de quarentena por 1 minuto; se TODAS estão nela, é cota diária.
+        toast.message(
+          "As chaves do Google esgotaram a cota de hoje. Usando a voz do aparelho — as vozes do Google recarregam por volta de meia-noite, horário do Pacífico.",
+        );
+        throw new Error("As chaves estão temporariamente sem cota.");
+      }
       // AbortSignal.any/timeout não existem em navegadores mais antigos.
       const controller = new AbortController();
       const abort = () => controller.abort();

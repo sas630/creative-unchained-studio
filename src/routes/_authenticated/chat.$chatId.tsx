@@ -11,6 +11,7 @@ import {
   ChevronRight,
   FastForward,
   Flame,
+  Bold,
   GitBranch,
   Pencil,
   RotateCcw,
@@ -587,6 +588,21 @@ function ChatSurface({
     await sendMessage({ text }, { body: { userSaved: saved } });
   }
 
+  function insertActionMarks() {
+    const el = inputRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? input.length;
+    const end = el.selectionEnd ?? input.length;
+    const selected = input.slice(start, end);
+    const next = `${input.slice(0, start)}**${selected}**${input.slice(end)}`;
+    setInput(next);
+    requestAnimationFrame(() => {
+      const caret = start + 2 + selected.length;
+      el.focus();
+      el.setSelectionRange(caret, caret);
+    });
+  }
+
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const text = input.trim();
@@ -1105,7 +1121,21 @@ function ChatSurface({
         onSubmit={submit}
         className="chat-composer shrink-0 border-t border-border/60 bg-background/75 px-3 py-3 backdrop-blur-xl"
       >
-        <div className="mx-auto flex w-full max-w-3xl items-end gap-2">
+        <div className="mx-auto w-full max-w-3xl">
+          <div className="mb-1">
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="h-7 gap-1.5 text-xs text-muted-foreground"
+              onClick={insertActionMarks}
+              aria-label="Inserir marcação de ação (**)"
+              title="Envolver o texto em **ação**"
+            >
+              <Bold className="size-3.5" /> Ação
+            </Button>
+          </div>
+          <div className="flex items-end gap-2">
           <Textarea
             ref={inputRef}
             rows={1}
@@ -1128,6 +1158,7 @@ function ChatSurface({
           >
             <Send className="size-4" />
           </Button>
+          </div>
         </div>
       </form>
     </div>

@@ -49,9 +49,11 @@ export type Appearance = {
   mode: "dark" | "light";
   comfortMode: boolean;
   comfortIntensity: number;
+  comfortTone: "amber" | "blue";
   midnightMode: boolean;
   automatic: boolean;
   wallpaper: boolean;
+  animatedWallpaper: boolean;
   font: "auto" | "original" | "pixel" | "serif" | "mono";
   bubbles: "auto" | "original" | "rounded" | "pixel" | "minimal";
   textSize: number;
@@ -62,9 +64,11 @@ export const DEFAULT_APPEARANCE: Appearance = {
   mode: "light",
   comfortMode: false,
   comfortIntensity: 40,
+  comfortTone: "amber",
   midnightMode: false,
   automatic: true,
   wallpaper: false,
+  animatedWallpaper: false,
   font: "auto",
   bubbles: "auto",
   textSize: 16,
@@ -75,9 +79,11 @@ export const ORIGINAL_APPEARANCE: Appearance = {
   mode: "light",
   comfortMode: false,
   comfortIntensity: 40,
+  comfortTone: "amber",
   midnightMode: false,
   automatic: false,
   wallpaper: false,
+  animatedWallpaper: false,
   font: "original",
   bubbles: "original",
   textSize: 16,
@@ -96,9 +102,12 @@ export function normalizeAppearance(value: unknown): Appearance {
       typeof v["comfortIntensity"] === "number" && Number.isFinite(v["comfortIntensity"])
         ? Math.min(90, Math.max(10, v["comfortIntensity"]))
         : 40,
+    comfortTone: v["comfortTone"] === "blue" ? "blue" : "amber",
     midnightMode: typeof v["midnightMode"] === "boolean" ? v["midnightMode"] : false,
     automatic: typeof v["automatic"] === "boolean" ? v["automatic"] : true,
     wallpaper: typeof v["wallpaper"] === "boolean" ? v["wallpaper"] : false,
+    animatedWallpaper:
+      typeof v["animatedWallpaper"] === "boolean" ? v["animatedWallpaper"] : false,
     font: ["auto", "original", "pixel", "serif", "mono"].includes(String(v["font"]))
       ? (v["font"] as Appearance["font"])
       : "auto",
@@ -160,6 +169,10 @@ export function selectTheme(preferences: Appearance, theme: ThemeId): Appearance
 
 export function selectMode(preferences: Appearance, mode: "dark" | "light"): Appearance {
   return { ...preferences, mode };
+}
+
+export function selectComfortTone(preferences: Appearance, comfortTone: "amber" | "blue"): Appearance {
+  return { ...preferences, comfortTone };
 }
 
 export function selectMidnight(preferences: Appearance, midnightMode: boolean): Appearance {
