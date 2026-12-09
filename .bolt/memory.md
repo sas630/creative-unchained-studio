@@ -2,23 +2,22 @@
 
 ## Product intent & audience
 
-- Chat app (Vite + React) with a TTS reading feature ("Voz e leitura") offering two audio sources: Google cloud voice (with quota limits, HTTP 429 fallback) and device voice.
-- Audience appears to be Brazilian Portuguese users (pt-BR voice preference, all UI copy in Portuguese).
-- Cross-browser/device reliability is a core user demand ("tem que pegar em todos os navegadores"); users span mobile (incl. iOS/Safari, Samsung Internet) and desktop (Chrome, Firefox, Edge).
+- Chat app (Vite + React) with a TTS reading feature ("Voz e leitura") offering two audio sources: Google cloud voice (rotating key pool, HTTP 429 fallback) and device voice.
+- Audience is Brazilian Portuguese users (pt-BR voice preference, all UI copy in Portuguese); users span mobile (iOS/Safari, Samsung Internet) and desktop (Chrome, Firefox, Edge, Brave).
+- Must work everywhere, including embedded preview environments (Lovable iframe).
 
 ## Brand personality & voice
 
-- UI copy in friendly, plain Brazilian Portuguese (e.g., "Não foi possível retomar o áudio"); error toasts conversational, not technical.
-- Technical internals (key rotation, speech quirks, unlock timers) kept invisible to users; no technical panels exposed.
-- Honest communication when limits exist (voice quality depends on installed device voices).
+- UI copy in friendly, plain Brazilian Portuguese; error toasts conversational, not technical.
+- Technical internals (key rotation, speech quirks, unlock timers, iframe limitations) kept invisible; no technical panels exposed.
+- Honest communication when limits exist (voice quality depends on installed device voices; missing Google key means no fallback audio).
 
 ## Visual design & UX direction
 
 - Base aesthetic: classic Y2K retro; themes grouped as Retrô, Afetivos, Sombrios, Sazonais.
-- Appearance system driven by `src/lib/appearance.ts` (`Appearance` type: theme, mode light/dark, comfortMode, comfortIntensity, midnightMode, automatic, font, bubbles, textSize) and CSS variables in `src/styles.css` via `data-*` attributes on the document (`data-mode`, `data-comfort`, `data-midnight`, `data-bubbles`).
-- Modes: Original Lumen (neutral palette + translucent violet user bubble), Claro/Escuro, Conforto Ocular (warm amber tint with intensity slider; tint must apply over the mode-adjusted palette), Madrugada / "Ultra-escuro" (true-black background, muted text, no glows, wallpapers hidden but with a subtle hint of theme color).
-- Conforto Ocular keeps the wallpaper but covers it with a stronger amber overlay layer; disables bubble glows and frosted-glass/blur effects.
-- Per-theme typography and bubble styles/glows (Scrapbook handwritten, Editorial typographic, Terminal/Cyberpunk monospace, Vaporwave futuristic); themed wallpapers applied at app base level, chat surfaces translucent.
+- Appearance system driven by `src/lib/appearance.ts` (`Appearance` type: theme, mode light/dark, comfortMode, comfortIntensity, midnightMode, automatic, font, bubbles, textSize) and CSS variables in `src/styles.css` via `data-*` attributes on `html` (`data-mode`, `data-comfort`, `data-midnight`, `data-bubbles`).
+- Modes: Original Lumen (neutral palette + translucent violet user bubble), Claro/Escuro, Conforto Ocular (warm amber tint with intensity slider; applies over mode-adjusted palette, keeps wallpaper under stronger amber overlay, disables glows and frosted-glass/blur), Madrugada / "Ultra-escuro" (true-black background, muted text, no glows, wallpapers hidden with subtle theme-color hint).
+- Per-theme typography and bubble styles/glows (Scrapbook handwritten, Editorial typographic, Terminal/Cyberpunk monospace, Vaporwave futuristic); themed wallpapers at app base level, chat surfaces translucent.
 - CSS specificity: mode overrides (Madrugada, comfort) must out-rank theme blocks; attribute-on-root selectors must target `html` itself. Decorative patterns use `color-mix` with theme variables to follow comfort tinting.
 - Bubble styles: auto/original/rounded/pixel/minimal; pixel uses square corners, 2px borders, hard offset shadow, `image-rendering: pixelated`.
 - Controls: quick palette button in chat header opens drawer/popover (theme, light/dark, comfort, midnight, restore-original); full gallery + sliders in Settings; "Restaurar original" one-tap reset. All toggles reversible and persisted.
@@ -28,12 +27,13 @@
 ## Decisions, constraints & rationale
 
 - Device-voice pause/resume: never `synth.pause()` (Android bug freezes queue, `onend` never fires). Sentences split on `.!?…\n`, spoken per-utterance with `currentSentenceIndex`; pause = `synth.cancel()` + save index; resume = new utterance from saved sentence.
-- Cross-browser hardening (latest round): speech unlock on first user tap anywhere (iOS/Safari require it for later non-gesture speech like Google fallback/resume); voice-loading retries for slow browsers (Firefox `voiceschanged` delay); pt-BR fallback chain — pt-BR → any pt → device default voice (never silent refusal); watchdog timer advances to next sentence when `onend` never fires (Samsung Internet, background tabs); avoid newer web APIs in the Google audio request path for older browsers.
+- Cross-browser hardening: speech unlock on first user tap anywhere (iOS/Safari); voice-loading retries for slow browsers (Firefox `voiceschanged` delay); pt-BR fallback chain — pt-BR → any pt → device default (never silent refusal); watchdog timer advances to next sentence when `onend` never fires (Samsung Internet, background tabs); avoid newer web APIs in the Google audio request path.
 - Sentence playback uses a "ticket" ref to guard stale `onend`/`onerror` callbacks; only `cancel()` when queue non-empty; ignore false "canceled" errors; auto-retry on browser speech failures.
 - Google voice: single `Audio` instance with `pause()`/`play()`; on HTTP 429/quota failure fall back to device voice from current position. Emotion: Google TTS reads full message internally but speaks only the quoted portion.
 - Prefetch/queue pattern: next chunk generated while one plays; on prefetch failure retry generation immediately (rotating keys) before device fallback.
+- Embedded-preview fallback (Lovable iframe and other browsers with no speech engine): device-voice mode silently fails there, so when no device voice is available the app auto-switches to Google voice (audio file plays in any browser) and notifies ("Este navegador não tem voz própria. Usando a voz do Google."). If no device voice AND no Google key exists, message directs user to register a key in Ajustes.
 - Madrugada as boolean `midnightMode` forcing dark mode; token overrides under `[data-midnight="true"]` above theme blocks.
-- Test suite currently 85 tests passing; build verified after cross-browser TTS hardening.
+- Test suite at 86 passing; build verified after latest changes.
 
 ## Open questions & assumptions
 

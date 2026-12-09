@@ -151,9 +151,14 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     }
 
     if (options.mode === "device" || !keys.trim()) {
-      if (!(await device(text)))
-        toast.error("Este navegador não tem voz de leitura. Escolha Google em Voz e leitura.");
-      return;
+      if (await device(text)) return;
+      if (!keys.trim()) {
+        toast.error("Este navegador não tem voz de leitura. Adicione uma chave do Google em Ajustes.");
+        return;
+      }
+      // Preview embutido (Lovable), Brave e alguns navegadores não têm motor de voz:
+      // em vez de falhar, use a voz do Google, que toca em qualquer navegador.
+      toast.message("Este navegador não tem voz própria. Usando a voz do Google.");
     }
 
     async function loadChunk(chunk: string, offset = 0): Promise<Blob> {
