@@ -24,14 +24,18 @@ function applyAppearance() {
   root.dataset["bubbles"] = snapshot.bubbles;
   root.style.setProperty("--reading-size", `${snapshot.textSize}px`);
   root.style.setProperty("--comfort-opacity", `${(snapshot.comfortIntensity ?? 40) / 100}`);
-  // Papel de parede do tema em todo o app; optativo, e some no ultra-escuro e no conforto ocular.
+  // Papel de parede do tema em todo o app; optativo, e some no ultra-escuro.
+  // No conforto ocular, o papel fica com uma sobreposição mais forte (função abaixo).
   const body = document.body;
-  if (!snapshot.wallpaper || snapshot.midnightMode || snapshot.comfortMode) {
+  if (!snapshot.wallpaper || snapshot.midnightMode) {
     body.style.backgroundImage = "none";
     return;
   }
   const wallpaper = getThemeWallpaperUrl(activeTheme(snapshot, new Date()), snapshot.mode, snapshot.midnightMode);
-  body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) 76%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
+  const overlay = snapshot.comfortMode
+    ? Math.min(96, 76 + (snapshot.comfortIntensity ?? 40) / 3)
+    : 76;
+  body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) ${overlay}%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
   body.style.backgroundSize = "cover";
   body.style.backgroundPosition = "center";
   body.style.backgroundAttachment = "fixed";

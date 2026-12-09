@@ -460,6 +460,14 @@ html[data-appearance="silver"] .chat-composer {
   --ring: var(--theme-primary);
   --surface: var(--theme-card);
   --surface-2: var(--theme-secondary);
+  /* Base que o Conforto Ocular tinge: sempre a paleta JÁ ajustada ao modo atual. */
+  --comfort-base-bg: var(--theme-bg);
+  --comfort-base-card: var(--theme-card);
+  --comfort-base-secondary: var(--theme-secondary);
+  --comfort-base-ink: var(--theme-ink);
+  --comfort-base-border: var(--theme-border);
+  --comfort-base-user: var(--theme-bubble-user, var(--theme-primary));
+  --comfort-base-assistant: var(--theme-bubble-assistant, var(--theme-card));
 }
 /* Escuro nasce da paleta clara do tema: mesmos matizes de fundo, balões e detalhes, só com menos luz. */
 [data-appearance][data-mode="dark"] {
@@ -485,6 +493,13 @@ html[data-appearance="silver"] .chat-composer {
   --surface-2: var(--secondary);
   --bubble-user: oklch(from var(--theme-bubble-user, var(--theme-primary)) 0.3 c h);
   --bubble-assistant: oklch(from var(--theme-bubble-assistant, var(--theme-card)) 0.21 c h);
+  --comfort-base-bg: oklch(from var(--theme-bg) 0.17 c h);
+  --comfort-base-card: oklch(from var(--theme-card) 0.22 c h);
+  --comfort-base-secondary: oklch(from var(--theme-secondary) 0.28 c h);
+  --comfort-base-ink: oklch(from var(--theme-ink) 0.92 c h);
+  --comfort-base-border: oklch(from var(--theme-border) 0.4 c h);
+  --comfort-base-user: oklch(from var(--theme-bubble-user, var(--theme-primary)) 0.3 c h);
+  --comfort-base-assistant: oklch(from var(--theme-bubble-assistant, var(--theme-card)) 0.21 c h);
 }
 
 [data-appearance="y2k"] {
@@ -1286,26 +1301,26 @@ html[data-appearance][data-bubbles="minimal"] .chat-bubble {
 }
 
 html[data-appearance][data-comfort="true"] {
-  /* Luz âmbar de noite: mistura o fundo com um tom quente de vela. */
+  /* Luz âmbar de noite: tinge a paleta do modo atual (claro OU escuro), não a clara fixa. */
   --comfort-mix: calc(var(--comfort-opacity, 0.4) * 60%);
-  --background: color-mix(in oklab, var(--theme-bg, var(--background)) calc(100% - var(--comfort-mix)), #3a2a18);
-  --card: color-mix(in oklab, var(--theme-card, var(--card)) calc(100% - var(--comfort-mix)), #46331f);
+  --background: color-mix(in oklab, var(--comfort-base-bg) calc(100% - var(--comfort-mix)), #3a2a18);
+  --card: color-mix(in oklab, var(--comfort-base-card) calc(100% - var(--comfort-mix)), #46331f);
   --popover: var(--card);
-  --secondary: color-mix(in oklab, var(--theme-secondary, var(--secondary)) calc(100% - var(--comfort-mix)), #3f2e1c);
+  --secondary: color-mix(in oklab, var(--comfort-base-secondary) calc(100% - var(--comfort-mix)), #3f2e1c);
   --muted: var(--secondary);
-  --foreground: color-mix(in oklab, var(--theme-ink, var(--foreground)) calc(100% - var(--comfort-mix) * 0.5), #f0dcb8);
+  --foreground: color-mix(in oklab, var(--comfort-base-ink) calc(100% - var(--comfort-mix) * 0.5), #f0dcb8);
   --muted-foreground: color-mix(in oklab, var(--foreground) 70%, #caa46a);
-  --border: color-mix(in oklab, var(--theme-border, var(--border)) calc(100% - var(--comfort-mix) * 0.5), #6b5233);
-  --bubble-user: color-mix(in oklab, var(--bubble-user, var(--theme-primary)) calc(100% - var(--comfort-mix) * 0.4), #5a4023);
-  --bubble-assistant: color-mix(in oklab, var(--bubble-assistant, var(--theme-card)) calc(100% - var(--comfort-mix) * 0.4), #4a3722);
+  --border: color-mix(in oklab, var(--comfort-base-border) calc(100% - var(--comfort-mix) * 0.5), #6b5233);
+  --bubble-user: color-mix(in oklab, var(--comfort-base-user) calc(100% - var(--comfort-mix) * 0.4), #5a4023);
+  --bubble-assistant: color-mix(in oklab, var(--comfort-base-assistant) calc(100% - var(--comfort-mix) * 0.4), #4a3722);
 }
 
 /* Madrugada ultra-escura: preto real, texto cinza suave, sem reflexos fortes. */
 html[data-appearance][data-midnight="true"] {
-  --background: color-mix(in oklab, var(--theme-bg) 8%, #070709);
-  --card: color-mix(in oklab, var(--theme-card) 16%, #0d0d12);
+  --background: color-mix(in oklab, var(--theme-bg) 14%, #070709);
+  --card: color-mix(in oklab, var(--theme-card) 22%, #0d0d12);
   --popover: var(--card);
-  --secondary: color-mix(in oklab, var(--theme-secondary) 14%, #14141a);
+  --secondary: color-mix(in oklab, var(--theme-secondary) 20%, #14141a);
   --muted: var(--secondary);
   --accent: var(--secondary);
   --foreground: #d1d5db;
@@ -1325,4 +1340,14 @@ html[data-appearance][data-midnight="true"] body {
 html[data-appearance][data-midnight="true"] .chat-bubble {
   box-shadow: none;
   border-color: color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+/* Conforto ocular: sem brilhos/neons decorativos, mantém o tinte quente calmo. */
+html[data-appearance][data-comfort="true"] .chat-bubble {
+  box-shadow: none;
+}
+html[data-appearance="glass"][data-comfort="true"] .chat-bubble {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bubble-assistant);
 }
