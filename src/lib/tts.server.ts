@@ -58,15 +58,16 @@ export async function handleTtsRequest(
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(TTS_DEADLINE_MS)]);
   const offset = typeof input.keyOffset === "number" && Number.isSafeInteger(input.keyOffset) && input.keyOffset >= 0
     ? input.keyOffset % keys.length : 0;
-  const positions = Array.isArray(input.keyPositions)
-    ? [...new Set(input.keyPositions.filter((i): i is number => typeof i === "number" && Number.isSafeInteger(i) && i >= 0 && i < keys.length))].slice(0, 2)
+  // Ordem de tentativa: as posições sugeridas pelo cliente primeiro, depois TODAS as
+  // demais chaves — a quantidade não importa, varre até uma funcionar ou esgotar o prazo.
+  const suggested = Array.isArray(input.keyPositions)
+    ? [...new Set(input.keyPositions.filter((i): i is number => typeof i === "number" && Number.isSafeInteger(i) && i >= 0 && i < keys.length))]
     : [offset, (offset + 1) % keys.length];
+  const order = [...suggested, ...keys.map((_, i) => i).filter((i) => !suggested.includes(i))];
   const failed: number[] = [];
   const headers = () => ({ "X-TTS-Failed-Indices": failed.join(",") });
   const model = TTS_MODEL;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const keyIndex = positions[attempt];
-      if (keyIndex === undefined) continue;
+    for (const keyIndex of order) {
       const key = keys[keyIndex];
       if (!key) continue;
       if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });

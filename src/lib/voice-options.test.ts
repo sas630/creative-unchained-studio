@@ -46,6 +46,10 @@ describe("single voice session and reuse", () => {
     rotation.failed([0, 1, 2], 1000);
     expect(rotation.select(5, 1001)).toEqual([3, 4]);
   });
+  it("returns every healthy key so the server can sweep any pool size", () => {
+    const rotation = new VoiceKeyRotation();
+    expect(new Set(rotation.select(30, 1000)).size).toBe(30);
+  });
   it("retries exhausted keys after cooldown instead of permanently losing them", () => {
     const rotation = new VoiceKeyRotation();
     rotation.failed([0, 1], 1000);

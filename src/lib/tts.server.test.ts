@@ -60,12 +60,12 @@ describe("TTS transport recovery", () => {
     expect(calls).toBe(1);
   });
 
-  it("limits unsuccessful generation to two calls even with many keys", async () => {
+  it("sweeps every key in rotation when all are exhausted, within the deadline", async () => {
     let calls = 0;
     const provider: typeof fetch = async () => { calls++; return new Response("quota", { status: 429 }); };
     const response = await handleTtsRequest(request({ text: "Oi!", keys: "one two three four five" }), provider);
     expect(response.status).toBe(424);
-    expect(calls).toBe(2);
+    expect(calls).toBe(5);
   });
 
   it("rejects unsupported voices without using a key", async () => {

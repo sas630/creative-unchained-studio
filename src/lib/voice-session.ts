@@ -15,10 +15,9 @@ export class VoiceKeyRotation {
   }
   select(count: number, now = Date.now()) {
     const start = this.reserve(count);
-    const available = Array.from({ length: count }, (_, i) => (start + i) % count).filter(
+    return Array.from({ length: count }, (_, i) => (start + i) % count).filter(
       (i) => (this.unavailable.get(i) ?? 0) <= now,
     );
-    return available.slice(0, 2);
   }
   reset() {
     this.offset = 0;
