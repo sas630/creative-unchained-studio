@@ -1401,3 +1401,33 @@ html[data-wallpaper-motion="true"] body {
     background-size: cover;
   }
 }
+
+/* Busca: destaque temporário na mensagem encontrada */
+@keyframes message-highlight-fade {
+  from {
+    background-color: color-mix(in srgb, var(--primary) 26%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 26%, transparent);
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.message-highlight {
+  animation: message-highlight-fade 3s ease-out forwards;
+  border-radius: 1rem;
+}
+
+/* Imagem gerada da cena */
+.scene-image-frame {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.scene-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

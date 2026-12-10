@@ -46,6 +46,7 @@ type ChatBody = {
   alternatives?: string[] | null;
   raw?: boolean;
   continueText?: string | null;
+  memoryFacts?: string | null;
 };
 
 // Auto-regulagem: lembra o último provedor que funcionou (por instância).
@@ -77,6 +78,8 @@ function buildSystemPrompt(body: ChatBody) {
   if (c?.persona) lines.push(`Persona:\n${c.persona}`);
   if (c?.scenario) lines.push(`Cenário:\n${c.scenario}`);
   if (body.userName) lines.push(`\nO usuário se chama ${body.userName}.`);
+  if (body.memoryFacts?.trim())
+    lines.push(`\n# Memória da história (fatos canônicos — siga à risca)\n${body.memoryFacts.trim()}`);
   if (body.userPersona?.trim()) lines.push(`\n# Persona do usuário (quem ele interpreta — sempre lembre disso)\n${body.userPersona.trim()}`);
   if (body.styleInstructions) lines.push(`\nInstruções de estilo do usuário:\n${body.styleInstructions}`);
   if (body.intense) lines.push(`\n${INTENSE_RULES(c?.name)}`);

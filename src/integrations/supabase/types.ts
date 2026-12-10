@@ -63,6 +63,108 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_images: {
+        Row: {
+          caption: string | null
+          chat_id: string
+          created_at: string
+          id: string
+          image_url: string
+          message_id: string | null
+          style: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          chat_id: string
+          created_at?: string
+          id?: string
+          image_url: string
+          message_id?: string | null
+          style: string
+          user_id?: string
+        }
+        Update: {
+          caption?: string | null
+          chat_id?: string
+          created_at?: string
+          id?: string
+          image_url?: string
+          message_id?: string | null
+          style?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_images_chat_id_fkey"
+            columns: ["chat_id"]
+            isOneToOne: false
+            referencedRelation: "chats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_images_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "chat_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_images_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_memories: {
+        Row: {
+          category: string
+          chat_id: string
+          content: string
+          created_at: string
+          id: string
+          source: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          chat_id: string
+          content: string
+          created_at?: string
+          id?: string
+          source?: string
+          user_id?: string
+        }
+        Update: {
+          category?: string
+          chat_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_memories_chat_id_fkey"
+            columns: ["chat_id"]
+            isOneToOne: false
+            referencedRelation: "chats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_memories_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_messages: {
         Row: {
           alternatives: NonNullable<Json>

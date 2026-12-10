@@ -1,7 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -13,6 +13,8 @@ import {
   Flame,
   Bold,
   GitBranch,
+  ImageIcon,
+  Brain,
   Pencil,
   RotateCcw,
   Send,
@@ -46,9 +48,25 @@ import {
 } from "@/components/ui/dialog";
 import { TrashedChat } from "@/components/TrashedChat";
 import { AppearanceDialog, ComfortModeButton, MidnightModeButton } from "@/components/AppearanceControls";
+import { MemoryModePanel, memoriesToPromptFacts } from "@/components/MemoryModePanel";
 import { loadChatMessages } from "@/lib/chat-trash";
+import { z } from "zod";
+
+const SceneStyles = {
+  original: "Obra original",
+  anime: "Anime",
+  manga: "Mangá",
+  digital: "Ilustração digital",
+  cinematic: "Cinematográfico",
+} as const;
+type SceneStyle = keyof typeof SceneStyles;
+
+const searchSchema = z.object({
+  msg: z.string().optional(),
+});
 
 export const Route = createFileRoute("/_authenticated/chat/$chatId")({
+  validateSearch: searchSchema,
   head: () => ({
     meta: [
       { title: "Roleplay — Lumen" },
