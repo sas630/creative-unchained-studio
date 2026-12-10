@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { LoaderCircle, Search, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { norm, parseDateQuery } from "@/lib/search-date";
@@ -73,6 +75,46 @@ function SearchPage() {
     return (i > 60 ? "…" : "") + m.content.slice(Math.max(0, i - 60), i + 140) + "…";
   };
 
+  // Busca por IA: entende a pergunta em linguagem natural e extrai palavras-chave.
+  const [aiBusy, setAiBusy] = useState(false);
+  async function searchWithAi() {
+    const question = q.trim();
+    if (!question || !msgs.data || aiBusy) return;
+    setAiBusy(true);
+    try {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("gemini_api_keys,gemini_model")
+        .maybeSingle();
+      const res = await fetch("/api/ai-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          geminiKeys: profile?.gemini_api_keys ?? "",
+          geminiModel: profile?.gemini_model ?? "",
+        }),
+      });
+      const json = (await res.json().catch(() => null)) as
+        | { keywords?: string[]; error?: string }
+        | null;
+      if (!res.ok || !json?.keywords?.length) {
+        throw new Error(json?.error || "A IA não conseguiu interpretar a busca.");
+      }
+      const aiQ = json.keywords.join(" ");
+      setQ(aiQ);
+      const found = msgs.data.filter((m) => {
+        if (!chats.data?.has(m.chat_id)) return false;
+        return json.keywords!.every((w) => m.n.includes(norm(w)));
+      });
+      if (found.length === 0) toast("A IA não encontrou mensagens com esse sentido. Tente outras palavras.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "A busca por IA falhou.");
+    } finally {
+      setAiBusy(false);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -83,19 +125,46 @@ function SearchPage() {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && q.trim()) {
+                e.preventDefault();
+                void searchWithAi();
+              }
+            }}
             placeholder='Ex.: "beijo", "ontem", "sábado passado", "15/10 matsumi"'
             className="pl-9"
           />
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {msgs.isLoading ? "Carregando mensagens…" : q.trim() ? `${results.length} resultado(s)` : `${msgs.data?.length ?? 0} mensagens prontas para busca`}
-        </p>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <p className="text-xs text-muted-foreground">
+            {msgs.isLoading
+              ? "Carregando mensagens…"
+              : q.trim()
+                ? `${results.length} resultado(s)`
+                : `${msgs.data?.length ?? 0} mensagens prontas para busca`}
+          </p>
+          <Button
+            size="sm"
+            variant="secondary"
+            className="h-7 gap-1.5 text-xs"
+            disabled={aiBusy || !q.trim() || msgs.isLoading}
+            onClick={() => void searchWithAi()}
+          >
+            {aiBusy ? (
+              <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" />
+            ) : (
+              <Sparkles className="size-3.5" />
+            )}
+            {aiBusy ? "Interpretando…" : "Buscar com IA"}
+          </Button>
+        </div>
         <ul className="mt-4 space-y-2">
           {results.map((m) => (
             <li key={m.id}>
               <Link
                 to="/chat/$chatId"
                 params={{ chatId: m.chat_id }}
+                search={{ msg: m.id }}
                 className="block rounded-lg border border-border bg-card p-3 hover:bg-secondary"
               >
                 <div className="flex justify-between text-xs text-muted-foreground">

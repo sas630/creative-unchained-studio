@@ -48,7 +48,7 @@ import {
 } from "@/components/ui/dialog";
 import { TrashedChat } from "@/components/TrashedChat";
 import { AppearanceDialog, ComfortModeButton, MidnightModeButton } from "@/components/AppearanceControls";
-import { MemoryModePanel, memoriesToPromptFacts } from "@/components/MemoryModePanel";
+import { MemoryModePanel, memoriesToPromptFacts, type MemoryRow } from "@/components/MemoryModePanel";
 import { loadChatMessages } from "@/lib/chat-trash";
 import { z } from "zod";
 
@@ -89,8 +89,18 @@ type Snapshot = {
   accent?: string | null;
 };
 
+type SceneImageRow = {
+  id: string;
+  message_id: string | null;
+  image_url: string;
+  style: string;
+  caption: string | null;
+  created_at: string;
+};
+
 function ChatRoom() {
   const { chatId } = Route.useParams();
+  const { msg: highlightMessageId } = Route.useSearch();
 
   const { data, isLoading } = useQuery({
     queryKey: ["chat", chatId],
@@ -138,6 +148,7 @@ function ChatRoom() {
     <ChatSurface
       key={chatId}
       chatId={chatId}
+      highlightMessageId={highlightMessageId}
       title={data.chat.title}
       snapshot={(data.chat.character_snapshot as Snapshot | null) ?? null}
       initialMessages={initial}
@@ -158,12 +169,14 @@ function ChatSurface({
   initialMessages,
   initialAlts,
   profile,
+  highlightMessageId,
 }: {
   initialAlts: Record<string, string[]>;
   chatId: string;
   title: string;
   snapshot: Snapshot | null;
   initialMessages: UIMessage[];
+  highlightMessageId?: string | null;
   profile: {
     display_name: string | null;
     user_persona?: string | null;
@@ -179,6 +192,7 @@ function ChatSurface({
   } | null;
 }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [input, setInput] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState("");
@@ -225,6 +239,43 @@ function ChatSurface({
     toast(next ? "Modo picante ligado." : "Modo picante desligado.");
   }
 
+  const memoriesQuery = useQuery({
+    queryKey: ["chat-memories", chatId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("chat_memories")
+        .select("id,content,category,source")
+        .eq("chat_id", chatId)
+        .order("created_at");
+      if (error) throw error;
+      return data as MemoryRow[];
+    },
+  });
+  const memoryFacts = memoriesToPromptFacts(memoriesQuery.data);
+
+  const imagesQuery = useQuery({
+    queryKey: ["chat-images", chatId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("chat_images")
+        .select("id,message_id,image_url,style,caption,created_at")
+        .eq("chat_id", chatId)
+        .order("created_at");
+      if (error) throw error;
+      return (data ?? []) as SceneImageRow[];
+    },
+  });
+  const imagesByMessage = useMemo(() => {
+    const map: Record<string, SceneImageRow[]> = {};
+    for (const img of imagesQuery.data ?? []) {
+      const key = img.message_id ?? "";
+      (map[key] ??= []).push(img);
+    }
+    return map;
+  }, [imagesQuery.data]);
+
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
@@ -255,6 +306,7 @@ function ChatSurface({
           intense,
           spicy,
           chatId,
+          memoryFacts,
         },
         headers: async (): Promise<Record<string, string>> => {
           const { data } = await supabase.auth.getSession();
@@ -262,7 +314,7 @@ function ChatSurface({
           return token ? { Authorization: `Bearer ${token}` } : {};
         },
       }),
-    [snapshot, profile, intense, spicy, chatId],
+    [snapshot, profile, intense, spicy, chatId, memoryFacts],
   );
 
   const [alts, setAlts] = useState<Record<string, string[]>>(initialAlts);
@@ -390,6 +442,99 @@ function ChatSurface({
       .eq("content", current);
   }
 
+  // Salto direto da busca: rola até a mensagem e destaca temporariamente.
+  useEffect(() => {
+    if (!highlightMessageId) return;
+    setHighlightId(highlightMessageId);
+    const jump = setTimeout(() => {
+      document
+        .querySelector(`[data-message-id="${CSS.escape(highlightMessageId)}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 400);
+    const clear = setTimeout(() => {
+      setHighlightId(null);
+      void navigate({ to: ".", search: true, replace: true });
+    }, 3600);
+    return () => {
+      clearTimeout(jump);
+      clearTimeout(clear);
+    };
+  }, [highlightMessageId, navigate]);
+
+  // ---- Imagem da cena (estilos visuais) ----
+  const [imageStyle, setImageStyle] = useState<SceneStyle>("original");
+  useEffect(() => {
+    const saved = localStorage.getItem(`lumen-img-style-${chatId}`) as SceneStyle | null;
+    if (saved && saved in SceneStyles) setImageStyle(saved);
+  }, [chatId]);
+  const [imgOpen, setImgOpen] = useState(false);
+  const [imgBusy, setImgBusy] = useState(false);
+
+  async function generateSceneImage() {
+    if (imgBusy) return;
+    setImgBusy(true);
+    try {
+      const context = messages
+        .filter((m) => !isFallback(m) && textOf(m))
+        .slice(-12)
+        .map((m) => `${m.role === "user" ? "Usuário" : snapshot?.name ?? "Personagem"}: ${textOf(m)}`)
+        .join("\n\n");
+      const { data: s } = await supabase.auth.getSession();
+      const token = s.session?.access_token;
+      const { data: profileRow } = await supabase
+        .from("profiles")
+        .select("gemini_api_keys")
+        .maybeSingle();
+      const res = await fetch("/api/scene-image", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          context,
+          style: imageStyle,
+          characterName: snapshot?.name,
+          userName: profile?.display_name,
+          geminiKeys: profileRow?.gemini_api_keys ?? "",
+        }),
+      });
+      const json = (await res.json().catch(() => null)) as
+        | { dataUrl?: string; error?: string }
+        | null;
+      if (!res.ok || !json?.dataUrl) {
+        throw new Error(json?.error || "Não foi possível gerar a imagem.");
+      }
+      const last = [...messages].reverse().find((m) => !isFallback(m) && textOf(m));
+      let messageId: string | null = null;
+      if (last) {
+        const { data: row } = await supabase
+          .from("chat_messages")
+          .select("id")
+          .eq("chat_id", chatId)
+          .eq("role", last.role)
+          .eq("content", textOf(last))
+          .limit(1)
+          .maybeSingle();
+        messageId = row?.id ?? null;
+      }
+      const { error } = await supabase.from("chat_images").insert({
+        chat_id: chatId,
+        message_id: messageId,
+        style: imageStyle,
+        image_url: json.dataUrl,
+      });
+      if (error) throw error;
+      await queryClient.invalidateQueries({ queryKey: ["chat-images", chatId] });
+      setImgOpen(false);
+      toast.success("Imagem da cena criada.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível gerar a imagem.");
+    } finally {
+      setImgBusy(false);
+    }
+  }
+
   // ---- Continuar no mesmo balão / nova versão de qualquer fala ----
   const [workingId, setWorkingId] = useState<string | null>(null);
   async function streamRaw(
@@ -426,6 +571,7 @@ function ChatSurface({
         intense,
         spicy,
         chatId,
+        memoryFacts,
         raw: true,
         messages: history,
         ...extra,
@@ -553,6 +699,7 @@ function ChatSurface({
             content: buildRoleplaySystemPrompt({
               character: snapshot,
               userName: profile?.display_name ?? null,
+              memoryFacts: memoryFacts || null,
               styleInstructions:
                 [profile?.style_instructions, intense ? INTENSE_RULES(snapshot?.name) : ""]
                   .filter(Boolean)
@@ -765,7 +912,12 @@ function ChatSurface({
     if (isLoading) return;
     const index = messages.findIndex((m) => m.id === target.id);
     if (index < 0) return;
-    const kept = messages.slice(0, index + 1).filter((m) => !isFallback(m) && textOf(m));
+    // Copia as mensagens do histórico em ordem e persiste cada uma com um
+    // created_at crescente (1s entre elas): sem isso, todas ficam com o mesmo
+    // horário e a reordenação por (created_at, id) embaralha/corta o histórico.
+    const kept = messages
+      .slice(0, index + 1)
+      .filter((m) => !isFallback(m) && textOf(m));
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) return;
     const { data: chat, error } = await supabase
@@ -782,12 +934,14 @@ function ChatSurface({
       return;
     }
     if (kept.length > 0) {
+      const base = Date.now() - kept.length * 1000;
       const { error: msgError } = await supabase.from("chat_messages").insert(
-        kept.map((m) => ({
+        kept.map((m, i) => ({
           chat_id: chat.id,
           user_id: auth.user!.id,
           role: m.role,
           content: textOf(m),
+          created_at: new Date(base + i * 1000).toISOString(),
         })),
       );
       if (msgError) {
@@ -827,6 +981,82 @@ function ChatSurface({
           )}
         </div>
         <div className="ml-auto flex shrink-0 gap-1">
+          <Dialog open={imgOpen} onOpenChange={setImgOpen}>
+            <DialogTrigger asChild>
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={isLoading || messages.length === 0}
+                aria-label="Imagem da cena"
+                title="Gerar imagem da cena atual"
+              >
+                <ImageIcon className="size-4" />
+                <span className="hidden md:inline">Imagem</span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Imagem da cena</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Escolha o estilo visual: a IA usa as últimas falas da conversa para ilustrar a
+                  cena.
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {(Object.keys(SceneStyles) as SceneStyle[]).map((s) => (
+                    <Button
+                      key={s}
+                      type="button"
+                      size="sm"
+                      variant={imageStyle === s ? "default" : "outline"}
+                      className="h-8 px-2.5 text-xs"
+                      onClick={() => {
+                        setImageStyle(s);
+                        localStorage.setItem(`lumen-img-style-${chatId}`, s);
+                      }}
+                    >
+                      {SceneStyles[s]}
+                    </Button>
+                  ))}
+                </div>
+                <Button
+                  className="w-full"
+                  disabled={imgBusy}
+                  onClick={() => void generateSceneImage()}
+                >
+                  {imgBusy ? (
+                    <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />
+                  ) : (
+                    <ImageIcon className="size-4" />
+                  )}
+                  {imgBusy ? "Pintando a cena… (pode levar até 1 min)" : "Gerar imagem"}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label="Modo memória"
+                title="Modo memória: fatos, regras e eventos que a IA sempre lembra"
+              >
+                <Brain className="size-4" />
+                <span className="hidden md:inline">Memória</span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[85dvh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Modo memória</DialogTitle>
+              </DialogHeader>
+              <MemoryModePanel
+                chatId={chatId}
+                messages={messages.map((m) => ({ id: m.id, role: m.role, content: textOf(m) }))}
+              />
+            </DialogContent>
+          </Dialog>
           <Button
             size="sm"
             variant={spicy ? "destructive" : "ghost"}
@@ -913,7 +1143,8 @@ function ChatSurface({
                 messages.map((m) => (
                   <div
                     key={m.id}
-                    className={`group flex flex-col gap-1 ${m.role === "user" ? "items-end" : "items-start"}`}
+                    data-message-id={m.id}
+                    className={`group flex flex-col gap-1 ${m.role === "user" ? "items-end" : "items-start"} ${highlightId === m.id ? "message-highlight" : ""}`}
                   >
                     {editingId === m.id ? (
                       <EditMessageForm
@@ -1004,6 +1235,17 @@ function ChatSurface({
                         >
                           <GitBranch className="size-3.5" />
                         </Button>
+                        {m.role === "assistant" && !isFallback(m) &&
+                          (imagesByMessage[m.id]?.length ? (
+                            <button
+                              type="button"
+                              className="scene-image-frame max-w-[92%]"
+                              onClick={() => setImgOpen(true)}
+                              title="Ver imagens geradas desta cena"
+                            >
+                              <img src={imagesByMessage[m.id][0].image_url} alt="Ilustração da cena" loading="lazy" />
+                            </button>
+                          ) : null)}
                         {!isFallback(m) && (
                           <Button
                             size="icon"
@@ -1087,6 +1329,7 @@ function ChatSurface({
                 voiceOptions,
                 alts,
                 workingId,
+                highlightId,
               ],
             )}
 

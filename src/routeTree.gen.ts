@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as ApiAiSearchRouteImport } from './routes/api/ai-search'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiLocalProxyRouteImport } from './routes/api/local-proxy'
 import { Route as ApiMemoryExtractRouteImport } from './routes/api/memory-extract'
@@ -51,6 +52,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAiSearchRoute = ApiAiSearchRouteImport.update({
+  id: '/api/ai-search',
+  path: '/api/ai-search',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/search': typeof AuthenticatedSearchRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/api/ai-search': typeof ApiAiSearchRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
   '/api/memory-extract': typeof ApiMemoryExtractRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/search': typeof AuthenticatedSearchRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/api/ai-search': typeof ApiAiSearchRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
   '/api/memory-extract': typeof ApiMemoryExtractRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/api/ai-search': typeof ApiAiSearchRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
   '/api/memory-extract': typeof ApiMemoryExtractRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/search'
     | '/settings'
+    | '/api/ai-search'
     | '/api/chat'
     | '/api/local-proxy'
     | '/api/memory-extract'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/search'
     | '/settings'
+    | '/api/ai-search'
     | '/api/chat'
     | '/api/local-proxy'
     | '/api/memory-extract'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/search'
     | '/_authenticated/settings'
+    | '/api/ai-search'
     | '/api/chat'
     | '/api/local-proxy'
     | '/api/memory-extract'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiAiSearchRoute: typeof ApiAiSearchRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiLocalProxyRoute: typeof ApiLocalProxyRoute
   ApiMemoryExtractRoute: typeof ApiMemoryExtractRoute
@@ -291,6 +304,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/ai-search': {
+      id: '/api/ai-search'
+      path: '/api/ai-search'
+      fullPath: '/api/ai-search'
+      preLoaderRoute: typeof ApiAiSearchRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
       id: '/api/chat'
@@ -413,6 +433,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiAiSearchRoute: ApiAiSearchRoute,
   ApiChatRoute: ApiChatRoute,
   ApiLocalProxyRoute: ApiLocalProxyRoute,
   ApiMemoryExtractRoute: ApiMemoryExtractRoute,
