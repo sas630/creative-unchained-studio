@@ -16,6 +16,8 @@ import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiLocalProxyRouteImport } from './routes/api/local-proxy'
+import { Route as ApiMemoryExtractRouteImport } from './routes/api/memory-extract'
+import { Route as ApiSceneImageRouteImport } from './routes/api/scene-image'
 import { Route as ApiStoryRouteImport } from './routes/api/story'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as CharactersIndexRouteImport } from './routes/characters.index'
@@ -58,6 +60,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const ApiLocalProxyRoute = ApiLocalProxyRouteImport.update({
   id: '/api/local-proxy',
   path: '/api/local-proxy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMemoryExtractRoute = ApiMemoryExtractRouteImport.update({
+  id: '/api/memory-extract',
+  path: '/api/memory-extract',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSceneImageRoute = ApiSceneImageRouteImport.update({
+  id: '/api/scene-image',
+  path: '/api/scene-image',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStoryRoute = ApiStoryRouteImport.update({
@@ -116,6 +128,8 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
+  '/api/memory-extract': typeof ApiMemoryExtractRoute
+  '/api/scene-image': typeof ApiSceneImageRoute
   '/api/story': typeof ApiStoryRoute
   '/api/tts': typeof ApiTtsRoute
   '/characters/$characterId': typeof CharactersCharacterIdRoute
@@ -133,6 +147,8 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
+  '/api/memory-extract': typeof ApiMemoryExtractRoute
+  '/api/scene-image': typeof ApiSceneImageRoute
   '/api/story': typeof ApiStoryRoute
   '/api/tts': typeof ApiTtsRoute
   '/characters/$characterId': typeof CharactersCharacterIdRoute
@@ -152,6 +168,8 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/local-proxy': typeof ApiLocalProxyRoute
+  '/api/memory-extract': typeof ApiMemoryExtractRoute
+  '/api/scene-image': typeof ApiSceneImageRoute
   '/api/story': typeof ApiStoryRoute
   '/api/tts': typeof ApiTtsRoute
   '/characters/$characterId': typeof CharactersCharacterIdRoute
@@ -171,6 +189,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/chat'
     | '/api/local-proxy'
+    | '/api/memory-extract'
+    | '/api/scene-image'
     | '/api/story'
     | '/api/tts'
     | '/characters/$characterId'
@@ -188,6 +208,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/chat'
     | '/api/local-proxy'
+    | '/api/memory-extract'
+    | '/api/scene-image'
     | '/api/story'
     | '/api/tts'
     | '/characters/$characterId'
@@ -206,6 +228,8 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/api/chat'
     | '/api/local-proxy'
+    | '/api/memory-extract'
+    | '/api/scene-image'
     | '/api/story'
     | '/api/tts'
     | '/characters/$characterId'
@@ -223,6 +247,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiLocalProxyRoute: typeof ApiLocalProxyRoute
+  ApiMemoryExtractRoute: typeof ApiMemoryExtractRoute
+  ApiSceneImageRoute: typeof ApiSceneImageRoute
   ApiStoryRoute: typeof ApiStoryRoute
   ApiTtsRoute: typeof ApiTtsRoute
   CharactersCharacterIdRoute: typeof CharactersCharacterIdRoute
@@ -278,6 +304,20 @@ declare module '@tanstack/react-router' {
       path: '/api/local-proxy'
       fullPath: '/api/local-proxy'
       preLoaderRoute: typeof ApiLocalProxyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/memory-extract': {
+      id: '/api/memory-extract'
+      path: '/api/memory-extract'
+      fullPath: '/api/memory-extract'
+      preLoaderRoute: typeof ApiMemoryExtractRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/scene-image': {
+      id: '/api/scene-image'
+      path: '/api/scene-image'
+      fullPath: '/api/scene-image'
+      preLoaderRoute: typeof ApiSceneImageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/story': {
@@ -375,6 +415,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ApiChatRoute: ApiChatRoute,
   ApiLocalProxyRoute: ApiLocalProxyRoute,
+  ApiMemoryExtractRoute: ApiMemoryExtractRoute,
+  ApiSceneImageRoute: ApiSceneImageRoute,
   ApiStoryRoute: ApiStoryRoute,
   ApiTtsRoute: ApiTtsRoute,
   CharactersCharacterIdRoute: CharactersCharacterIdRoute,
