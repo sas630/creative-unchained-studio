@@ -1030,7 +1030,7 @@ function ChatSurface({
                   ) : (
                     <ImageIcon className="size-4" />
                   )}
-                  {imgBusy ? "Pintando a cena… (pode levar até 1 min)" : "Gerar imagem"}
+                  {imgBusy ? "Pintando a cena… (até ~30s)" : "Gerar imagem"}
                 </Button>
               </div>
             </DialogContent>

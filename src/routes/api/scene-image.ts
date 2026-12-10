@@ -36,7 +36,8 @@ const SCENE_SYSTEM = [
 ].join(" ");
 
 const IMAGE_MODEL = "gemini-2.5-flash-image";
-const IMAGE_TIMEOUT_MS = 90_000;
+// O proxy do preview encerra requisições longas (~25s): manter bem abaixo disso.
+const IMAGE_TIMEOUT_MS = 24_000;
 
 async function generateSceneImage(
   model: string,
@@ -109,6 +110,7 @@ export const Route = createFileRoute("/api/scene-image")({
           let lastError: unknown = null;
           for (const model of models) {
             for (const key of keys) {
+              if (ac.signal.aborted) break;
               try {
                 const img = await generateSceneImage(model, key, body, ac.signal);
                 return Response.json({
@@ -124,7 +126,11 @@ export const Route = createFileRoute("/api/scene-image")({
             }
           }
           const msg =
-            lastError instanceof Error ? lastError.message : "Não foi possível gerar a imagem.";
+            lastError instanceof Error
+              ? ac.signal.aborted
+                ? "O Google demorou demais para pintar a cena. Tente de novo em instantes."
+                : lastError.message
+              : "Não foi possível gerar a imagem.";
           return Response.json({ error: msg }, { status: 502 });
         } finally {
           clearTimeout(timer);
