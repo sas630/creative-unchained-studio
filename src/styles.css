@@ -1355,10 +1355,13 @@ html[data-appearance][data-midnight="true"] {
 }
 
 html[data-appearance][data-midnight="true"] body {
+  /* Véu escuro por cima + cenário noturno por baixo. O fallback do cenário é um
+     gradiente invisível: `none` numa lista de camadas invalida a declaração inteira. */
   background-image: linear-gradient(
-    color-mix(in oklab, var(--theme-bg) 22%, oklch(0.08 0.01 260)),
-    color-mix(in oklab, var(--theme-bg) 14%, oklch(0.08 0.01 260))
-  ), var(--midnight-wallpaper, none);
+      color-mix(in oklab, var(--theme-bg) 22%, oklch(0.08 0.01 260)),
+      color-mix(in oklab, var(--theme-bg) 14%, oklch(0.08 0.01 260))
+    ),
+    var(--midnight-wallpaper, linear-gradient(transparent, transparent));
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

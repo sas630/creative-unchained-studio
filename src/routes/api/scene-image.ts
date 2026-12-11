@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { parseApiKeyList } from "@/lib/ai-gateway.server";
 
 type SceneImageBody = {
   context?: string;
@@ -35,9 +36,44 @@ const SCENE_SYSTEM = [
   "Responda apenas com a imagem.",
 ].join(" ");
 
-const IMAGE_MODEL = "gemini-2.5-flash-image";
+// Modelos de imagem atuais do tier gratuito. Os antigos (gemini-2.5-flash-image,
+// gemini-2.0-…-image-generation) respondem 404 para chaves novas do AI Studio.
+const IMAGE_MODELS = [
+  "gemini-3.1-flash-image",
+  "gemini-flash-image-latest",
+  "gemini-2.5-flash-image",
+];
 // O proxy do preview encerra requisições longas (~25s): manter bem abaixo disso.
 const IMAGE_TIMEOUT_MS = 24_000;
+
+type GeminiError = Error & { statusCode?: number; responseBody?: string };
+
+function isAuthFailure(err: GeminiError) {
+  const body = err.responseBody ?? "";
+  return (
+    err.statusCode === 401 ||
+    err.statusCode === 403 ||
+    /API_KEY_INVALID|Invalid Auth key|PERMISSION_DENIED/i.test(body)
+  );
+}
+
+function isModelUnavailable(err: GeminiError) {
+  return (
+    err.statusCode === 404 ||
+    /not found|is not supported|doesn't exist|não está disponível/i.test(err.responseBody ?? "")
+  );
+}
+
+function isQuota(err: GeminiError) {
+  return err.statusCode === 429 || /quota|resource.?exhausted|rate.?limit/i.test(err.responseBody ?? "");
+}
+
+function friendlyMessage(err: GeminiError, exhaustedAllKeys: boolean) {
+  if (exhaustedAllKeys && err.statusCode === 429) {
+    return "As chaves do Google chegaram ao limite de imagens por agora. As cotas grátis recarregam por volta da meia-noite (horário do Pacific).";
+  }
+  return err.message || "Não foi possível gerar a imagem.";
+}
 
 async function generateSceneImage(
   model: string,
@@ -95,33 +131,39 @@ export const Route = createFileRoute("/api/scene-image")({
     handlers: {
       POST: async ({ request }) => {
         const body = (await request.json().catch(() => ({}))) as SceneImageBody;
-        const keys = [...new Set((body.geminiKeys ?? "").split(/[\s,;]+/).filter((k) => k.length > 10))];
+        const keys = parseApiKeyList(body.geminiKeys);
         if (keys.length === 0) {
           return Response.json(
             { error: "Adicione uma chave grátis do Google Gemini em Ajustes para gerar imagens." },
             { status: 400 },
           );
         }
-        const styles = body.style && STYLES[body.style] ? [body.style] : ["original"];
-        const models = [IMAGE_MODEL, "gemini-2.0-flash-preview-image-generation"];
+        const style = body.style && STYLES[body.style] ? body.style : "original";
         const ac = new AbortController();
         const timer = setTimeout(() => ac.abort(), IMAGE_TIMEOUT_MS);
         try {
-          let lastError: unknown = null;
-          for (const model of models) {
+          let lastError: GeminiError | null = null;
+          let quotaKeys = 0;
+          outer: for (const model of IMAGE_MODELS) {
             for (const key of keys) {
-              if (ac.signal.aborted) break;
+              if (ac.signal.aborted) break outer;
               try {
                 const img = await generateSceneImage(model, key, body, ac.signal);
                 return Response.json({
                   dataUrl: `data:${img.mimeType};base64,${img.data}`,
-                  style: styles[0],
+                  style,
                 });
               } catch (error) {
-                lastError = error;
-                const status = (error as { statusCode?: number }).statusCode;
-                // 400 em imagem geralmente é o modelo indisponível; 429 é cota da chave.
-                if (status !== 400) break;
+                const err = error as GeminiError;
+                lastError = err;
+                if (ac.signal.aborted) break outer;
+                if (isAuthFailure(err) || isModelUnavailable(err)) continue; // próxima chave/modelo
+                if (isQuota(err)) {
+                  quotaKeys += 1;
+                  continue; // cota desta chave estourou: tenta a próxima
+                }
+                if (err.statusCode === 400) continue; // pedido recusado: pode ser modelo
+                break outer; // erro desconhecido: não queima as demais chaves
               }
             }
           }
@@ -129,7 +171,7 @@ export const Route = createFileRoute("/api/scene-image")({
             lastError instanceof Error
               ? ac.signal.aborted
                 ? "O Google demorou demais para pintar a cena. Tente de novo em instantes."
-                : lastError.message
+                : friendlyMessage(lastError, quotaKeys >= keys.length)
               : "Não foi possível gerar a imagem.";
           return Response.json({ error: msg }, { status: 502 });
         } finally {

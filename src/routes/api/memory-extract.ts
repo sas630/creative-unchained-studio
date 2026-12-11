@@ -63,8 +63,19 @@ export const Route = createFileRoute("/api/memory-extract")({
         const chosen = resolveGeminiModelId(body.geminiModel);
         const models = [chosen, ...GEMINI_MODELS.filter((m) => m !== chosen)];
 
+        type GatewayError = Error & { statusCode?: number; responseBody?: string };
+        const isAuthFailure = (err: GatewayError) =>
+          err.statusCode === 401 ||
+          err.statusCode === 403 ||
+          /API_KEY_INVALID|Invalid Auth key|PERMISSION_DENIED/i.test(err.responseBody ?? "");
+        const isModelUnavailable = (err: GatewayError) =>
+          err.statusCode === 404 || /not found|is not supported|doesn't exist/i.test(err.responseBody ?? "");
+        const isQuota = (err: GatewayError) =>
+          err.statusCode === 429 || /quota|resource.?exhausted|rate.?limit/i.test(err.responseBody ?? "");
+
         let lastError: unknown = null;
-        for (const modelId of models) {
+        let quotaKeys = 0;
+        outer: for (const modelId of models) {
           for (const key of keys) {
             try {
               const { text } = await generateText({
@@ -77,12 +88,24 @@ export const Route = createFileRoute("/api/memory-extract")({
               const memories = parseMemories(text);
               return Response.json({ memories });
             } catch (error) {
-              lastError = error;
+              const err = error as GatewayError;
+              lastError = err;
+              if (isAuthFailure(err) || isModelUnavailable(err)) continue; // próxima chave/modelo
+              if (isQuota(err)) {
+                quotaKeys += 1;
+                continue; // cota desta chave estourou: tenta a próxima
+              }
+              if (err.statusCode === 400) continue; // pedido recusado: pode ser modelo
+              break outer; // erro desconhecido: não queima as demais chaves
             }
           }
         }
         const msg =
-          lastError instanceof Error ? lastError.message : "Não foi possível extrair memórias.";
+          lastError instanceof Error
+            ? quotaKeys >= keys.length && (lastError as GatewayError).statusCode === 429
+              ? "As chaves do Google chegaram ao limite por agora. As cotas grátis recarregam por volta da meia-noite (horário do Pacific)."
+              : lastError.message
+            : "Não foi possível extrair memórias.";
         return Response.json({ error: msg }, { status: 502 });
       },
     },

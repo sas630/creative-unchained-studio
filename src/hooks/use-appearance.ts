@@ -30,6 +30,7 @@ function applyAppearance() {
   // tratamento noturno (escuro e dessaturado) em vez de sumir; motion é outra opção à parte.
   const body = document.body;
   if (!snapshot.wallpaper) {
+    root.style.removeProperty("--midnight-wallpaper");
     body.style.backgroundImage = "none";
     body.style.animation = "none";
     return;
@@ -45,6 +46,7 @@ function applyAppearance() {
     body.style.animation = "none";
     return;
   }
+  root.style.removeProperty("--midnight-wallpaper");
   body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) ${overlay}%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
   body.style.backgroundSize = snapshot.animatedWallpaper ? "118% auto" : "cover";
   body.style.backgroundPosition = "center";
