@@ -150,7 +150,9 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     sourcePage: "https://anibg.com/backgrounds/school-hallway/",
     scenes: [
       { scene: "bg-415", title: "Corredor da escola na chuva" },
-      { scene: "bg-311", title: "Corredor chuvoso" },
+      { scene: "bg-225", title: "Ponto de ônibus na chuva" },
+      { scene: "bg-207", title: "Rua molhada depois da chuva" },
+      { scene: "bg-246", title: "Café na janela com chuva" },
     ],
   },
   forest: {

@@ -1129,7 +1129,7 @@ function ChatSurface({
       </header>
 
       <div className="shrink-0 border-b border-border/60 px-4 py-1">
-        <div className="mx-auto flex max-w-3xl justify-end gap-1">
+        <div className="mx-auto flex max-w-3xl flex-wrap justify-end gap-1">
           <ComfortModeButton />
           <MidnightModeButton />
           <AppearanceDialog />
