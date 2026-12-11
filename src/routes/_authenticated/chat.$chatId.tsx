@@ -49,6 +49,7 @@ import {
 import { TrashedChat } from "@/components/TrashedChat";
 import { AppearanceDialog, ComfortModeButton, MidnightModeButton } from "@/components/AppearanceControls";
 import { MemoryModePanel, memoriesToPromptFacts, type MemoryRow } from "@/components/MemoryModePanel";
+import { extractAndSaveMemories } from "@/lib/memory-extract";
 import { loadChatMessages } from "@/lib/chat-trash";
 import { z } from "zod";
 
@@ -244,7 +245,7 @@ function ChatSurface({
     queryFn: async () => {
       const { data, error } = await supabase
         .from("chat_memories")
-        .select("id,content,category,source")
+        .select("id,subject,detail,content,category,importance,status,source")
         .eq("chat_id", chatId)
         .order("created_at");
       if (error) throw error;
@@ -425,6 +426,38 @@ function ChatSurface({
     if (isFallback(last)) return;
     setAlts((a) => ({ ...a, [last.id]: [...prev, textOf(last)] }));
   }, [status, messages]);
+
+  // Modo memória: ao fim de cada turno completo (resposta da IA pronta),
+  // extrai novidades a cada 3 turnos — em silêncio, sem travar nada.
+  const turnCount = useRef(0);
+  const extractingTurn = useRef(false);
+  useEffect(() => {
+    if (status !== "ready" || localBusy || extractingTurn.current) return;
+    const last = messages[messages.length - 1];
+    if (!last || last.role !== "assistant" || isFallback(last) || !textOf(last)) return;
+    turnCount.current += 1;
+    if (turnCount.current % 3 !== 0) return;
+    extractingTurn.current = true;
+    void (async () => {
+      try {
+        const saved = await extractAndSaveMemories({
+          chatId,
+          messages: messages.map((m) => ({ role: m.role, content: textOf(m) })),
+          existing: (memoriesQuery.data ?? []).map((m) => ({
+            subject: m.subject,
+            detail: m.detail,
+            content: m.content,
+          })),
+          silent: true,
+        });
+        if (saved > 0) {
+          void queryClient.invalidateQueries({ queryKey: ["chat-memories", chatId] });
+        }
+      } finally {
+        extractingTurn.current = false;
+      }
+    })();
+  }, [status, messages, localBusy, chatId, memoriesQuery.data, queryClient]);
 
   async function pickAlt(m: UIMessage, idx: number) {
     const list = alts[m.id];
@@ -1163,7 +1196,9 @@ function ChatSurface({
                               : "chat-bubble chat-bubble-assistant prose-story max-w-[92%] rounded-2xl rounded-bl-sm bg-card/60 px-5 py-4"
                         }
                       >
-                        <ReactMarkdown>{textOf(m)}</ReactMarkdown>
+                        <div className="whitespace-pre-wrap">
+                          <ReactMarkdown>{textOf(m)}</ReactMarkdown>
+                        </div>
                       </div>
                     )}
 
@@ -1379,7 +1414,10 @@ function ChatSurface({
         stop={speech.stop}
       />
       <form
-        onSubmit={submit}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
+        }}
         className="chat-composer shrink-0 border-t border-border/60 bg-background/75 px-3 py-3 backdrop-blur-xl"
       >
         <div className="mx-auto w-full max-w-3xl">
@@ -1402,20 +1440,17 @@ function ChatSurface({
             rows={1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void submit();
-              }
-            }}
-            placeholder="Escreva sua ação ou fala…"
+            enterKeyHint="enter"
+            inputMode="text"
+            placeholder="Escreva sua ação ou fala… (Enter pula linha)"
             className="max-h-48 min-h-11 resize-none"
           />
           <Button
-            type="submit"
+            type="button"
             size="icon"
             disabled={isLoading || !input.trim()}
             aria-label="Enviar"
+            onClick={() => void submit()}
           >
             <Send className="size-4" />
           </Button>

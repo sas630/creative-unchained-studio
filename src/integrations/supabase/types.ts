@@ -125,8 +125,13 @@ export type Database = {
           chat_id: string
           content: string
           created_at: string
+          detail: string | null
           id: string
+          importance: string
           source: string
+          status: string
+          subject: string | null
+          updated_at: string
           user_id: string
         }
         ComputedFields: never
@@ -135,8 +140,13 @@ export type Database = {
           chat_id: string
           content: string
           created_at?: string
+          detail?: string | null
           id?: string
+          importance?: string
           source?: string
+          status?: string
+          subject?: string | null
+          updated_at?: string
           user_id?: string
         }
         Update: {
@@ -144,8 +154,13 @@ export type Database = {
           chat_id?: string
           content?: string
           created_at?: string
+          detail?: string | null
           id?: string
+          importance?: string
           source?: string
+          status?: string
+          subject?: string | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: [

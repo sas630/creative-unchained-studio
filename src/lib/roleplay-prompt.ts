@@ -32,7 +32,7 @@ function buildSmallModelPrompt(ctx: PromptContext) {
   if (c?.persona) parts.push(`- Personalidade e história: ${c.persona.slice(0, 700)}`);
   if (c?.scenario) parts.push(`- Cena atual: ${c.scenario.slice(0, 300)}`);
   if (ctx.userName) parts.push(`- A pessoa com quem você fala se chama ${ctx.userName}.`);
-  if (ctx.memoryFacts?.trim()) parts.push(`- MEMÓRIA (siga à risca): ${ctx.memoryFacts.trim().slice(0, 900)}`);
+  if (ctx.memoryFacts?.trim()) parts.push(`- MEMÓRIA (siga à risca): ${ctx.memoryFacts.trim().slice(0, 700)}`);
   parts.push(
     "REGRAS:",
     "1. Escreva SEMPRE em português do Brasil.",
@@ -101,7 +101,7 @@ export function buildRoleplaySystemPrompt(ctx: PromptContext) {
   if (c?.scenario) lines.push(`Cenário:\n${c.scenario}`);
   if (ctx.userName) lines.push(`\nO usuário se chama ${ctx.userName}.`);
   if (ctx.memoryFacts?.trim())
-    lines.push(`\n# Memória da história (fatos canônicos — siga à risca)\n${ctx.memoryFacts.trim()}`);
+    lines.push(`\n# Memória da história (fatos canônicos — siga à risca)\n${ctx.memoryFacts.trim().slice(0, 1200)}`);
   if (ctx.styleInstructions) lines.push(`\nInstruções de estilo do usuário:\n${ctx.styleInstructions}`);
   return lines.join("\n");
 }

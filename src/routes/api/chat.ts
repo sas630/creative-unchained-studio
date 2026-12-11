@@ -79,7 +79,7 @@ function buildSystemPrompt(body: ChatBody) {
   if (c?.scenario) lines.push(`Cenário:\n${c.scenario}`);
   if (body.userName) lines.push(`\nO usuário se chama ${body.userName}.`);
   if (body.memoryFacts?.trim())
-    lines.push(`\n# Memória da história (fatos canônicos — siga à risca)\n${body.memoryFacts.trim()}`);
+    lines.push(`\n# Memória da história (fatos canônicos — siga à risca)\n${body.memoryFacts.trim().slice(0, 1200)}`);
   if (body.userPersona?.trim()) lines.push(`\n# Persona do usuário (quem ele interpreta — sempre lembre disso)\n${body.userPersona.trim()}`);
   if (body.styleInstructions) lines.push(`\nInstruções de estilo do usuário:\n${body.styleInstructions}`);
   if (body.intense) lines.push(`\n${INTENSE_RULES(c?.name)}`);
