@@ -28,6 +28,7 @@ import { Route as AuthenticatedChatIndexRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChatChatIdRouteImport } from './routes/_authenticated/chat.$chatId'
 import { Route as AuthenticatedStoriesIndexRouteImport } from './routes/_authenticated/stories.index'
 import { Route as AuthenticatedStoriesStoryIdRouteImport } from './routes/_authenticated/stories.$storyId'
+import { Route as AuthenticatedWallpapersIndexRouteImport } from './routes/_authenticated/wallpapers.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -126,6 +127,12 @@ const AuthenticatedStoriesStoryIdRoute =
     path: '/stories/$storyId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedWallpapersIndexRoute =
+  AuthenticatedWallpapersIndexRouteImport.update({
+    id: '/wallpapers/',
+    path: '/wallpapers/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/stories/$storyId': typeof AuthenticatedStoriesStoryIdRoute
   '/chat/': typeof AuthenticatedChatIndexRoute
   '/stories/': typeof AuthenticatedStoriesIndexRoute
+  '/wallpapers/': typeof AuthenticatedWallpapersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -166,6 +174,7 @@ export interface FileRoutesByTo {
   '/stories/$storyId': typeof AuthenticatedStoriesStoryIdRoute
   '/chat': typeof AuthenticatedChatIndexRoute
   '/stories': typeof AuthenticatedStoriesIndexRoute
+  '/wallpapers': typeof AuthenticatedWallpapersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +197,7 @@ export interface FileRoutesById {
   '/_authenticated/stories/$storyId': typeof AuthenticatedStoriesStoryIdRoute
   '/_authenticated/chat/': typeof AuthenticatedChatIndexRoute
   '/_authenticated/stories/': typeof AuthenticatedStoriesIndexRoute
+  '/_authenticated/wallpapers/': typeof AuthenticatedWallpapersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/stories/$storyId'
     | '/chat/'
     | '/stories/'
+    | '/wallpapers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/stories/$storyId'
     | '/chat'
     | '/stories'
+    | '/wallpapers'
   id:
     | '__root__'
     | '/'
@@ -251,6 +263,7 @@ export interface FileRouteTypes {
     | '/_authenticated/stories/$storyId'
     | '/_authenticated/chat/'
     | '/_authenticated/stories/'
+    | '/_authenticated/wallpapers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -403,6 +416,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStoriesStoryIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/wallpapers/': {
+      id: '/_authenticated/wallpapers/'
+      path: '/wallpapers'
+      fullPath: '/wallpapers/'
+      preLoaderRoute: typeof AuthenticatedWallpapersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -414,6 +434,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedStoriesStoryIdRoute: typeof AuthenticatedStoriesStoryIdRoute
   AuthenticatedChatIndexRoute: typeof AuthenticatedChatIndexRoute
   AuthenticatedStoriesIndexRoute: typeof AuthenticatedStoriesIndexRoute
+  AuthenticatedWallpapersIndexRoute: typeof AuthenticatedWallpapersIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -424,6 +445,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedStoriesStoryIdRoute: AuthenticatedStoriesStoryIdRoute,
   AuthenticatedChatIndexRoute: AuthenticatedChatIndexRoute,
   AuthenticatedStoriesIndexRoute: AuthenticatedStoriesIndexRoute,
+  AuthenticatedWallpapersIndexRoute: AuthenticatedWallpapersIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ImageUp, Palette, RotateCcw, Check, Sun, Moon, Eye, Stars, X, Sparkles } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ImageUp, Palette, RotateCcw, Check, Sun, Moon, Eye, Stars, X, Sparkles, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -264,6 +265,14 @@ export function AppearanceControls() {
           {backgroundError && <p className="text-xs text-destructive">{backgroundError}</p>}
           {/* Galeria: várias cenas por vibe, para usar como fundo fixo. */}
           <BackgroundGallery preferences={preferences} />
+          <p className="text-xs">
+            <Link
+              to="/wallpapers"
+              className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
+            >
+              <ImageIcon className="size-3.5" /> Ver todos os fundos em tamanho grande
+            </Link>
+          </p>
         </div>
 
         <div className="space-y-2 border-t border-border/50 pt-3">
