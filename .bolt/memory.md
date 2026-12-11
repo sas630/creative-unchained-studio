@@ -4,14 +4,15 @@
 
 - Chat app (Vite + React) with a TTS reading feature ("Voz e leitura") offering two audio sources: Google cloud voice (rotating key pool, HTTP 429 fallback) and device voice.
 - Audience is Brazilian Portuguese users (pt-BR voice preference, all UI copy in Portuguese); users span mobile (iOS/Safari, Samsung Internet) and desktop (Chrome, Firefox, Edge, Brave).
-- Must work everywhere, including embedded preview environments (Lovable iframe).
-- User's standing rule: never alter or break existing functionality/layout; only fix and add (drove additive features: branch fix, scene images, search jump, Memory Mode v2, Enter-newline change, Do Seu Jeito, Leiturinha).
+- Must work everywhere, including embedded preview environments (iframe).
+- User's standing rule: never alter or break existing functionality/layout; only fix and add (drove additive features: branch fix, scene images, search jump, Memory Mode v2, Enter-newline change, Do Seu Jeito, Leiturinha, edit-mode Ação button).
 
 ## Brand personality & voice
 
 - UI copy in friendly, plain Brazilian Portuguese; error toasts conversational, not technical.
 - Technical internals (key rotation, speech quirks, stream fallbacks, unlock timers, iframe limitations) kept invisible.
 - Honest communication when limits exist (voice quality depends on device voices; quota reset ~midnight Pacific; Gemini image latency; Leiturinha streams need internet — friendly drop message).
+- When showing sensitive data (e.g. registered keys), values are masked/disguised for safety.
 
 ## Visual design & UX direction
 
@@ -23,8 +24,8 @@
 - **Full-page gallery `/wallpapers`:** breathable sections per vibe grouped by category; 3 scenes + expander when >3; tap to apply with "Em uso" badge; linked from "Do Seu Jeito". Compact in-panel gallery remains for quick swaps.
 - Do Seu Jeito: device upload (~400 KB cap, stored locally offline) or URL background; bubble transparency slider (fill only, text always legible); per-side custom bubble colors with theme reset; bubble shapes; combines with any theme incl. Madrugada/Conforto.
 - Fonts include "Arredondada suave" and "Escrito à mão".
-- Controls: palette button in chat header; "Imagem" and "Memória" panels in header; search jump-scroll with fading highlight; "Ação" inserts `**`. Composer: Enter inserts `\n` (never sends); send only via button; bubbles use `whitespace-pre-wrap`.
-- Leiturinha (chat-header button + Appearance panel): per-theme soundtrack — each of the 31 themes has a dedicated radio (e.g. Vaporwave→vaporwave, Arcade→arcade electronic, Gótico→dark industrial, Natal→Christmas rock); active theme's track highlighted at top of panel ("Trilha da vibe X"). Browser-generated ambient sounds (chuva, tempestade com trovões, ondas do mar) work offline, loop infinitely. Plus the original calm radios. Separate ambient volume slider; never auto-plays; remembers last sound + volume. User explicitly wanted non-relaxing, theme-matched music (initially said no rain/storm, then confirmed wanting both).
+- Controls: palette button in chat header; "Imagem" and "Memória" panels in header; search jump-scroll with fading highlight; "Ação" inserts `**` — now available in both the composer **and the message edit form** (wraps selection in `**ação**`, inserts asterisks if nothing selected). Composer: Enter inserts `\n` (never sends); send only via button; bubbles use `whitespace-pre-wrap`.
+- Leiturinha (chat-header button + Appearance panel): per-theme soundtrack — each of the 31 themes has a dedicated radio (e.g. Vaporwave→vaporwave, Arcade→arcade electronic, Gótico→dark industrial, Natal→Christmas rock); active theme's track highlighted at top of panel ("Trilha da vibe X"). Browser-generated ambient sounds (chuva, tempestade com trovões, ondas do mar) work offline, loop infinitely. Plus the original calm radios. Separate ambient volume slider; never auto-plays; remembers last sound + volume.
 - CSS specificity: mode overrides must out-rank theme blocks; attribute-on-root selectors target `html`; decorative patterns use `color-mix`.
 - Audio player: 10s skip + seek bar. Voice picker tabs (Femininas/Masculinas/Favoritas) with favorites.
 - Avoid: heavy full-screen yellow filters; per-screen wallpaper duplication; style-mixed scenes within a vibe.
@@ -35,23 +36,24 @@
 - Branch fix: copied messages get increasing timestamps to prevent DB reordering; branch = exact history up to selected message.
 - Scene images: from recent context via user's Gemini key; five styles; attached to message.
 - Search: results carry message ID for scroll-jump; AI translates queries server-side.
-- Memory Mode v2: Supabase storage (category, title/detail, importance, status, links, per-user secured); extraction via shared library, manual + automatic every-3-turns (silent, skipped without key); parser accepts bare JSON arrays, fenced, object shapes; dedup updates existing records; compact `<memory_context>` injection with size budget; panel with add/edit/archive; loading resolves via try/catch/finally.
+- Memory Mode v2: Supabase storage (category, title/detail, importance, status, links, per-user secured); extraction via shared library, manual + automatic every-3-turns (silent, skipped without key); parser accepts bare JSON arrays, fenced, object shapes; dedup updates existing records; compact `<memory_context>` injection with size budget; panel with add/edit/archive.
 - Device-voice pause/resume: never `synth.pause()` (Android freeze bug); sentence-split utterances with index; pause = cancel + save index.
 - Cross-browser hardening: speech unlock on first tap; voice-loading retries; pt-BR fallback chain; `onend` watchdog; "ticket" refs guard stale callbacks; `cancel()` only when queue non-empty.
 - Google voice: single `Audio` instance; 429 fallback to device voice; quoted-portion-only speech; prefetch/queue. Server-side key scanning parallel (~4 batch, 25s deadline); exhausted keys quarantined; midnight-Pacific reset notice.
 - Embedded-preview fallback: no device voice → Google voice with notice; neither → directs to register key in Ajustes.
+- **Gemini keys:** user keys stored in their Supabase profile row, managed in Ajustes (section "Chaves grátis do Google Gemini"); multiple keys one per line with auto-skip on exhaustion; model selectable (e.g. Flash Lite). Keys used for chat, scene images, and Memory Mode extraction. As of latest check, **zero keys registered** anywhere (no profiles, no server secrets) — user must add at least one for chat/scene features to work. Never expose raw key values in UI.
 - Voice favorites cloud-synced via Supabase when logged in; local otherwise.
-- Leiturinha: streams use direct streaming URLs (not playlist files browsers can't play) with primary → backup server before erroring. Do Seu Jeito + Leiturinha were rebuilt from scratch after prior v3 code went missing. Custom background/bubbles work offline; Leiturinha radios require internet (ambient generated sounds are the offline exception).
-- Wallpaper gallery: componentized per-vibe expanders; `/wallpapers` page on top; classic first scene kept; per-vibe style uniformity enforced. Tests green (now 99), clean build at each milestone; two pre-existing type warnings intentionally left.
+- Leiturinha: streams use direct streaming URLs (not playlist files browsers can't play) with primary → backup server before erroring. Custom background/bubbles work offline; Leiturinha radios require internet (ambient generated sounds are the offline exception).
+- Wallpaper gallery: componentized per-vibe expanders; `/wallpapers` page on top; classic first scene kept; per-vibe style uniformity enforced. Tests green (99), clean build at each milestone; two pre-existing type warnings intentionally left.
 
 ## Open questions & assumptions
 
 - Whether ambient audio continues in background/other screens; whether preset theme-matched bubble palettes are wanted.
 - `/wallpapers` page layout and expanded scene catalog not yet user-tested on real mobile screens.
-- Live "Extrair pela IA" test still pending: DB confirmed empty; user must register a free Gemini key in Ajustes and chat.
+- Live "Extrair pela IA" test still pending: DB confirmed empty; user must register a free Gemini key in Ajustes and chat (still no keys as of last check).
 - Dedup quality and cost of every-3-turns extraction over long sessions unvalidated; `<memory_context>` growth unvalidated.
 - Scene image generation on free-tier Gemini untested with users.
-- Newline-on-Enter untested on real mobile keyboards (Gbarboards/Samsung may ignore `enterKeyHint`).
+- Newline-on-Enter untested on real mobile keyboards (Gboards/Samsung may ignore `enterKeyHint`).
 - Voice fallback chain may give non-Brazilian users different accents; untested across locales.
 - Whether automatic day/night rotation should toggle midnightMode; Azul filter stackability vs amber/Madrugada.
 - Whether the theme-matched radio picks (31 mappings) suit the user's taste; whether ambient generated sounds' quality is acceptable vs real recordings.

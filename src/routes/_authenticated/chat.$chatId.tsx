@@ -1499,16 +1499,43 @@ function EditMessageForm({
   onSave: (text: string) => void;
 }) {
   const [text, setText] = useState(initial);
+  const editRef = useRef<HTMLTextAreaElement>(null);
+  function insertActionMarks() {
+    const el = editRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? text.length;
+    const end = el.selectionEnd ?? text.length;
+    const selected = text.slice(start, end);
+    const next = `${text.slice(0, start)}**${selected}**${text.slice(end)}`;
+    setText(next);
+    requestAnimationFrame(() => {
+      const caret = start + 2 + selected.length;
+      el.focus();
+      el.setSelectionRange(caret, caret);
+    });
+  }
   return (
     <div className="w-full max-w-[92%] space-y-2">
       <Textarea
+        ref={editRef}
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={3}
         className="resize-none"
         autoFocus
       />
-      <div className="flex justify-end gap-2">
+      <div className="flex items-center justify-end gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="mr-auto h-7 gap-1.5 text-xs text-muted-foreground"
+          onClick={insertActionMarks}
+          aria-label="Inserir marcação de ação (**)"
+          title="Envolver o texto em **ação**"
+        >
+          <Bold className="size-3.5" /> Ação
+        </Button>
         <Button size="sm" variant="ghost" onClick={onCancel}>
           <X className="size-4" /> Cancelar
         </Button>
