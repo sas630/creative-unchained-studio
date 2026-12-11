@@ -27,7 +27,9 @@ import {
   selectBubbleColors,
   type Appearance,
   type ThemeCategory,
+  type ThemeId,
 } from "@/lib/appearance";
+import { THEME_WALLPAPERS, getThemeWallpaperUrl } from "@/lib/theme-wallpapers";
 import { restoreAppearance, updateAppearance, useAppearance } from "@/hooks/use-appearance";
 
 export function ComfortModeButton() {
@@ -260,6 +262,36 @@ export function AppearanceControls() {
           </label>
           <BackgroundUrlInput onConfirm={handleBackgroundUrl} />
           {backgroundError && <p className="text-xs text-destructive">{backgroundError}</p>}
+          {/* Galeria: as mesmas ilustrações dos temas, para usar como fundo fixo. */}
+          <div className="space-y-1">
+            <p className="text-xs text-muted-foreground">
+              Ou escolha uma das imagens dos temas:
+            </p>
+            <div
+              className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto p-1 sm:grid-cols-4"
+              role="group"
+              aria-label="Imagens dos temas para o fundo"
+            >
+              {THEMES.map((theme) => (
+                <Button
+                  key={theme.id}
+                  type="button"
+                  variant="outline"
+                  aria-label={`Usar a imagem do tema ${theme.name} como fundo`}
+                  aria-pressed={preferences.customBackground === galleryUrl(theme.id, preferences)}
+                  onClick={() => updateAppearance({ customBackground: galleryUrl(theme.id, preferences) })}
+                  className="h-auto p-0"
+                >
+                  <img
+                    src={galleryUrl(theme.id, preferences)}
+                    alt=""
+                    loading="lazy"
+                    className="h-14 w-full rounded object-cover"
+                  />
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="space-y-2 border-t border-border/50 pt-3">
@@ -540,8 +572,12 @@ export function AppearanceControls() {
   );
 }
 
-function BackgroundUrlInput({ onConfirm }: { onConfirm: (url: string) => void }) {
-  const [url, setUrl] = useState("");
+// A mesma imagem que o tema usaria (dia/noite conforme o modo escolhido), fixa como fundo.
+function galleryUrl(themeId: ThemeId, preferences: Appearance): string {
+  return getThemeWallpaperUrl(themeId, preferences.mode, false);
+}
+
+function BackgroundUrlInput({ onConfirm }: { onConfirm: (url: string) => void }) {  const [url, setUrl] = useState("");
   return (
     <span className="flex gap-2">
       <input
