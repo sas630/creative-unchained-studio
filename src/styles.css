@@ -1330,21 +1330,27 @@ html[data-appearance][data-comfort="true"][data-comfort-tone="blue"] {
   --bubble-assistant: color-mix(in oklab, var(--comfort-base-assistant) calc(100% - var(--comfort-mix) * 0.4), #16202f);
 }
 
-/* Madrugada ultra-escura: nasce da paleta do tema ativo — escurece e dessatura, sem capa cinza genérica. */
+/* Madrugada ultra-escura: nasce da paleta do tema ativo — escurece cada tom
+   misturando-o com um quase-preto. Usa color-mix (suporte universal) em vez de
+   cores relativas, que vários navegadores não aplicam e deixam o modo sem efeito. */
 html[data-appearance][data-midnight="true"] {
-  --background: oklch(from var(--theme-bg) 0.12 min(0.02, c) h);
-  --card: oklch(from var(--theme-card) 0.15 min(0.025, c) h);
+  color-scheme: dark;
+  --background: color-mix(in oklab, var(--theme-bg) 9%, oklch(0.09 0.012 260));
+  --card: color-mix(in oklab, var(--theme-card) 13%, oklch(0.09 0.012 260));
   --popover: var(--card);
-  --secondary: oklch(from var(--theme-secondary) 0.17 min(0.03, c) h);
+  --secondary: color-mix(in oklab, var(--theme-secondary) 16%, oklch(0.09 0.012 260));
   --muted: var(--secondary);
   --accent: var(--secondary);
-  --foreground: oklch(from var(--theme-ink) 0.86 min(0.02, c) h);
+  --accent-foreground: var(--foreground);
+  --foreground: color-mix(in oklab, var(--theme-ink) 35%, oklch(0.87 0.008 260));
   --card-foreground: var(--foreground);
-  --muted-foreground: oklch(from var(--foreground) 0.62 min(0.015, c) h);
-  --border: oklch(from var(--theme-border) 0.28 min(0.03, c) h);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: color-mix(in oklab, var(--foreground) 72%, oklch(0.1 0.008 260));
+  --border: color-mix(in oklab, var(--theme-border) 28%, oklch(0.15 0.012 260));
   --input: var(--border);
-  --bubble-user: oklch(from var(--bubble-user, var(--theme-primary)) 0.2 min(0.05, c) h);
-  --bubble-assistant: oklch(from var(--bubble-assistant, var(--theme-card)) 0.18 min(0.04, c) h);
+  --bubble-user: color-mix(in oklab, var(--theme-bubble-user, var(--theme-primary)) 24%, oklch(0.11 0.015 260));
+  --bubble-assistant: color-mix(in oklab, var(--theme-bubble-assistant, var(--theme-card)) 20%, oklch(0.11 0.015 260));
   --bubble-shadow: none;
 }
 
