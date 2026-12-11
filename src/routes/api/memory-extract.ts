@@ -37,12 +37,14 @@ const EXTRACT_SYSTEM = [
 ].join(" ");
 
 function parseMemories(raw: string): ExtractedMemory[] {
-  const start = raw.indexOf("{");
-  const bracket = raw.indexOf("[");
-  const useBracket = bracket !== -1 && (start === -1 || bracket < start);
-  const candidate = useBracket
-    ? `[${raw.slice(bracket).match(/\[[\s\S]*\]/)?.[0] ?? ""}]`
-    : raw.match(/\{[\s\S]*\}/)?.[0] ?? "";
+  const trimmed = raw.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const text = fenced ? fenced[1].trim() : trimmed;
+  // Modelos podem devolver o objeto {"memories":[...]} do contrato novo ou um
+  // array puro (contrato antigo); aceitamos os dois.
+  const obj = text.match(/\{[\s\S]*\}/)?.[0];
+  const arr = text.match(/\[[\s\S]*\]/)?.[0];
+  const candidate = text.trimStart().startsWith("[") ? (arr ?? obj ?? "") : (obj ?? arr ?? "");
   if (!candidate) return [];
   try {
     const parsed = JSON.parse(candidate) as { memories?: unknown } | unknown[];
