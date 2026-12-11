@@ -12,13 +12,14 @@ export type VoiceOptions = {
   mode: "google" | "device";
   reading: "dialogue" | "full";
   voice: string;
+  voiceStyle: string;
   deviceVoice: string;
   rate: number;
   pitch: number;
   favorites: string[];
 };
 export const DEFAULT_VOICE_OPTIONS: VoiceOptions = {
-  mode: "google", reading: "dialogue", voice: "Fenrir", deviceVoice: "default", rate: 1, pitch: 1,
+  mode: "google", reading: "dialogue", voice: "Fenrir", voiceStyle: "natural", deviceVoice: "default", rate: 1, pitch: 1,
   favorites: [],
 };
 export const VOICE_STORAGE_KEY = "lumen-voice-options";
@@ -26,11 +27,46 @@ export function isBrazilianVoice(lang: string) { return /^pt[-_]br$/i.test(lang)
 export function isGoogleVoice(value: unknown): value is string {
   return typeof value === "string" && GOOGLE_VOICES.some((v) => v === value);
 }
+export type VoiceStyle = { id: string; name: string; directive: string };
+
+/** Estilos de leitura: cada voz do Google pode ser interpretada de 6 jeitos (30 x 6 = 180 vozes). */
+export const VOICE_STYLES: VoiceStyle[] = [
+  { id: "natural", name: "Natural", directive: "Fale de forma natural e equilibrada, como numa conversa normal." },
+  { id: "calorosa", name: "Calorosa", directive: "Fale com calor e acolhimento, como quem conversa abraçado numa manta no frio." },
+  { id: "narradora", name: "Narradora", directive: "Fale como um narrador de histórias: ritmo calmo, pausas gostosas e envolvente." },
+  { id: "animada", name: "Animada", directive: "Fale com energia leve e entusiasmo contagiante, sem exagerar." },
+  { id: "sussurro", name: "Sussurro", directive: "Fale baixo e devagar, como quem conta uma história em segredo antes de dormir." },
+  { id: "dramatica", name: "Dramática", directive: "Fale com emoção intensa e theatrical, como um audiolivro de suspense." },
+];
+
+export function voiceStyleDirective(styleId: string): string {
+  return VOICE_STYLES.find((s) => s.id === styleId)?.directive ?? "";
+}
+
+export function isVoiceStyle(value: unknown): value is string {
+  return typeof value === "string" && VOICE_STYLES.some((s) => s.id === value);
+}
+
+export type LibraryVoice = { id: string; voice: string; style: string };
+
+export function styledVoiceId(voice: string, style: string): string {
+  return `${voice}::${style}`;
+}
+export function parseStyledVoiceId(id: string): LibraryVoice | null {
+  const [voice, style] = id.split("::");
+  if (!voice || !style || !isGoogleVoice(voice) || !isVoiceStyle(style)) return null;
+  return { id, voice, style };
+}
+export const GOOGLE_VOICE_LIBRARY: LibraryVoice[] = GOOGLE_VOICES.flatMap((voice) =>
+  VOICE_STYLES.map((style) => ({ id: styledVoiceId(voice, style.id), voice, style: style.id })),
+);
+
 export function normalizeVoiceOptions(value: Partial<VoiceOptions>): VoiceOptions {
   return {
     mode: value.mode === "device" ? "device" : "google",
     reading: value.reading === "full" ? "full" : "dialogue",
     voice: isGoogleVoice(value.voice) ? value.voice : "Fenrir",
+    voiceStyle: isVoiceStyle(value.voiceStyle) ? value.voiceStyle : "natural",
     deviceVoice: typeof value.deviceVoice === "string" ? value.deviceVoice : "default",
     rate: typeof value.rate === "number" && Number.isFinite(value.rate) ? Math.max(0.5, Math.min(2, value.rate)) : 1,
     pitch: typeof value.pitch === "number" && Number.isFinite(value.pitch) ? Math.max(0.5, Math.min(2, value.pitch)) : 1,

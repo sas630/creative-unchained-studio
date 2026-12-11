@@ -129,7 +129,55 @@ function buildRain(ctx: AudioContext, master: GainNode, heavy: boolean): AudioNo
   return nodes;
 }
 
-function startSynthetic(kind: "rain" | "storm" | "waves", volume: number): SyntheticEngine | null {
+function buildFire(ctx: AudioContext, master: GainNode): AudioNode[] {
+  const nodes: AudioNode[] = [];
+  const crackleGain = ctx.createGain();
+  crackleGain.gain.value = 0.3;
+  crackleGain.connect(master);
+  const source = ctx.createBufferSource();
+  source.buffer = noiseBuffer(ctx, 3);
+  source.loop = true;
+  const band = ctx.createBiquadFilter();
+  band.type = "bandpass";
+  band.frequency.value = 900;
+  band.Q.value = 0.6;
+  const shape = ctx.createOscillator();
+  shape.frequency.value = 0.7;
+  const shapeGain = ctx.createGain();
+  shapeGain.gain.value = 0.18;
+  shape.connect(shapeGain).connect(crackleGain.gain);
+  shape.start();
+  source.connect(band).connect(crackleGain);
+  source.start();
+  nodes.push(source, band, crackleGain, shape, shapeGain);
+  return nodes;
+}
+
+function buildWind(ctx: AudioContext, master: GainNode): AudioNode[] {
+  const nodes: AudioNode[] = [];
+  const level = ctx.createGain();
+  level.gain.value = 0.16;
+  level.connect(master);
+  const source = ctx.createBufferSource();
+  source.buffer = noiseBuffer(ctx, 4);
+  source.loop = true;
+  const band = ctx.createBiquadFilter();
+  band.type = "bandpass";
+  band.frequency.value = 420;
+  band.Q.value = 0.4;
+  const sweep = ctx.createOscillator();
+  sweep.frequency.value = 0.06;
+  const sweepGain = ctx.createGain();
+  sweepGain.gain.value = 160;
+  sweep.connect(sweepGain).connect(band.frequency);
+  sweep.start();
+  source.connect(band).connect(level);
+  source.start();
+  nodes.push(source, band, level, sweep, sweepGain);
+  return nodes;
+}
+
+function startSynthetic(kind: "rain" | "storm" | "waves" | "fire" | "wind", volume: number): SyntheticEngine | null {
   const AudioCtor =
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -141,7 +189,11 @@ function startSynthetic(kind: "rain" | "storm" | "waves", volume: number): Synth
   const nodes =
     kind === "waves"
       ? buildWaves(ctx, master)
-      : buildRain(ctx, master, kind === "storm");
+      : kind === "fire"
+        ? buildFire(ctx, master)
+        : kind === "wind"
+          ? buildWind(ctx, master)
+          : buildRain(ctx, master, kind === "storm");
   return {
     ctx,
     master,
@@ -163,6 +215,8 @@ function startSynthetic(kind: "rain" | "storm" | "waves", volume: number): Synth
     },
   };
 }
+
+let ambientVolume = 50;
 
 export function useLeiturinha() {
   const [state, setState] = useState<LeiturinhaState>(() => {
@@ -216,11 +270,13 @@ export function useLeiturinha() {
       synthetic.stop();
       synthetic = null;
     }
+    ambientVolume = stateRef.current.volume;
     setPlaying(false);
   };
 
   const play = (channelId: string, sourceIndex = 0) => {
     stop();
+    ambientVolume = stateRef.current.volume;
     const nature = NATURE_SOUNDS.find((s) => s.id === channelId);
     if (nature) {
       const engine = startSynthetic(nature.kind, stateRef.current.volume);

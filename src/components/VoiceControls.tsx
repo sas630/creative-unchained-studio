@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   GOOGLE_VOICES,
+  VOICE_STYLES,
   VOICE_TRAITS,
   isBrazilianVoice,
   voiceGender,
@@ -79,6 +80,22 @@ function GoogleVoicePicker({ options, update, filter }: {
           timbre: VOICE_TRAITS[name]?.timbre,
         }))}
       />
+      <div className="space-y-2">
+        <Label htmlFor="voice-style">Estilo da leitura</Label>
+        <Select value={options.voiceStyle} onValueChange={(voiceStyle) => update({ voiceStyle })}>
+          <SelectTrigger id="voice-style">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {VOICE_STYLES.map((style) => (
+              <SelectItem key={style.id} value={style.id}>{style.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          {pool.length} timbres × {VOICE_STYLES.length} estilos = {pool.length * VOICE_STYLES.length} jeitos de ouvir a mesma história.
+        </p>
+      </div>
     </div>
   );
 }

@@ -10,10 +10,10 @@ export type AmbientChannel = {
 };
 
 export type SyntheticSound = {
-  id: "chuva" | "tempestade" | "ondas";
+  id: string;
   name: string;
   description: string;
-  kind: "rain" | "storm" | "waves";
+  kind: "rain" | "storm" | "waves" | "fire" | "wind";
 };
 
 function radio(
@@ -32,7 +32,7 @@ function radio(
   };
 }
 
-// Rádios online gratuitas e livres. Requerem internet; se cair, o player avisa com educacao.
+// Rádios calmas e aconchegantes (internet). As primeiras são as favoritas de sempre.
 export const AMBIENT_CHANNELS: AmbientChannel[] = [
   {
     id: "lush",
@@ -74,6 +74,11 @@ export const AMBIENT_CHANNELS: AmbientChannel[] = [
     fallbackUrl: "https://ice2.somafm.com/secretagent-128-mp3",
     siteUrl: "https://somafm.com/secretagent/",
   },
+  radio("beatblender", "beatblender", "Café com Batida", "Lo-fi de cafeteria: house suave e downtempo."),
+  radio("fluid", "fluid", "Fluido", "Hip-hop instrumental e soul líquido, sem pressa."),
+  radio("sonicuniverse", "sonicuniverse", "Jazz de Universo", "Jazz de vanguarda suave para concentrar."),
+  radio("folkfwd", "folkfwd", "Folk Aconchegante", "Folk indie caseiro, como cobertor de lã."),
+  radio("thistle", "thistle", "Raízes Celtas", "Celtas e folk de raiz, místico e sereno."),
 ];
 
 // Trilhas dedicadas a cada vibe do app, com o estilo que combina com o tema.
@@ -88,15 +93,12 @@ export const THEME_RADIOS: AmbientChannel[] = [
   radio("seventies", "seventies", "Anos 70", "Clássicos setentistas para a cidade nostálgica."),
   radio("spacestation", "spacestation", "Estação Espacial Soma", "Eletrônica espaçada para dormir entre nuvens."),
   radio("indiepop", "indiepop", "Indie Pop", "Pop indie alegre e colorido, céu kawaii."),
-  radio("folkfwd", "folkfwd", "Folk do Diário", "Folk indie caseiro, como colar recortes no caderno."),
   radio("digitalis", "digitalis", "Rock Analógico", "Rock afetado pelo digital, minimalista e textual."),
-  radio("sonicuniverse", "sonicuniverse", "Jazz de Vidro", "Jazz de vanguarda claro e geométrico."),
   radio("bootliquor", "bootliquor", "Americana Caseira", "Raízes country aconchegantes para a hora azul."),
   radio("thetrip", "thetrip", "Viagem Progressiva", "House progressivo e trance, magia em camadas."),
   radio("suburbsofgoa", "suburbsofgoa", "Batidas de Goa", "Batidas do mundo com sotaque quente e dançante."),
   radio("reggae", "reggae", "Reggae Pesado", "Reggae de raiz, muita energia de folia."),
   radio("xmasrocks", "xmasrocks", "Natal Rock", "Rock natalino para a vila congelada."),
-  radio("thistle", "thistle", "Raízes Celtas", "Celtas e folk de raiz, místico e terroso."),
   radio("doomed", "doomed", "Sombrio Industrial", "Industrial sombrio e ambiente macabro."),
   radio("metal", "metal", "Metal Detector", "Metal sombrio, do doom ao thrash."),
   radio("illstreet", "illstreet", "Lounge Vintage", "Lounge dos anos 50, sala de estar com charme antigo."),
@@ -120,14 +122,14 @@ export const THEME_RADIO_BY_THEME: Record<ThemeId, string> = {
   celestial: "space",
   cafe: "groove",
   rain: "chuva",
-  forest: "thistle",
+  forest: "vento",
   cinematic: "secret",
   glass: "sonicuniverse",
   ocean: "ondas",
   cyberpunk: "metal",
-  messenger: "illstreet",
+  messenger: "fluid",
   editorial: "digitalis",
-  original: "bootliquor",
+  original: "lareira",
   gothic: "metal",
   bloody: "doomed",
   violet: "thetrip",
@@ -136,7 +138,7 @@ export const THEME_RADIO_BY_THEME: Record<ThemeId, string> = {
   june: "suburbsofgoa",
 };
 
-// Sons gerados pelo próprio navegador: funcionam até sem internet.
+// Sons gerados pelo próprio navegador: funcionam até sem internet. Misturáveis com as rádios.
 export const NATURE_SOUNDS: SyntheticSound[] = [
   {
     id: "chuva",
@@ -156,6 +158,18 @@ export const NATURE_SOUNDS: SyntheticSound[] = [
     description: "Maré subindo e descendo, devagar, sem parar.",
     kind: "waves",
   },
+  {
+    id: "lareira",
+    name: "Lareira",
+    description: "Fogo crepitando macio, aconchego de cabana no inverno.",
+    kind: "fire",
+  },
+  {
+    id: "vento",
+    name: "Vento na Floresta",
+    description: "Brisa constante passando pelas folhas, sem pássaros.",
+    kind: "wind",
+  },
 ];
 
 export const LEITURINHA_KEY = "lumen-leiturinha-v1";
@@ -167,7 +181,7 @@ export type LeiturinhaState = {
 
 export const DEFAULT_LEITURINHA: LeiturinhaState = { channelId: null, volume: 50 };
 
-export function findAllSounds(): { id: string; kind: "radio" | "rain" | "storm" | "waves" }[] {
+export function findAllSounds(): { id: string; kind: SyntheticSound["kind"] | "radio" }[] {
   return [
     ...AMBIENT_CHANNELS.map((c) => ({ id: c.id, kind: "radio" as const })),
     ...THEME_RADIOS.map((c) => ({ id: c.id, kind: "radio" as const })),

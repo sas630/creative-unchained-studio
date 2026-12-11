@@ -5,6 +5,7 @@ import {
   readingText,
   splitSpeech,
   splitSentences,
+  voiceStyleDirective,
   type VoiceOptions,
 } from "@/lib/voice-options";
 import { speechAction, VoiceCache, VoiceKeyRotation, VoiceSession } from "@/lib/voice-session";
@@ -162,7 +163,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     }
 
     async function loadChunk(chunk: string, offset = 0): Promise<Blob> {
-      const cacheKey = JSON.stringify([options.voice, chunk]);
+      const cacheKey = JSON.stringify([options.voice, options.voiceStyle, chunk]);
       const cached = cache.current.get(cacheKey);
       if (cached) return cached;
       const count = new Set(keys.split(/[\s,;]+/).filter(Boolean)).size;
@@ -187,6 +188,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
             text: chunk,
             keys,
             voice: options.voice,
+            voiceStyle: voiceStyleDirective(options.voiceStyle),
             keyPositions,
             ...(hasContext ? { context: contextText.slice(0, 4000) } : {}),
           }),

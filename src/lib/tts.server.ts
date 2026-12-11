@@ -43,6 +43,10 @@ export async function handleTtsRequest(
     return new Response("Voz inválida.", { status: 400 });
   const voice = isGoogleVoice(input.voice) ? input.voice : "Fenrir";
   const context = typeof input.context === "string" ? input.context.slice(0, 4000).trim() : "";
+  const styleDirective =
+    typeof input.voiceStyle === "string" && input.voiceStyle.length <= 200
+      ? input.voiceStyle
+      : "";
   const text = typeof input.text === "string" ? input.text.slice(0, 4000).trim() : "";
   const keys = [...new Set((typeof input.keys === "string" ? input.keys : "")
     .split(/[\s,;]+/)
@@ -86,10 +90,10 @@ export async function handleTtsRequest(
                   parts: [
                     {
                       text: context
-                        ? `Interprete em português do Brasil, com dicção brasileira natural e expressão calorosa. Use o texto de apoio entre <contexto> apenas para entender a emoção e a situação da cena — nunca o leia. Fale somente o texto entre <fala>.
+                        ? `Interprete em português do Brasil, com dicção brasileira natural e expressão calorosa. ${styleDirective} Use o texto de apoio entre <contexto> apenas para entender a emoção e a situação da cena — nunca o leia. Fale somente o texto entre <fala>.
 
 <contexto>\n${context}\n</contexto>\n<fala>\n${text}\n</fala>`
-                        : `Interprete somente o texto abaixo em português do Brasil, com dicção brasileira natural, pausas claras e expressão calorosa. Não leia estas instruções.\n\nTexto:\n${text}`,
+                        : `Interprete somente o texto abaixo em português do Brasil, com dicção brasileira natural, pausas claras e expressão calorosa. ${styleDirective} Não leia estas instruções.\n\nTexto:\n${text}`,
                     },
                   ],
                 },

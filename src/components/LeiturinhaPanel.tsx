@@ -2,7 +2,9 @@ import { useMemo } from "react";
 import {
   CloudLightning,
   CloudRain,
+  Flame,
   Waves,
+  Wind,
   Moon,
   Music,
   Pause,
@@ -31,6 +33,8 @@ const CHANNEL_ICONS: Record<string, typeof Music> = {
   chuva: CloudRain,
   tempestade: CloudLightning,
   ondas: Waves,
+  lareira: Flame,
+  vento: Wind,
 };
 
 const NATURE_IDS = new Set(NATURE_SOUNDS.map((s) => s.id));
@@ -98,7 +102,7 @@ export function LeiturinhaPanel() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Sons de chuva, tempestade e mar
+          Sons da natureza (funcionam sem internet)
         </p>
         {NATURE_SOUNDS.map((sound) =>
           renderChannel({

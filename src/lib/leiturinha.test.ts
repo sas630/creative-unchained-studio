@@ -34,8 +34,14 @@ describe("leiturinha", () => {
     }
   });
 
-  it("includes rain, storm and sea sounds that work offline", () => {
-    expect(NATURE_SOUNDS.map((s) => s.id)).toEqual(["chuva", "tempestade", "ondas"]);
+  it("includes rain, storm, sea, fire and wind sounds that work offline", () => {
+    expect(NATURE_SOUNDS.map((s) => s.id)).toEqual([
+      "chuva",
+      "tempestade",
+      "ondas",
+      "lareira",
+      "vento",
+    ]);
   });
 
   it("keeps every sound id unique across all lists", () => {
