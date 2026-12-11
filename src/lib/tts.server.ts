@@ -123,13 +123,14 @@ export async function handleTtsRequest(
         return { kind: "network", keyIndex };
       }
     }
-    // Tente várias chaves EM PARALELO: com dezenas de chaves, a varredura sequencial
-    // não caberia no prazo. Em lote, cabe qualquer quantidade dentro do deadline.
+    // Tente várias chaves EM PARALELO: com centenas de chaves, a varredura sequencial
+    // não caberia no prazo. O lote cresce junto com o poço para terminar em ~10 ondas.
     const retried = new Set<number>();
     const pending = [...order];
     sweep: while (pending.length) {
       if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });
-      const results = await Promise.all(pending.splice(0, 4).map(attempt));
+      const batch = Math.max(4, Math.ceil(pending.length / 10));
+      const results = await Promise.all(pending.splice(0, batch).map(attempt));
       for (const result of results) {
         if (result.kind === "audio")
           return new Response(result.wav, { headers: { "Content-Type": "audio/wav", "X-TTS-Key-Index": String(result.keyIndex), ...headers() } });

@@ -156,7 +156,7 @@ const TestKeysInput = z.object({ geminiKeys: z.string() });
 export const testGeminiKeys = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => TestKeysInput.parse(input))
   .handler(async ({ data }) => {
-    const keys = parseApiKeyList(data.geminiKeys).slice(0, 30);
+    const keys = parseApiKeyList(data.geminiKeys).slice(0, 150);
     const results = await Promise.all(
       keys.map(async (key, i) => {
         try {
