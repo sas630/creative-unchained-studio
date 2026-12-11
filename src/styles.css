@@ -1295,6 +1295,29 @@ html[data-appearance][data-bubbles="minimal"] .chat-bubble {
   box-shadow: none;
 }
 
+html[data-appearance][data-bubbles="sharp"] .chat-bubble {
+  border-radius: 0;
+}
+
+html[data-appearance][data-bubbles="pill"] .chat-bubble {
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+html[data-appearance][data-bubbles="card"] .chat-bubble {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px color-mix(in srgb, oklch(0 0 0) 14%, transparent);
+}
+
+html[data-reading-font="rounded"] {
+  --reading-font: "Outfit", var(--font-sans);
+}
+
+html[data-reading-font="hand"] {
+  --reading-font: "Caveat", cursive;
+}
+
 /* Conforto Ocular e Madrugada: a especificidade vence [data-appearance][data-mode] */
 :root {
   --comfort-mix: 0%;

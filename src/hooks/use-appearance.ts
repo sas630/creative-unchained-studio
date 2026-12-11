@@ -26,32 +26,58 @@ function applyAppearance() {
   root.dataset["bubbles"] = snapshot.bubbles;
   root.style.setProperty("--reading-size", `${snapshot.textSize}px`);
   root.style.setProperty("--comfort-opacity", `${(snapshot.comfortIntensity ?? 40) / 100}`);
-  // Papel de parede do tema em todo o app; optativo. Na Madrugada, o cenário ganha
-  // tratamento noturno (escuro e dessaturado) em vez de sumir; motion é outra opção à parte.
+  // Do Seu Jeito: cores e transparência dos balões escolhidas pelo usuário. Cor nula = a do tema.
+  root.style.setProperty(
+    "--bubble-user",
+    snapshot.bubbleColorUser
+      ? colorMixOver(snapshot.bubbleColorUser, snapshot.bubbleOpacity)
+      : `color-mix(in srgb, var(--bubble-user) ${snapshot.bubbleOpacity}%, transparent)`,
+  );
+  root.style.setProperty(
+    "--bubble-assistant",
+    snapshot.bubbleColorAssistant
+      ? colorMixOver(snapshot.bubbleColorAssistant, snapshot.bubbleOpacity)
+      : `color-mix(in srgb, var(--bubble-assistant) ${snapshot.bubbleOpacity}%, transparent)`,
+  );
+  // Papel de parede: o fundo escolhido pelo usuário ("Do Seu Jeito") vence o do tema.
+  // Na Madrugada, qualquer cenário ganha o véu noturno em vez de sumir; motion é outra opção à parte.
   const body = document.body;
+  const applyWallpaper = (wallpaper: string, translucent: boolean) => {
+    const overlay = snapshot.comfortMode
+      ? Math.min(96, 76 + (snapshot.comfortIntensity ?? 40) / 3)
+      : 76;
+    if (translucent) {
+      root.style.setProperty("--midnight-wallpaper", `url("${wallpaper}")`);
+      body.style.backgroundImage = "";
+      body.style.animation = "none";
+      return;
+    }
+    root.style.removeProperty("--midnight-wallpaper");
+    body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) ${overlay}%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
+    body.style.backgroundSize = snapshot.animatedWallpaper ? "118% auto" : "cover";
+    body.style.backgroundPosition = "center";
+    body.style.backgroundAttachment = "fixed";
+    body.style.animation = "none";
+  };
+  if (snapshot.customBackground) {
+    applyWallpaper(snapshot.customBackground, snapshot.midnightMode);
+    return;
+  }
   if (!snapshot.wallpaper) {
     root.style.removeProperty("--midnight-wallpaper");
     body.style.backgroundImage = "none";
     body.style.animation = "none";
     return;
   }
-  const wallpaper = getThemeWallpaperUrl(activeTheme(snapshot, new Date()), snapshot.mode, snapshot.midnightMode);
-  const overlay = snapshot.comfortMode
-    ? Math.min(96, 76 + (snapshot.comfortIntensity ?? 40) / 3)
-    : 76;
-  if (snapshot.midnightMode) {
-    // Madrugada: o tema empresta a cor; o cenário passa por trás, quase apagado.
-    root.style.setProperty("--midnight-wallpaper", `url("${wallpaper}")`);
-    body.style.backgroundImage = "";
-    body.style.animation = "none";
-    return;
-  }
-  root.style.removeProperty("--midnight-wallpaper");
-  body.style.backgroundImage = `linear-gradient(color-mix(in oklab, var(--background) ${overlay}%, transparent), color-mix(in oklab, var(--background) 90%, transparent)), url("${wallpaper}")`;
-  body.style.backgroundSize = snapshot.animatedWallpaper ? "118% auto" : "cover";
-  body.style.backgroundPosition = "center";
-  body.style.backgroundAttachment = "fixed";
-  body.style.animation = "none";
+  applyWallpaper(
+    getThemeWallpaperUrl(activeTheme(snapshot, new Date()), snapshot.mode, snapshot.midnightMode),
+    snapshot.midnightMode,
+  );
+}
+
+// Cor do balão com transparência, mantendo o texto sempre legível (só o fundo esmaece).
+function colorMixOver(color: string, opacity: number): string {
+  return opacity >= 100 ? color : `color-mix(in srgb, ${color} ${opacity}%, transparent)`;
 }
 export function useAppearance() {
   return useSyncExternalStore(subscribe, () => snapshot, () => DEFAULT_APPEARANCE);

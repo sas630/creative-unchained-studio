@@ -8,6 +8,7 @@ import {
   seasonalTheme,
   selectTheme,
   selectMode,
+  selectBubbleColors,
   THEMES,
 } from "./appearance";
 describe("appearance preferences", () => {
@@ -41,6 +42,43 @@ describe("appearance preferences", () => {
     expect(normalizeAppearance({ theme: "missing", font: "missing", textSize: Infinity })).toEqual(
       DEFAULT_APPEARANCE,
     );
+  });
+  it("accepts the new bubble shapes and fonts in Do Seu Jeito", () => {
+    const customized = normalizeAppearance({
+      bubbles: "pill",
+      font: "hand",
+      bubbleOpacity: 35,
+      bubbleColorUser: "#ABCDEF",
+      bubbleColorAssistant: "#123456",
+      customBackground: "data:image/png;base64,abc",
+    });
+    expect(customized.bubbles).toBe("pill");
+    expect(customized.font).toBe("hand");
+    expect(customized.bubbleOpacity).toBe(35);
+    expect(customized.bubbleColorUser).toBe("#abcdef");
+    expect(customized.bubbleColorAssistant).toBe("#123456");
+    expect(customized.customBackground).toBe("data:image/png;base64,abc");
+  });
+  it("rejects invalid custom backgrounds, colors and out-of-range opacity", () => {
+    const rejected = normalizeAppearance({
+      customBackground: "javascript:alert(1)",
+      bubbleColorUser: "red",
+      bubbleColorAssistant: "#fff",
+      bubbleOpacity: 5,
+    });
+    expect(rejected.customBackground).toBeNull();
+    expect(rejected.bubbleColorUser).toBeNull();
+    expect(rejected.bubbleColorAssistant).toBeNull();
+    expect(rejected.bubbleOpacity).toBe(10);
+  });
+  it("clamps bubble transparency to the readable range and resets colors per side", () => {
+    expect(normalizeAppearance({ bubbleOpacity: 999 }).bubbleOpacity).toBe(100);
+    const prefs = normalizeAppearance({
+      bubbleColorUser: "#aa0000",
+      bubbleColorAssistant: "#00aa00",
+    });
+    expect(selectBubbleColors(prefs, null, "#0000bb").bubbleColorUser).toBeNull();
+    expect(selectBubbleColors(prefs, null, "#0000bb").bubbleColorAssistant).toBe("#0000bb");
   });
   it("activates Christmas during December", () => {
     expect(seasonalTheme(new Date(2026, 11, 1))).toBe("christmas");

@@ -54,9 +54,13 @@ export type Appearance = {
   automatic: boolean;
   wallpaper: boolean;
   animatedWallpaper: boolean;
-  font: "auto" | "original" | "pixel" | "serif" | "mono";
-  bubbles: "auto" | "original" | "rounded" | "pixel" | "minimal";
+  font: "auto" | "original" | "pixel" | "serif" | "mono" | "rounded" | "hand";
+  bubbles: "auto" | "original" | "rounded" | "pixel" | "minimal" | "sharp" | "pill" | "card";
   textSize: number;
+  customBackground: string | null;
+  bubbleOpacity: number;
+  bubbleColorUser: string | null;
+  bubbleColorAssistant: string | null;
 };
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -72,6 +76,10 @@ export const DEFAULT_APPEARANCE: Appearance = {
   font: "auto",
   bubbles: "auto",
   textSize: 16,
+  customBackground: null,
+  bubbleOpacity: 100,
+  bubbleColorUser: null,
+  bubbleColorAssistant: null,
 };
 
 export const ORIGINAL_APPEARANCE: Appearance = {
@@ -87,6 +95,10 @@ export const ORIGINAL_APPEARANCE: Appearance = {
   font: "original",
   bubbles: "original",
   textSize: 16,
+  customBackground: null,
+  bubbleOpacity: 100,
+  bubbleColorUser: null,
+  bubbleColorAssistant: null,
 };
 
 export const APPEARANCE_KEY = "lumen-appearance-v1";
@@ -108,17 +120,44 @@ export function normalizeAppearance(value: unknown): Appearance {
     wallpaper: typeof v["wallpaper"] === "boolean" ? v["wallpaper"] : false,
     animatedWallpaper:
       typeof v["animatedWallpaper"] === "boolean" ? v["animatedWallpaper"] : false,
-    font: ["auto", "original", "pixel", "serif", "mono"].includes(String(v["font"]))
+    font: ["auto", "original", "pixel", "serif", "mono", "rounded", "hand"].includes(String(v["font"]))
       ? (v["font"] as Appearance["font"])
       : "auto",
-    bubbles: ["auto", "original", "rounded", "pixel", "minimal"].includes(String(v["bubbles"]))
+    bubbles: [
+      "auto",
+      "original",
+      "rounded",
+      "pixel",
+      "minimal",
+      "sharp",
+      "pill",
+      "card",
+    ].includes(String(v["bubbles"]))
       ? (v["bubbles"] as Appearance["bubbles"])
       : "auto",
     textSize:
       typeof v["textSize"] === "number" && Number.isFinite(v["textSize"])
         ? Math.min(22, Math.max(14, v["textSize"]))
         : 16,
+    customBackground:
+      typeof v["customBackground"] === "string" &&
+      v["customBackground"].length <= 700_000 &&
+      (v["customBackground"].startsWith("data:image/") ||
+        v["customBackground"].startsWith("https://") ||
+        v["customBackground"].startsWith("http://"))
+        ? v["customBackground"]
+        : null,
+    bubbleOpacity:
+      typeof v["bubbleOpacity"] === "number" && Number.isFinite(v["bubbleOpacity"])
+        ? Math.min(100, Math.max(10, v["bubbleOpacity"]))
+        : 100,
+    bubbleColorUser: hexColor(v["bubbleColorUser"]),
+    bubbleColorAssistant: hexColor(v["bubbleColorAssistant"]),
   };
+}
+
+function hexColor(value: unknown): string | null {
+  return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : null;
 }
 
 // Gregorian Easter; Carnival Tuesday is 47 days before Easter.
@@ -169,6 +208,14 @@ export function selectTheme(preferences: Appearance, theme: ThemeId): Appearance
 
 export function selectMode(preferences: Appearance, mode: "dark" | "light"): Appearance {
   return { ...preferences, mode };
+}
+
+export function selectBubbleColors(
+  preferences: Appearance,
+  user: string | null,
+  assistant: string | null,
+): Appearance {
+  return { ...preferences, bubbleColorUser: user, bubbleColorAssistant: assistant };
 }
 
 export function selectComfortTone(preferences: Appearance, comfortTone: "amber" | "blue"): Appearance {

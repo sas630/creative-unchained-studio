@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Palette, RotateCcw, Check, Sun, Moon, Eye, Stars } from "lucide-react";
+import { ImageUp, Palette, RotateCcw, Check, Sun, Moon, Eye, Stars, X, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +24,7 @@ import {
   selectMode,
   selectMidnight,
   selectComfortTone,
+  selectBubbleColors,
   type Appearance,
   type ThemeCategory,
 } from "@/lib/appearance";
@@ -78,6 +79,35 @@ export function AppearanceControls() {
   const preferences = useAppearance();
   const isDark = preferences.mode === "dark";
   const isComfort = Boolean(preferences.comfortMode);
+  const [backgroundError, setBackgroundError] = useState<string | null>(null);
+
+  const handleBackgroundFile = (file: File) => {
+    setBackgroundError(null);
+    if (!file.type.startsWith("image/")) {
+      setBackgroundError("Escolha um arquivo de imagem (foto ou figura).");
+      return;
+    }
+    if (file.size > 400 * 1024) {
+      setBackgroundError("A imagem passou de 400 KB. Escolha uma menor para não pesar no celular.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      updateAppearance({ customBackground: String(reader.result) });
+    };
+    reader.onerror = () => setBackgroundError("Não consegui ler a imagem. Tente outra vez.");
+    reader.readAsDataURL(file);
+  };
+
+  const handleBackgroundUrl = (url: string) => {
+    setBackgroundError(null);
+    const trimmed = url.trim();
+    if (!/^https?:\/\//i.test(trimmed)) {
+      setBackgroundError("Cole um link que comece com https://");
+      return;
+    }
+    updateAppearance({ customBackground: trimmed });
+  };
 
   return (
     <div className="space-y-5">
@@ -179,6 +209,143 @@ export function AppearanceControls() {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="space-y-4 rounded-lg border border-border p-3" aria-label="Do Seu Jeito">
+        <div className="space-y-0.5">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <Sparkles className="size-4" />
+            <span>Do Seu Jeito</span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Personalize o fundo, a transparência, as cores e o formato dos balões. Tudo funciona
+            offline e combina com qualquer tema.
+          </p>
+        </div>
+
+        {/* Fundo escolhido: link ou foto do aparelho, guardado localmente. */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Fundo do app</p>
+          {preferences.customBackground && (
+            <div className="flex items-center gap-2 rounded border border-border p-2">
+              <img
+                src={preferences.customBackground}
+                alt="Fundo escolhido"
+                className="h-10 w-16 rounded object-cover"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => updateAppearance({ customBackground: null })}
+                aria-label="Voltar ao fundo do tema"
+              >
+                <X className="size-4" /> Voltar ao fundo do tema
+              </Button>
+            </div>
+          )}
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted-foreground hover:bg-accent/40">
+            <ImageUp className="size-4" />
+            Enviar foto do aparelho (até 400 KB)
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) handleBackgroundFile(file);
+                event.target.value = "";
+              }}
+            />
+          </label>
+          <BackgroundUrlInput onConfirm={handleBackgroundUrl} />
+          {backgroundError && <p className="text-xs text-destructive">{backgroundError}</p>}
+        </div>
+
+        <div className="space-y-2 border-t border-border/50 pt-3">
+          <div className="flex justify-between text-sm">
+            <span>Transparência dos balões</span>
+            <span className="tabular-nums text-muted-foreground">{preferences.bubbleOpacity}%</span>
+          </div>
+          <Slider
+            aria-label="Transparência dos balões"
+            min={10}
+            max={100}
+            step={5}
+            value={[preferences.bubbleOpacity]}
+            onValueChange={(values) => {
+              const bubbleOpacity = values[0];
+              if (bubbleOpacity !== undefined) updateAppearance({ bubbleOpacity });
+            }}
+          />
+          <p className="text-xs text-muted-foreground">
+            O texto nunca desaparece — só o fundinho do balão fica mais transparente.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 border-t border-border/50 pt-3">
+          <label className="space-y-2 text-sm">
+            Cor dos seus balões
+            <span className="flex items-center gap-2">
+              <input
+                type="color"
+                aria-label="Cor dos seus balões"
+                value={preferences.bubbleColorUser ?? "#f7cce1"}
+                onChange={(event) =>
+                  updateAppearance(selectBubbleColors(preferences, event.target.value, preferences.bubbleColorAssistant))
+                }
+                className="h-9 w-14 cursor-pointer rounded border border-border bg-transparent"
+              />
+              {preferences.bubbleColorUser && (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="size-8"
+                  aria-label="Voltar à cor do tema para seus balões"
+                  onClick={() =>
+                    updateAppearance(selectBubbleColors(preferences, null, preferences.bubbleColorAssistant))
+                  }
+                >
+                  <RotateCcw className="size-3.5" />
+                </Button>
+              )}
+            </span>
+          </label>
+          <label className="space-y-2 text-sm">
+            Cor do personagem
+            <span className="flex items-center gap-2">
+              <input
+                type="color"
+                aria-label="Cor do balão do personagem"
+                value={preferences.bubbleColorAssistant ?? "#f0f7ff"}
+                onChange={(event) =>
+                  updateAppearance(selectBubbleColors(preferences, preferences.bubbleColorUser, event.target.value))
+                }
+                className="h-9 w-14 cursor-pointer rounded border border-border bg-transparent"
+              />
+              {preferences.bubbleColorAssistant && (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="size-8"
+                  aria-label="Voltar à cor do tema para o personagem"
+                  onClick={() =>
+                    updateAppearance(selectBubbleColors(preferences, preferences.bubbleColorUser, null))
+                  }
+                >
+                  <RotateCcw className="size-3.5" />
+                </Button>
+              )}
+            </span>
+          </label>
+        </div>
+
+        <div className="border-t border-border/50 pt-3 text-xs text-muted-foreground">
+          Formato dos balões: escolha nas opções abaixo junto de "Balões" — agora com Cantos
+          retos, Pílula e Cartãozinho.
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-1" role="group" aria-label="Categorias de temas">
@@ -295,6 +462,8 @@ export function AppearanceControls() {
                 ["pixel", "Pixel retrô"],
                 ["serif", "Literária"],
                 ["mono", "Máquina de escrever"],
+                ["rounded", "Arredondada suave"],
+                ["hand", "Escrito à mão"],
               ].map(([id, name]) => (
                 <SelectItem key={id} value={id ?? "auto"}>
                   {name}
@@ -321,6 +490,9 @@ export function AppearanceControls() {
                 ["rounded", "Arredondados"],
                 ["pixel", "Janela pixel"],
                 ["minimal", "Sem balão"],
+                ["sharp", "Cantos retos"],
+                ["pill", "Pílula"],
+                ["card", "Cartãozinho"],
               ].map(([id, name]) => (
                 <SelectItem key={id} value={id ?? "auto"}>
                   {name}
@@ -365,6 +537,34 @@ export function AppearanceControls() {
         <RotateCcw className="size-4" /> Voltar ao original
       </Button>
     </div>
+  );
+}
+
+function BackgroundUrlInput({ onConfirm }: { onConfirm: (url: string) => void }) {
+  const [url, setUrl] = useState("");
+  return (
+    <span className="flex gap-2">
+      <input
+        type="url"
+        inputMode="url"
+        placeholder="Ou cole um link de imagem (https://…)"
+        value={url}
+        onChange={(event) => setUrl(event.target.value)}
+        className="h-9 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm"
+      />
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        disabled={!url.trim()}
+        onClick={() => {
+          onConfirm(url);
+          setUrl("");
+        }}
+      >
+        Usar
+      </Button>
+    </span>
   );
 }
 

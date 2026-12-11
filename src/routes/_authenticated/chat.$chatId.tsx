@@ -25,6 +25,7 @@ import {
   Play,
   LoaderCircle,
   SlidersHorizontal,
+  Music,
   X,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -49,6 +50,7 @@ import {
 import { TrashedChat } from "@/components/TrashedChat";
 import { AppearanceDialog, ComfortModeButton, MidnightModeButton } from "@/components/AppearanceControls";
 import { MemoryModePanel, memoriesToPromptFacts, type MemoryRow } from "@/components/MemoryModePanel";
+import { LeiturinhaPanel } from "@/components/LeiturinhaPanel";
 import { extractAndSaveMemories } from "@/lib/memory-extract";
 import { loadChatMessages } from "@/lib/chat-trash";
 import { z } from "zod";
@@ -1131,6 +1133,19 @@ function ChatSurface({
           <ComfortModeButton />
           <MidnightModeButton />
           <AppearanceDialog />
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="sm" variant="ghost" aria-label="Leiturinha: sons calmos em loop">
+                <Music className="size-4" /> Leiturinha
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[85dvh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Leiturinha</DialogTitle>
+              </DialogHeader>
+              <LeiturinhaPanel />
+            </DialogContent>
+          </Dialog>
           <Dialog>
             <DialogTrigger asChild>
               <Button size="sm" variant="ghost" aria-label="Voz e leitura">
