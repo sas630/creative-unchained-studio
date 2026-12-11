@@ -63,11 +63,20 @@ export function useLeiturinha() {
     setPlaying(false);
   };
 
-  const play = (channelId: string) => {
+  const play = (channelId: string, sourceIndex = 0) => {
     const channel = AMBIENT_CHANNELS.find((c) => c.id === channelId);
     if (!channel) return;
+    const sources = [channel.streamUrl, channel.fallbackUrl].filter(
+      (url): url is string => Boolean(url),
+    );
+    const source = sources[sourceIndex];
+    if (!source) {
+      setPlaying(false);
+      setError("Não consegui tocar agora. Toque novamente em alguns segundos.");
+      return;
+    }
     const current = getAudio();
-    current.src = channel.streamUrl;
+    current.src = source;
     current.volume = stateRef.current.volume / 100;
     current.loop = true;
     setError(null);
@@ -75,6 +84,10 @@ export function useLeiturinha() {
       .play()
       .then(() => setPlaying(true))
       .catch(() => {
+        if (sourceIndex + 1 < sources.length) {
+          play(channelId, sourceIndex + 1);
+          return;
+        }
         setPlaying(false);
         setError("Não consegui tocar agora. Toque novamente em alguns segundos.");
       });

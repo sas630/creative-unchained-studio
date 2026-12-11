@@ -18,18 +18,19 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
     scenes: [
       { scene: "bg-124", title: "Quarto pixel gamer" },
-      { scene: "bg-455", title: "Ponto de ônibus do interior" },
-      { scene: "bg-466", title: "Rua de comércio pixel" },
-      { scene: "bg-258", title: "Esquina das vendas" },
+      { scene: "bg-121", title: "Cruzamento comercial pixel" },
+      { scene: "bg-126", title: "Estrada litorânea pixel" },
+      { scene: "bg-200", title: "Beco estreito pixel" },
+      { scene: "bg-202", title: "Biblioteca da vila pixel" },
     ],
   },
   "y2k-night": {
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
     scenes: [
       { scene: "bg-169", title: "Apartamento de um cômodo" },
-      { scene: "bg-070", title: "Sala de loft" },
-      { scene: "bg-243", title: "Quarto com varanda" },
-      { scene: "bg-259", title: "Quarto com violão" },
+      { scene: "bg-263", title: "Beco do izakaya retrô" },
+      { scene: "bg-176", title: "Estrada de praia anos 90" },
+      { scene: "bg-269", title: "Ponto de ônibus à beira-mar" },
     ],
   },
   vaporwave: {
@@ -45,9 +46,9 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     sourcePage: "https://anibg.com/backgrounds/arcade/",
     scenes: [
       { scene: "bg-460", title: "Fliperama pixel" },
-      { scene: "bg-263", title: "Beco do izakaya pixel" },
-      { scene: "bg-200", title: "Beco estreito" },
       { scene: "bg-205", title: "Galeria de lojas coberta" },
+      { scene: "bg-126", title: "Estrada litorânea pixel" },
+      { scene: "bg-121", title: "Cruzamento comercial pixel" },
     ],
   },
   terminal: {
@@ -63,17 +64,18 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
     scenes: [
       { scene: "bg-022", title: "Quarto com janela baia" },
-      { scene: "bg-392", title: "Loft cinematográfico" },
-      { scene: "bg-134", title: "Quarto de criança" },
+      { scene: "bg-392", title: "Quarto com bay window" },
+      { scene: "bg-020", title: "Quarto no sótão" },
+      { scene: "bg-025", title: "Quarto de pousada" },
     ],
   },
   silver: {
     sourcePage: "https://anibg.com/backgrounds/rooftop/",
     scenes: [
       { scene: "bg-129", title: "Rooftop pixel" },
-      { scene: "bg-454", title: "Cobertura de prédio" },
-      { scene: "bg-465", title: "Rooftop da escola" },
-      { scene: "bg-275", title: "Cobertura de escritório" },
+      { scene: "bg-200", title: "Beco estreito pixel" },
+      { scene: "bg-121", title: "Cruzamento comercial pixel" },
+      { scene: "bg-202", title: "Biblioteca da vila pixel" },
     ],
   },
   urban: {
@@ -106,10 +108,10 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
   scrapbook: {
     sourcePage: "https://anibg.com/backgrounds/study/",
     scenes: [
-      { scene: "bg-164", title: "Mesa de estudos" },
+      { scene: "bg-164", title: "Mesa de estudos pintada" },
+      { scene: "bg-209", title: "Sebo em aquarela" },
+      { scene: "bg-356", title: "Estantes em aquarela" },
       { scene: "bg-304", title: "Café de livros" },
-      { scene: "bg-461", title: "Nave da biblioteca" },
-      { scene: "bg-308", title: "Bancadas da biblioteca" },
     ],
   },
   angelic: {
@@ -134,7 +136,9 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     sourcePage: "https://anibg.com/backgrounds/sky/",
     scenes: [
       { scene: "bg-095", title: "Lua cheia e Via Láctea" },
-      { scene: "bg-094", title: "Céu cinematográfico" },
+      { scene: "bg-190", title: "Céu estrelado" },
+      { scene: "bg-358", title: "Clube de astronomia" },
+      { scene: "bg-094", title: "Céu da serra estrelado" },
     ],
   },
   cafe: {
@@ -170,6 +174,7 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
       { scene: "bg-237", title: "Travessia molhada entre torres" },
       { scene: "bg-234", title: "Passarela de pedestres" },
       { scene: "bg-033", title: "Avenida da cidade" },
+      { scene: "bg-453", title: "Beco depois da chuva" },
     ],
   },
   glass: {
@@ -181,14 +186,23 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     ],
   },
   ocean: {
-    sourcePage: "https://anibg.com/backgrounds/coast/",
-    scenes: [{ scene: "bg-399", title: "Mar escuro com farol" }],
+    sourcePage: "https://anibg.com/backgrounds/beach/",
+    scenes: [
+      { scene: "bg-399", title: "Mar escuro com farol" },
+      { scene: "bg-008", title: "Praia vazia de verão" },
+      { scene: "bg-055", title: "Píer de madeira" },
+      { scene: "bg-054", title: "Cais do porto de pesca" },
+      { scene: "bg-056", title: "Enseada rochosa" },
+      { scene: "bg-058", title: "Estrada costeira" },
+    ],
   },
   cyberpunk: {
     sourcePage: "https://anibg.com/backgrounds/cyberpunk-alley/",
     scenes: [
       { scene: "bg-346", title: "Beco cyberpunk na chuva" },
       { scene: "bg-170", title: "Cruzamento urbano à noite" },
+      { scene: "bg-385", title: "Monotrilho futurista" },
+      { scene: "bg-347", title: "Passarela futurista" },
     ],
   },
   messenger: {
@@ -205,11 +219,18 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     scenes: [
       { scene: "bg-411", title: "Galeria de madeira" },
       { scene: "bg-307", title: "Biblioteca galeria" },
+      { scene: "bg-355", title: "Biblioteca pública" },
+      { scene: "bg-461", title: "Estantes ao meio-dia" },
     ],
   },
   original: {
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
-    scenes: [{ scene: "bg-452", title: "Quarto na hora azul" }],
+    scenes: [
+      { scene: "bg-452", title: "Quarto na hora azul" },
+      { scene: "bg-439", title: "Quarto com brisa da varanda" },
+      { scene: "bg-243", title: "Quarto cinematográfico" },
+      { scene: "bg-184", title: "Quarto ao entardecer" },
+    ],
   },
   gothic: {
     sourcePage: "https://anibg.com/backgrounds/castle/",
@@ -217,6 +238,7 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
       { scene: "bg-341", title: "Salão do trono" },
       { scene: "bg-342", title: "Castelo no topo da colina" },
       { scene: "bg-381", title: "Salão nobre" },
+      { scene: "bg-430", title: "Ponte levadiça do castelo" },
     ],
   },
   bloody: {
