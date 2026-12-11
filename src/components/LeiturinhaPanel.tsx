@@ -1,7 +1,25 @@
-import { CloudRain, Moon, Music, Pause, Radio, Sparkles, Volume2 } from "lucide-react";
+import { useMemo } from "react";
+import {
+  CloudLightning,
+  CloudRain,
+  Waves,
+  Moon,
+  Music,
+  Pause,
+  Radio,
+  Sparkles,
+  Volume2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { AMBIENT_CHANNELS } from "@/lib/leiturinha";
+import { useAppearance } from "@/hooks/use-appearance";
+import {
+  AMBIENT_CHANNELS,
+  NATURE_SOUNDS,
+  THEME_RADIOS,
+  THEME_RADIO_BY_THEME,
+} from "@/lib/leiturinha";
+import { THEMES } from "@/lib/appearance";
 import { useLeiturinha } from "@/hooks/use-leiturinha";
 
 const CHANNEL_ICONS: Record<string, typeof Music> = {
@@ -10,41 +28,99 @@ const CHANNEL_ICONS: Record<string, typeof Music> = {
   drone: Moon,
   space: Radio,
   secret: CloudRain,
+  chuva: CloudRain,
+  tempestade: CloudLightning,
+  ondas: Waves,
 };
+
+const NATURE_IDS = new Set(NATURE_SOUNDS.map((s) => s.id));
 
 export function LeiturinhaPanel() {
   const { state, playing, error, toggle, stop, changeVolume, setError } = useLeiturinha();
+  const preferences = useAppearance();
+
+  const themeRadioId = THEME_RADIO_BY_THEME[preferences.theme];
+  const themeRadio = useMemo(
+    () => THEME_RADIOS.find((c) => c.id === themeRadioId),
+    [themeRadioId],
+  );
+  const themeName = THEMES.find((t) => t.id === preferences.theme)?.name ?? "";
+
+  const generalChannels = useMemo(
+    () =>
+      AMBIENT_CHANNELS.filter(
+        (c) => !(themeRadio && c.id === themeRadio.id) && !NATURE_IDS.has(c.id),
+      ),
+    [themeRadio],
+  );
+  const themeRadiosRest = useMemo(
+    () => THEME_RADIOS.filter((c) => c.id !== themeRadioId),
+    [themeRadioId],
+  );
+
+  const renderChannel = (channel: { id: string; name: string; description: string }) => {
+    const Icon = CHANNEL_ICONS[channel.id] ?? Music;
+    const active = state.channelId === channel.id && playing;
+    return (
+      <Button
+        key={channel.id}
+        type="button"
+        variant={active ? "secondary" : "outline"}
+        aria-pressed={active}
+        onClick={() => toggle(channel.id)}
+        className="h-auto flex-col items-start gap-0.5 p-3 text-left"
+      >
+        <span className="flex w-full items-center gap-2 text-sm font-medium">
+          {active ? <Pause className="size-4" /> : <Icon className="size-4" />}
+          {channel.name}
+        </span>
+        <span className="text-xs font-normal text-muted-foreground">{channel.description}</span>
+      </Button>
+    );
+  };
 
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        Sons calmos para ler e relaxar, tocando em loop até você desligar. Precisam de internet —
-        se a conexão cair, o som para com um aviso. A voz de leitura funciona separadamente.
+        Músicas e sons para acompanhar o tema, tocando até você desligar. As rádios precisam de
+        internet; os sons de chuva, tempestade e ondas funcionam até offline. A voz de leitura
+        funciona separadamente.
       </p>
 
-      <div className="grid gap-2" role="group" aria-label="Sons do Leiturinha">
-        {AMBIENT_CHANNELS.map((channel) => {
-          const Icon = CHANNEL_ICONS[channel.id] ?? Music;
-          const active = state.channelId === channel.id && playing;
-          return (
-            <Button
-              key={channel.id}
-              type="button"
-              variant={active ? "secondary" : "outline"}
-              aria-pressed={active}
-              onClick={() => toggle(channel.id)}
-              className="h-auto flex-col items-start gap-0.5 p-3 text-left"
-            >
-              <span className="flex w-full items-center gap-2 text-sm font-medium">
-                {active ? <Pause className="size-4" /> : <Icon className="size-4" />}
-                {channel.name}
-              </span>
-              <span className="text-xs font-normal text-muted-foreground">
-                {channel.description}
-              </span>
-            </Button>
-          );
-        })}
+      {themeRadio && (
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Trilha da vibe {themeName}
+          </p>
+          {renderChannel(themeRadio)}
+        </div>
+      )}
+
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Sons de chuva, tempestade e mar
+        </p>
+        {NATURE_SOUNDS.map((sound) =>
+          renderChannel({
+            id: sound.id,
+            name: sound.name,
+            description: sound.description,
+          }),
+        )}
+      </div>
+
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Rádios favoritas
+        </p>
+        {generalChannels.map((channel) => renderChannel(channel))}
+      </div>
+
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Trilhas de outras vibes
+        </p>
+        {themeRadiosRest.map((channel) => renderChannel(channel))}
       </div>
 
       {error && (
@@ -75,7 +151,7 @@ export function LeiturinhaPanel() {
           }}
         />
         <p className="text-xs text-muted-foreground">
-          Separado do volume da voz: dá para ouvir chuva e história ao mesmo tempo.
+          Separado do volume da voz: dá para ouvir música e história ao mesmo tempo.
         </p>
       </div>
 
