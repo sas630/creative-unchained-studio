@@ -29,7 +29,7 @@ import {
   type ThemeCategory,
   type ThemeId,
 } from "@/lib/appearance";
-import { THEME_WALLPAPERS, getThemeWallpaperUrl } from "@/lib/theme-wallpapers";
+import { getThemeScenes, getThemeWallpaperUrl } from "@/lib/theme-wallpapers";
 import { restoreAppearance, updateAppearance, useAppearance } from "@/hooks/use-appearance";
 
 export function ComfortModeButton() {
@@ -262,36 +262,8 @@ export function AppearanceControls() {
           </label>
           <BackgroundUrlInput onConfirm={handleBackgroundUrl} />
           {backgroundError && <p className="text-xs text-destructive">{backgroundError}</p>}
-          {/* Galeria: as mesmas ilustrações dos temas, para usar como fundo fixo. */}
-          <div className="space-y-1">
-            <p className="text-xs text-muted-foreground">
-              Ou escolha uma das imagens dos temas:
-            </p>
-            <div
-              className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto p-1 sm:grid-cols-4"
-              role="group"
-              aria-label="Imagens dos temas para o fundo"
-            >
-              {THEMES.map((theme) => (
-                <Button
-                  key={theme.id}
-                  type="button"
-                  variant="outline"
-                  aria-label={`Usar a imagem do tema ${theme.name} como fundo`}
-                  aria-pressed={preferences.customBackground === galleryUrl(theme.id, preferences)}
-                  onClick={() => updateAppearance({ customBackground: galleryUrl(theme.id, preferences) })}
-                  className="h-auto p-0"
-                >
-                  <img
-                    src={galleryUrl(theme.id, preferences)}
-                    alt=""
-                    loading="lazy"
-                    className="h-14 w-full rounded object-cover"
-                  />
-                </Button>
-              ))}
-            </div>
-          </div>
+          {/* Galeria: várias cenas por vibe, para usar como fundo fixo. */}
+          <BackgroundGallery preferences={preferences} />
         </div>
 
         <div className="space-y-2 border-t border-border/50 pt-3">
@@ -572,9 +544,69 @@ export function AppearanceControls() {
   );
 }
 
-// A mesma imagem que o tema usaria (dia/noite conforme o modo escolhido), fixa como fundo.
-function galleryUrl(themeId: ThemeId, preferences: Appearance): string {
-  return getThemeWallpaperUrl(themeId, preferences.mode, false);
+// Galeria "Do Seu Jeito": várias cenas por vibe, com botão para ver mais cenas da vibe.
+function BackgroundGallery({ preferences }: { preferences: Appearance }) {
+  const [expandedTheme, setExpandedTheme] = useState<ThemeId | null>(null);
+  const galleryItems = THEMES.flatMap((theme) => {
+    const scenes = getThemeScenes(theme.id);
+    const shown = expandedTheme === theme.id ? scenes : scenes.slice(0, 1);
+    return shown.map((wallpaper, index) => ({ theme, wallpaper, index }));
+  });
+
+  return (
+    <div className="space-y-1">
+      <p className="text-xs text-muted-foreground">
+        Ou escolha uma das imagens das vibes (cada vibe tem várias cenas):
+      </p>
+      <div
+        className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto p-1 sm:grid-cols-4"
+        role="group"
+        aria-label="Imagens das vibes para o fundo"
+      >
+        {galleryItems.map(({ theme, wallpaper, index }) => {
+          const url = getThemeWallpaperUrl(theme.id, preferences.mode, false, index);
+          const selected = preferences.customBackground === url;
+          const total = getThemeScenes(theme.id).length;
+          const isExpanded = expandedTheme === theme.id;
+          return (
+            <div key={`${theme.id}-${wallpaper.scene}`} className="space-y-0.5">
+              <Button
+                type="button"
+                variant="outline"
+                aria-label={`Usar "${wallpaper.title}" (vibe ${theme.name}) como fundo`}
+                aria-pressed={selected}
+                onClick={() => updateAppearance({ customBackground: url })}
+                className="h-auto p-0"
+              >
+                <img
+                  src={url}
+                  alt=""
+                  loading="lazy"
+                  className="h-14 w-full rounded object-cover"
+                />
+              </Button>
+              <p className="truncate text-[10px] leading-tight text-muted-foreground" title={wallpaper.title}>
+                {selected && <Check className="mr-0.5 inline size-2.5" />}
+                {wallpaper.title}
+              </p>
+              {index === 0 && total > 1 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-5 w-full px-1 text-[10px]"
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpandedTheme(isExpanded ? null : theme.id)}
+                >
+                  {isExpanded ? "Ver menos" : `+${total - 1} cenas`}
+                </Button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function BackgroundUrlInput({ onConfirm }: { onConfirm: (url: string) => void }) {  const [url, setUrl] = useState("");

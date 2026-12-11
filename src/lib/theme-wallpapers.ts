@@ -2,216 +2,326 @@ import type { AppearanceMode, ThemeId } from "@/lib/appearance";
 
 export type WallpaperTime = "day" | "sunset" | "night";
 
-type WallpaperScene = {
-  scene: string;
-  title: string;
-  originalTime: WallpaperTime;
-  sourcePage: string;
-};
+type WallpaperScene = { scene: string; title: string };
+
+export type ThemeWallpaperSet = { sourcePage: string; scenes: WallpaperScene[] };
 
 /**
  * Anime visual-novel backgrounds from AniBG.
  * AniBG permits direct hotlinking and free personal/commercial use.
  * The images are deliberately hotlinked rather than redistributed in this repository.
+ * Each vibe lists several scenes; the first one is the classic look of the theme.
+ * To expand a vibe, add more verified scene IDs (every scene has day/sunset/night variants).
  */
-export const THEME_WALLPAPERS: Record<ThemeId, WallpaperScene> = {
+export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
   y2k: {
-    scene: "bg-124",
-    title: "Pixel gamer bedroom",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
+    scenes: [
+      { scene: "bg-124", title: "Quarto pixel gamer" },
+      { scene: "bg-455", title: "Ponto de ônibus do interior" },
+      { scene: "bg-466", title: "Rua de comércio pixel" },
+      { scene: "bg-258", title: "Esquina das vendas" },
+    ],
   },
   "y2k-night": {
-    scene: "bg-169",
-    title: "90s apartment room",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
+    scenes: [
+      { scene: "bg-169", title: "Apartamento de um cômodo" },
+      { scene: "bg-070", title: "Sala de loft" },
+      { scene: "bg-243", title: "Quarto com varanda" },
+      { scene: "bg-259", title: "Quarto com violão" },
+    ],
   },
   vaporwave: {
-    scene: "bg-472",
-    title: "Train over the sea with rose and violet sunset",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/train-interior/",
+    scenes: [
+      { scene: "bg-472", title: "Trem sobre o mar" },
+      { scene: "bg-318", title: "Vagão panorâmico" },
+      { scene: "bg-319", title: "Cabine do trem-bala" },
+      { scene: "bg-363", title: "Trem litorâneo" },
+    ],
   },
   arcade: {
-    scene: "bg-200",
-    title: "Pixel game arcade with cabinets and claw machines",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/arcade/",
+    scenes: [
+      { scene: "bg-460", title: "Fliperama pixel" },
+      { scene: "bg-263", title: "Beco do izakaya pixel" },
+      { scene: "bg-200", title: "Beco estreito" },
+      { scene: "bg-205", title: "Galeria de lojas coberta" },
+    ],
   },
   terminal: {
-    scene: "bg-271",
-    title: "Retro living room with CRT television",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/living-room/",
+    scenes: [
+      { scene: "bg-271", title: "Sala retrô com TV de tubo" },
+      { scene: "bg-066", title: "Cantinho de streaming" },
+      { scene: "bg-166", title: "Solar com plantas" },
+      { scene: "bg-442", title: "Sala com varanda de jardim" },
+    ],
   },
   vinyl: {
-    scene: "bg-022",
-    title: "Bedroom with guitar and shelf of records",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
+    scenes: [
+      { scene: "bg-022", title: "Quarto com janela baia" },
+      { scene: "bg-392", title: "Loft cinematográfico" },
+      { scene: "bg-134", title: "Quarto de criança" },
+    ],
   },
   silver: {
-    scene: "bg-129",
-    title: "Pixel rooftop with town lights",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/rooftop/",
+    scenes: [
+      { scene: "bg-129", title: "Rooftop pixel" },
+      { scene: "bg-454", title: "Cobertura de prédio" },
+      { scene: "bg-465", title: "Rooftop da escola" },
+      { scene: "bg-275", title: "Cobertura de escritório" },
+    ],
   },
   urban: {
-    scene: "bg-027",
-    title: "Covered shopping arcade",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/city-street/",
+    scenes: [
+      { scene: "bg-027", title: "Galeria de lojas coberta" },
+      { scene: "bg-121", title: "Cruzamento comercial" },
+      { scene: "bg-223", title: "Calçadão à beira-rio" },
+      { scene: "bg-453", title: "Beco depois da chuva" },
+    ],
   },
   cloud: {
-    scene: "bg-464",
-    title: "Sea of clouds at sunrise",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/sky/",
+    scenes: [
+      { scene: "bg-464", title: "Mar de nuvens ao amanhecer" },
+      { scene: "bg-301", title: "Mar de nuvens na crista" },
+      { scene: "bg-447", title: "Céu da serra" },
+      { scene: "bg-190", title: "Nuvens sobre os trilhos" },
+    ],
   },
   anime: {
-    scene: "bg-449",
-    title: "Blossom railway crossing",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/cherry-blossom/",
+    scenes: [
+      { scene: "bg-449", title: "Passagem de nível florida" },
+      { scene: "bg-289", title: "Cruzamento com cerejeiras" },
+      { scene: "bg-114", title: "Canal florido" },
+      { scene: "bg-167", title: "Fosso do castelo florido" },
+    ],
   },
   scrapbook: {
-    scene: "bg-164",
-    title: "Painterly study desk piled with books",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/study/",
+    scenes: [
+      { scene: "bg-164", title: "Mesa de estudos" },
+      { scene: "bg-304", title: "Café de livros" },
+      { scene: "bg-461", title: "Nave da biblioteca" },
+      { scene: "bg-308", title: "Bancadas da biblioteca" },
+    ],
   },
   angelic: {
-    scene: "bg-302",
-    title: "Sea cliff cloudscape with silver clouds",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/sky/",
+    scenes: [
+      { scene: "bg-302", title: "Nuvens do penhasco" },
+      { scene: "bg-092", title: "Nuvens sobre o mar" },
+      { scene: "bg-090", title: "Céu com contrail" },
+      { scene: "bg-097", title: "Colina de verão" },
+    ],
   },
   peach: {
-    scene: "bg-116",
-    title: "Blossom park path with pink petals",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/cherry-blossom/",
+    scenes: [
+      { scene: "bg-116", title: "Rua florida" },
+      { scene: "bg-470", title: "Portão da escola florido" },
+      { scene: "bg-119", title: "Ponte florida" },
+      { scene: "bg-468", title: "Rio das cerejeiras" },
+    ],
   },
   celestial: {
-    scene: "bg-095",
-    title: "Full moon and Milky Way night sky",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/sky/",
+    scenes: [
+      { scene: "bg-095", title: "Lua cheia e Via Láctea" },
+      { scene: "bg-094", title: "Céu cinematográfico" },
+    ],
   },
   cafe: {
-    scene: "bg-457",
-    title: "Rainy coffee house booth",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/cafe/",
+    scenes: [
+      { scene: "bg-457", title: "Balcão na chuva" },
+      { scene: "bg-041", title: "Confeitaria vintage" },
+      { scene: "bg-130", title: "Café de esquina" },
+      { scene: "bg-218", title: "Café à moda antiga" },
+    ],
   },
   rain: {
-    scene: "bg-415",
-    title: "Rainy school corridor",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/school-hallway/",
+    scenes: [
+      { scene: "bg-415", title: "Corredor da escola na chuva" },
+      { scene: "bg-311", title: "Corredor chuvoso" },
+    ],
   },
   forest: {
-    scene: "bg-187",
-    title: "Sun rays through cedars onto mossy clearing",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/forest/",
+    scenes: [
+      { scene: "bg-187", title: "Cedros e musgo" },
+      { scene: "bg-458", title: "Floresta musgosa em aquarela" },
+      { scene: "bg-300", title: "Bambuzal" },
+      { scene: "bg-160", title: "Riacho da montanha" },
+    ],
   },
   cinematic: {
-    scene: "bg-237",
-    title: "Wet city crossing between lit towers",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/city-street/",
+    scenes: [
+      { scene: "bg-237", title: "Travessia molhada entre torres" },
+      { scene: "bg-234", title: "Passarela de pedestres" },
+      { scene: "bg-033", title: "Avenida da cidade" },
+    ],
   },
   glass: {
-    scene: "bg-412",
-    title: "Seaside glass library",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/library/",
+    scenes: [
+      { scene: "bg-412", title: "Biblioteca de vidro à beira-mar" },
+      { scene: "bg-306", title: "Biblioteca de vidro" },
+      { scene: "bg-355", title: "Biblioteca pública" },
+    ],
   },
   ocean: {
-    scene: "bg-399",
-    title: "Dark sea with moonlight and lighthouse",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/coast/",
+    scenes: [{ scene: "bg-399", title: "Mar escuro com farol" }],
   },
   cyberpunk: {
-    scene: "bg-346",
-    title: "Rainy futuristic alley",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/cyberpunk-alley/",
+    scenes: [
+      { scene: "bg-346", title: "Beco cyberpunk na chuva" },
+      { scene: "bg-170", title: "Cruzamento urbano à noite" },
+    ],
   },
   messenger: {
-    scene: "bg-462",
-    title: "Rainy Sunday living room with paper lamp",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/living-room/",
+    scenes: [
+      { scene: "bg-462", title: "Sala de domingo chuvoso" },
+      { scene: "bg-280", title: "Sala tatami" },
+      { scene: "bg-278", title: "Sala com vista da baía" },
+      { scene: "bg-467", title: "Sala de apartamento" },
+    ],
   },
   editorial: {
-    scene: "bg-411",
-    title: "Timber gallery library",
-    originalTime: "day",
     sourcePage: "https://anibg.com/backgrounds/library/",
+    scenes: [
+      { scene: "bg-411", title: "Galeria de madeira" },
+      { scene: "bg-307", title: "Biblioteca galeria" },
+    ],
   },
   original: {
-    scene: "bg-452",
-    title: "Bedroom at blue hour",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
+    scenes: [{ scene: "bg-452", title: "Quarto na hora azul" }],
   },
   gothic: {
-    scene: "bg-341",
-    title: "Grand castle throne hall",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/castle/",
+    scenes: [
+      { scene: "bg-341", title: "Salão do trono" },
+      { scene: "bg-342", title: "Castelo no topo da colina" },
+      { scene: "bg-381", title: "Salão nobre" },
+    ],
   },
   bloody: {
-    scene: "bg-429",
-    title: "Castle gatehouse drawbridge",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/castle/",
+    scenes: [
+      { scene: "bg-429", title: "Portão do castelo" },
+      { scene: "bg-382", title: "Ponte levadiça" },
+      { scene: "bg-430", title: "Pátio do castelo" },
+    ],
   },
   violet: {
-    scene: "bg-380",
-    title: "Starlight arcane archive",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/magic-library/",
+    scenes: [
+      { scene: "bg-380", title: "Biblioteca arcana" },
+      { scene: "bg-427", title: "Arquivo estrelado" },
+      { scene: "bg-337", title: "Cúpula de cristal" },
+      { scene: "bg-339", title: "Conservatório de vidro" },
+    ],
   },
   christmas: {
-    scene: "bg-437",
-    title: "Snowy village shrine steps",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/snowy-village/",
+    scenes: [
+      { scene: "bg-437", title: "Vila congelada à beira do lago" },
+      { scene: "bg-352", title: "Escadarias do santuário na neve" },
+      { scene: "bg-354", title: "Vila da ponte nevada" },
+      { scene: "bg-459", title: "Quarto com kotatsu" },
+    ],
   },
   carnival: {
-    scene: "bg-369",
-    title: "Riverbank festival terrace with lantern strings",
-    originalTime: "night",
     sourcePage: "https://anibg.com/backgrounds/festival/",
+    scenes: [
+      { scene: "bg-369", title: "Terraço de festa no rio" },
+      { scene: "bg-327", title: "Praça de lanternas" },
+      { scene: "bg-338", title: "Barracas de festival" },
+      { scene: "bg-344", title: "Ponte do festival" },
+    ],
   },
   june: {
-    scene: "bg-423",
-    title: "Festival plaza with red-and-white bunting",
-    originalTime: "sunset",
     sourcePage: "https://anibg.com/backgrounds/festival/",
+    scenes: [
+      { scene: "bg-423", title: "Praça de festa junina" },
+      { scene: "bg-326", title: "Escadarias de lanternas" },
+      { scene: "bg-332", title: "Caminho do festival" },
+      { scene: "bg-471", title: "Véspera do festival" },
+    ],
   },
 };
+
+export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
+  return (THEME_WALLPAPERS[theme] ?? THEME_WALLPAPERS.original).scenes;
+}
 
 export function getThemeWallpaperUrl(
   theme: ThemeId,
   mode: AppearanceMode,
   midnightMode = false,
+  sceneIndex = 0,
 ): string {
-  const scene = THEME_WALLPAPERS[theme] ?? THEME_WALLPAPERS.original;
+  const scenes = getThemeScenes(theme);
+  const scene = scenes[Math.min(Math.max(sceneIndex, 0), scenes.length - 1)] ?? scenes[0]!;
   const time: WallpaperTime = midnightMode || mode === "dark"
     ? "night"
     : mode === "light"
       ? "day"
-      : scene.originalTime;
+      : defaultTime(theme);
 
   return `https://anibg.com/i/s/${scene.scene}/${time}-1920.jpg`;
 }
 
+function defaultTime(theme: ThemeId): WallpaperTime {
+  // Original look of each vibe's classic scene, kept from the curated mapping.
+  const curated: Partial<Record<ThemeId, WallpaperTime>> = {
+    y2k: "sunset",
+    "y2k-night": "night",
+    vaporwave: "sunset",
+    arcade: "sunset",
+    terminal: "night",
+    vinyl: "sunset",
+    silver: "night",
+    urban: "sunset",
+    cloud: "sunset",
+    anime: "day",
+    scrapbook: "day",
+    angelic: "day",
+    peach: "day",
+    celestial: "night",
+    cafe: "sunset",
+    rain: "night",
+    forest: "day",
+    cinematic: "night",
+    glass: "day",
+    ocean: "night",
+    cyberpunk: "night",
+    messenger: "night",
+    editorial: "day",
+    original: "sunset",
+    gothic: "night",
+    bloody: "night",
+    violet: "night",
+    christmas: "night",
+    carnival: "night",
+    june: "sunset",
+  };
+  return curated[theme] ?? "day";
+}
+
 export function getThemeWallpaperInfo(theme: ThemeId) {
-  return THEME_WALLPAPERS[theme] ?? THEME_WALLPAPERS.original;
+  const set = THEME_WALLPAPERS[theme] ?? THEME_WALLPAPERS.original;
+  return { ...set.scenes[0]!, sourcePage: set.sourcePage };
 }
