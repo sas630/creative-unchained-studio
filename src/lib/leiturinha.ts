@@ -89,7 +89,6 @@ export const THEME_RADIOS: AmbientChannel[] = [
   radio("u80s", "u80s", "Sintetizador 80s", "Synthpop e new wave dos anos 80 para a noite retrô."),
   radio("insound", "insound", "Pop Vintage", "Pop europeu dos anos 60 e 70, charmoso e nostálgico."),
   radio("7soul", "7soul", "Soul de Vinil", "Soul antigo de compactos, perfeito para girar discos."),
-  radio("beatblender", "beatblender", "Batida Profunda", "House e downtempo sofisticados para o rooftop."),
   radio("seventies", "seventies", "Anos 70", "Clássicos setentistas para a cidade nostálgica."),
   radio("spacestation", "spacestation", "Estação Espacial Soma", "Eletrônica espaçada para dormir entre nuvens."),
   radio("indiepop", "indiepop", "Indie Pop", "Pop indie alegre e colorido, céu kawaii."),
