@@ -429,6 +429,21 @@ export function AppearanceControls() {
 
       <div className="space-y-2 border-b border-border pb-4">
         <label className="flex items-center justify-between gap-3 text-sm">
+          Animação de fundo do tema
+          <Switch
+            checked={preferences.ambientFx}
+            onCheckedChange={(ambientFx) => updateAppearance({ ambientFx })}
+            aria-label="Animação de fundo do tema"
+          />
+        </label>
+        <p className="text-xs text-muted-foreground">
+          Chuva, ondas, brasas ou folhas se movem no fundo, de acordo com o tema. O botãozinho no
+          canto da tela também pausa, para economizar bateria.
+        </p>
+      </div>
+
+      <div className="space-y-2 border-b border-border pb-4">
+        <label className="flex items-center justify-between gap-3 text-sm">
           Imagens de fundo dos temas
           <Switch
             checked={preferences.wallpaper}
@@ -442,7 +457,7 @@ export function AppearanceControls() {
         </p>
         {preferences.wallpaper && (
           <label className="flex items-center justify-between gap-3 text-sm">
-            Fundo em movimento
+            Fundo em movimento (fotos)
             <Switch
               checked={Boolean(preferences.animatedWallpaper)}
               onCheckedChange={(animatedWallpaper) => updateAppearance({ animatedWallpaper })}

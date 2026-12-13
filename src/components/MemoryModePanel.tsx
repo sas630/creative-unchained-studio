@@ -22,12 +22,12 @@ export type MemoryRow = {
 
 export const MEMORY_CATEGORIES = ["fato", "regra", "personagem", "evento", "cenario", "fala"] as const;
 const CATEGORY_LABEL: Record<string, string> = {
-  fato: "Fato",
-  regra: "Regra",
+  fato: "Fato marcante",
+  regra: "Regra do universo",
   personagem: "Personagem",
-  evento: "Evento",
+  evento: "Evento importante",
   cenario: "Cenário",
-  fala: "Fala",
+  fala: "Fala marcante",
 };
 
 // Ordem de prioridade na injeção do prompt: regras > personagens > eventos > cenários > falas > fatos.
@@ -110,6 +110,7 @@ export function MemoryModePanel({ chatId, messages }: { chatId: string; messages
       const { error } = await supabase.from("chat_memories").insert({
         chat_id: chatId,
         content,
+        detail: content,
         subject: content.split(/[.;\n]/)[0]?.slice(0, 60) || content.slice(0, 60),
         category,
         importance,
