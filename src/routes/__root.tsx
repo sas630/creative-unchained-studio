@@ -8,13 +8,16 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Wind } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { BackendStatusBanner } from "@/components/BackendStatusBanner";
 import { supabase } from "@/integrations/supabase/client";
-import { AppearanceSync } from "@/hooks/use-appearance";
+import { AppearanceSync, useAppearance, updateAppearance } from "@/hooks/use-appearance";
+import { activeTheme } from "@/lib/appearance";
+import { AmbientFxLayer, useAmbientFxTheme } from "@/components/AmbientFxLayer";
 import { installSpeechUnlock } from "@/lib/speech-unlock";
 
 function NotFoundComponent() {
