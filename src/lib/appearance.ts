@@ -61,6 +61,7 @@ export type Appearance = {
   bubbleOpacity: number;
   bubbleColorUser: string | null;
   bubbleColorAssistant: string | null;
+  ambientFx: boolean;
 };
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -80,6 +81,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   bubbleOpacity: 100,
   bubbleColorUser: null,
   bubbleColorAssistant: null,
+  ambientFx: false,
 };
 
 export const ORIGINAL_APPEARANCE: Appearance = {
@@ -99,6 +101,7 @@ export const ORIGINAL_APPEARANCE: Appearance = {
   bubbleOpacity: 100,
   bubbleColorUser: null,
   bubbleColorAssistant: null,
+  ambientFx: false,
 };
 
 export const APPEARANCE_KEY = "lumen-appearance-v1";
@@ -153,6 +156,7 @@ export function normalizeAppearance(value: unknown): Appearance {
         : 100,
     bubbleColorUser: hexColor(v["bubbleColorUser"]),
     bubbleColorAssistant: hexColor(v["bubbleColorAssistant"]),
+    ambientFx: v["ambientFx"] === true,
   };
 }
 

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AMBIENT_CHANNELS,
+  ASMR_SOUNDS,
   LEITURINHA_KEY,
   NATURE_SOUNDS,
   THEME_RADIOS,
   normalizeLeiturinha,
   type LeiturinhaState,
+  type SyntheticSound,
 } from "@/lib/leiturinha";
 
 let audio: HTMLAudioElement | null = null;
@@ -30,7 +32,7 @@ function getAudio(): HTMLAudioElement {
 }
 
 function isSyntheticId(id: string): boolean {
-  return NATURE_SOUNDS.some((s) => s.id === id);
+  return [...NATURE_SOUNDS, ...ASMR_SOUNDS].some((s) => s.id === id);
 }
 
 function noiseBuffer(ctx: AudioContext, seconds = 2): AudioBuffer {
@@ -177,7 +179,105 @@ function buildWind(ctx: AudioContext, master: GainNode): AudioNode[] {
   return nodes;
 }
 
-function startSynthetic(kind: "rain" | "storm" | "waves" | "fire" | "wind", volume: number): SyntheticEngine | null {
+function brownBuffer(ctx: AudioContext, seconds = 4): AudioBuffer {
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * seconds, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i += 1) {
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.04 * white) / 1.04;
+    data[i] = last * 2.4;
+  }
+  return buffer;
+}
+
+// ASMR: camada base macia + eventos espalhados no tempo, bem baixinhos.
+function buildBrown(ctx: AudioContext, master: GainNode): AudioNode[] {
+  const nodes: AudioNode[] = [];
+  const level = ctx.createGain();
+  level.gain.value = 0.5;
+  level.connect(master);
+  const source = ctx.createBufferSource();
+  source.buffer = brownBuffer(ctx, 5);
+  source.loop = true;
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.type = "lowpass";
+  lowpass.frequency.value = 240;
+  source.connect(lowpass).connect(level);
+  source.start();
+  nodes.push(source, lowpass, level);
+  return nodes;
+}
+
+function scheduleEvent(nodes: AudioNode[], timer: number) {
+  nodes.push({ disconnect: () => window.clearTimeout(timer) } as unknown as AudioNode);
+}
+
+function buildPages(ctx: AudioContext, master: GainNode): AudioNode[] {
+  const nodes: AudioNode[] = buildBrown(ctx, master);
+  const level = nodes[nodes.length - 1] as GainNode;
+  level.gain.value = 0.32;
+  const flip = () => {
+    const flipSource = ctx.createBufferSource();
+    flipSource.buffer = noiseBuffer(ctx, 0.5);
+    const flipFilter = ctx.createBiquadFilter();
+    flipFilter.type = "bandpass";
+    flipFilter.frequency.value = 620;
+    flipFilter.Q.value = 1.4;
+    const flipGain = ctx.createGain();
+    const now = ctx.currentTime;
+    flipGain.gain.setValueAtTime(0.0001, now);
+    flipGain.gain.linearRampToValueAtTime(0.08, now + 0.12);
+    flipGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    flipSource.connect(flipFilter).connect(flipGain).connect(master);
+    flipSource.start(now);
+  };
+  const schedule = () => {
+    const delay = 5 + Math.random() * 8;
+    return window.setTimeout(() => {
+      flip();
+      timer = window.setTimeout(schedule, (delay + 0.5) * 1000);
+    }, delay * 1000);
+  };
+  let timer = window.setTimeout(schedule, 2500);
+  scheduleEvent(nodes, timer);
+  return nodes;
+}
+
+function buildFabric(ctx: AudioContext, master: GainNode): AudioNode[] {
+  const nodes: AudioNode[] = buildBrown(ctx, master);
+  const level = nodes[nodes.length - 1] as GainNode;
+  level.gain.value = 0.28;
+  const rustle = () => {
+    const rustleSource = ctx.createBufferSource();
+    rustleSource.buffer = noiseBuffer(ctx, 1);
+    const rustleFilter = ctx.createBiquadFilter();
+    rustleFilter.type = "lowpass";
+    rustleFilter.frequency.value = 480;
+    const rustleGain = ctx.createGain();
+    const now = ctx.currentTime;
+    rustleGain.gain.setValueAtTime(0.0001, now);
+    rustleGain.gain.linearRampToValueAtTime(0.05, now + 0.5);
+    rustleGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+    rustleSource.connect(rustleFilter).connect(rustleGain).connect(master);
+    rustleSource.start(now);
+  };
+  const schedule = () => {
+    const delay = 4 + Math.random() * 7;
+    return window.setTimeout(() => {
+      rustle();
+      timer = window.setTimeout(schedule, (delay + 1.5) * 1000);
+    }, delay * 1000);
+  };
+  let timer = window.setTimeout(schedule, 2000);
+  scheduleEvent(nodes, timer);
+  return nodes;
+}
+
+function startSynthetic(
+  kind: SyntheticSound["kind"],
+  volume: number,
+): SyntheticEngine | null {
   const AudioCtor =
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -193,7 +293,13 @@ function startSynthetic(kind: "rain" | "storm" | "waves" | "fire" | "wind", volu
         ? buildFire(ctx, master)
         : kind === "wind"
           ? buildWind(ctx, master)
-          : buildRain(ctx, master, kind === "storm");
+          : kind === "brown"
+            ? buildBrown(ctx, master)
+            : kind === "pages"
+              ? buildPages(ctx, master)
+              : kind === "fabric"
+                ? buildFabric(ctx, master)
+                : buildRain(ctx, master, kind === "storm");
   return {
     ctx,
     master,
@@ -214,6 +320,10 @@ function startSynthetic(kind: "rain" | "storm" | "waves" | "fire" | "wind", volu
       void ctx.close();
     },
   };
+}
+
+function isSyntheticKind(kind: string): kind is SyntheticSound["kind"] {
+  return ["rain", "storm", "waves", "fire", "wind", "brown", "pages", "fabric"].includes(kind);
 }
 
 let ambientVolume = 50;
@@ -277,7 +387,7 @@ export function useLeiturinha() {
   const play = (channelId: string, sourceIndex = 0) => {
     stop();
     ambientVolume = stateRef.current.volume;
-    const nature = NATURE_SOUNDS.find((s) => s.id === channelId);
+    const nature = [...NATURE_SOUNDS, ...ASMR_SOUNDS].find((s) => s.id === channelId);
     if (nature) {
       const engine = startSynthetic(nature.kind, stateRef.current.volume);
       if (!engine) {
@@ -285,6 +395,12 @@ export function useLeiturinha() {
         return;
       }
       synthetic = engine;
+      setError(null);
+      setPlaying(true);
+      return;
+    }
+    if (channelId === "youtube") {
+      // O YouTube toca via player embutido montado no painel; aqui só registramos o estado.
       setError(null);
       setPlaying(true);
       return;
@@ -325,8 +441,15 @@ export function useLeiturinha() {
       stop();
       return;
     }
-    setState((prev) => ({ ...prev, channelId }));
+    setState((prev) => ({ ...prev, channelId, ...(channelId === "youtube" ? {} : { youtubeId: prev.youtubeId }) }));
     play(channelId);
+  };
+
+  const playYouTube = (videoId: string) => {
+    stop();
+    setState((prev) => ({ ...prev, channelId: "youtube", youtubeId: videoId }));
+    setError(null);
+    setPlaying(true);
   };
 
   const changeVolume = (volume: number) => {
@@ -335,5 +458,5 @@ export function useLeiturinha() {
     if (synthetic) synthetic.master.gain.value = volume / 100;
   };
 
-  return { state, playing, error, toggle, stop, changeVolume, setError };
+  return { state, playing, error, toggle, stop, changeVolume, setError, playYouTube };
 }

@@ -156,10 +156,35 @@ function RootComponent() {
       <AppearanceSync />
       <SpeechUnlock />
       <BackendStatusBanner />
+      <AmbientFx />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
 
       <Toaster />
     </QueryClientProvider>
+  );
+}
+
+/** Fundo animado do tema ativo; o botão discreto liga/desliga (economia de bateria). */
+function AmbientFx() {
+  const preferences = useAppearance();
+  const kind = useAmbientFxTheme(activeTheme(preferences, new Date()), preferences.ambientFx);
+  return (
+    <>
+      <AmbientFxLayer kind={kind} />
+      {kind && (
+        <Button
+          type="button"
+          size="icon"
+          variant="ghost"
+          className="fixed bottom-2 left-2 z-30 size-8 text-muted-foreground/70 hover:text-foreground"
+          aria-label="Pausar animação de fundo"
+          title="Pausar animação de fundo (economia de bateria)"
+          onClick={() => updateAppearance({ ambientFx: false })}
+        >
+          <Wind className="size-4" />
+        </Button>
+      )}
+    </>
   );
 }

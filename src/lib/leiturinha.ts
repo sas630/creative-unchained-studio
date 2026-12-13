@@ -13,7 +13,7 @@ export type SyntheticSound = {
   id: string;
   name: string;
   description: string;
-  kind: "rain" | "storm" | "waves" | "fire" | "wind";
+  kind: "rain" | "storm" | "waves" | "fire" | "wind" | "brown" | "pages" | "fabric";
 };
 
 function radio(
@@ -172,20 +172,62 @@ export const NATURE_SOUNDS: SyntheticSound[] = [
   },
 ];
 
+// ASMR calmo: sem agudos nem estalos altos, para quem quer quase silêncio.
+export const ASMR_SOUNDS: SyntheticSound[] = [
+  {
+    id: "asmr-sussurro",
+    name: "Sussurro Suave",
+    description: "Ruído marrom abafado, como um sussurro longe: quase silêncio.",
+    kind: "brown",
+  },
+  {
+    id: "asmr-paginas",
+    name: "Virar de Páginas",
+    description: "Páginas virando devagar, bem baixinho, sem estalos.",
+    kind: "pages",
+  },
+  {
+    id: "asmr-tecido",
+    name: "Tecido Macio",
+    description: "Fricção lenta de tecido, como um cobertor sendo arrumado.",
+    kind: "fabric",
+  },
+];
+
 export const LEITURINHA_KEY = "lumen-leiturinha-v1";
 
 export type LeiturinhaState = {
   channelId: string | null;
   volume: number;
+  youtubeId: string | null;
 };
 
-export const DEFAULT_LEITURINHA: LeiturinhaState = { channelId: null, volume: 50 };
+export const DEFAULT_LEITURINHA: LeiturinhaState = { channelId: null, volume: 50, youtubeId: null };
+
+/** Extrai o ID de vídeo de qualquer formato de link do YouTube. */
+export function extractYouTubeId(url: string): string | null {
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  const patterns = [
+    /(?:youtube\.com\/watch\?[^#]*v=)([\w-]{11})/i,
+    /(?:youtu\.be\/)([\w-]{11})/i,
+    /(?:youtube\.com\/embed\/)([\w-]{11})/i,
+    /(?:youtube\.com\/shorts\/)([\w-]{11})/i,
+    /(?:youtube\.com\/live\/)([\w-]{11})/i,
+  ];
+  for (const pattern of patterns) {
+    const match = trimmed.match(pattern);
+    if (match?.[1]) return match[1];
+  }
+  return /^[\w-]{11}$/.test(trimmed) ? trimmed : null;
+}
 
 export function findAllSounds(): { id: string; kind: SyntheticSound["kind"] | "radio" }[] {
   return [
     ...AMBIENT_CHANNELS.map((c) => ({ id: c.id, kind: "radio" as const })),
     ...THEME_RADIOS.map((c) => ({ id: c.id, kind: "radio" as const })),
     ...NATURE_SOUNDS.map((s) => ({ id: s.id, kind: s.kind })),
+    ...ASMR_SOUNDS.map((s) => ({ id: s.id, kind: s.kind })),
   ];
 }
 
@@ -199,5 +241,9 @@ export function normalizeLeiturinha(value: unknown): LeiturinhaState {
       typeof v["volume"] === "number" && Number.isFinite(v["volume"])
         ? Math.min(100, Math.max(0, v["volume"]))
         : 50,
+    youtubeId:
+      typeof v["youtubeId"] === "string" && /^[\w-]{11}$/.test(v["youtubeId"])
+        ? v["youtubeId"]
+        : null,
   };
 }

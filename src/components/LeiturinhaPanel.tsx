@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   CloudLightning,
   CloudRain,
@@ -11,15 +11,23 @@ import {
   Radio,
   Sparkles,
   Volume2,
+  Link2,
+  Feather,
+  BookOpen,
+  Shirt,
+  Youtube,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Input } from "@/components/ui/input";
 import { useAppearance } from "@/hooks/use-appearance";
 import {
   AMBIENT_CHANNELS,
+  ASMR_SOUNDS,
   NATURE_SOUNDS,
   THEME_RADIOS,
   THEME_RADIO_BY_THEME,
+  extractYouTubeId,
 } from "@/lib/leiturinha";
 import { THEMES } from "@/lib/appearance";
 import { useLeiturinha } from "@/hooks/use-leiturinha";
@@ -35,13 +43,20 @@ const CHANNEL_ICONS: Record<string, typeof Music> = {
   ondas: Waves,
   lareira: Flame,
   vento: Wind,
+  "asmr-sussurro": Feather,
+  "asmr-paginas": BookOpen,
+  "asmr-tecido": Shirt,
 };
 
 const NATURE_IDS = new Set(NATURE_SOUNDS.map((s) => s.id));
+const ASMR_IDS = new Set(ASMR_SOUNDS.map((s) => s.id));
 
 export function LeiturinhaPanel() {
-  const { state, playing, error, toggle, stop, changeVolume, setError } = useLeiturinha();
+  const { state, playing, error, toggle, stop, changeVolume, setError, playYouTube } =
+    useLeiturinha();
   const preferences = useAppearance();
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [youtubeError, setYoutubeError] = useState<string | null>(null);
 
   const themeRadioId = THEME_RADIO_BY_THEME[preferences.theme];
   const themeRadio = useMemo(
@@ -53,7 +68,10 @@ export function LeiturinhaPanel() {
   const generalChannels = useMemo(
     () =>
       AMBIENT_CHANNELS.filter(
-        (c) => !(themeRadio && c.id === themeRadio.id) && !NATURE_IDS.has(c.id),
+        (c) =>
+          !(themeRadio && c.id === themeRadio.id) &&
+          !NATURE_IDS.has(c.id) &&
+          !ASMR_IDS.has(c.id),
       ),
     [themeRadio],
   );
@@ -83,12 +101,25 @@ export function LeiturinhaPanel() {
     );
   };
 
+  const handleYouTube = () => {
+    setYoutubeError(null);
+    const id = extractYouTubeId(youtubeUrl);
+    if (!id) {
+      setYoutubeError("Não reconheci esse link. Cole um endereço de vídeo do YouTube.");
+      return;
+    }
+    playYouTube(id);
+    setYoutubeUrl("");
+  };
+
+  const youtubeActive = state.channelId === "youtube" && playing && state.youtubeId;
+
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        Músicas e sons para acompanhar o tema, tocando até você desligar. As rádios precisam de
-        internet; os sons de chuva, tempestade e ondas funcionam até offline. A voz de leitura
-        funciona separadamente.
+        Sons para acompanhar a leitura, em loop até você desligar. Os da natureza e do ASMR são
+        gerados pelo próprio app e funcionam sem internet; as rádios e o YouTube precisam de
+        conexão. A voz de leitura funciona separadamente.
       </p>
 
       {themeRadio && (
@@ -102,7 +133,7 @@ export function LeiturinhaPanel() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Sons da natureza (funcionam sem internet)
+          Sons da natureza (offline)
         </p>
         {NATURE_SOUNDS.map((sound) =>
           renderChannel({
@@ -115,14 +146,72 @@ export function LeiturinhaPanel() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Rádios favoritas
+          ASMR calmo (offline)
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Sem agudos nem estalos altos: para quem quer quase silêncio.
+        </p>
+        {ASMR_SOUNDS.map((sound) =>
+          renderChannel({
+            id: sound.id,
+            name: sound.name,
+            description: sound.description,
+          }),
+        )}
+      </div>
+
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Sua música do YouTube (online)
+        </p>
+        <div className="flex gap-2">
+          <Input
+            type="url"
+            inputMode="url"
+            placeholder="Cole o link de um vídeo do YouTube"
+            value={youtubeUrl}
+            onChange={(e) => setYoutubeUrl(e.target.value)}
+            className="h-9 min-w-0 flex-1"
+          />
+          <Button
+            type="button"
+            size="sm"
+            variant={youtubeActive ? "secondary" : "outline"}
+            disabled={!youtubeUrl.trim()}
+            onClick={handleYouTube}
+            aria-pressed={Boolean(youtubeActive)}
+          >
+            <Link2 className="size-4" /> Tocar
+          </Button>
+        </div>
+        {youtubeError && <p className="text-xs text-destructive">{youtubeError}</p>}
+        {youtubeActive && state.youtubeId && (
+          <div className="space-y-1.5">
+            {/* Player escondido: só o áudio interessa. O loop infinito vem do próprio embed. */}
+            <div aria-hidden="true" className="h-0 w-0 overflow-hidden">
+              <iframe
+                src={`https://www.youtube.com/embed/${state.youtubeId}?autoplay=1&loop=1&playlist=${state.youtubeId}`}
+                allow="autoplay; encrypted-media"
+                title="Música do YouTube"
+              />
+            </div>
+            <Button type="button" variant="outline" size="sm" onClick={stop} className="w-full">
+              <Pause className="size-4" /> Parar o YouTube
+            </Button>
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Rádios favoritas (online)
         </p>
         {generalChannels.map((channel) => renderChannel(channel))}
       </div>
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Trilhas de outras vibes
+          Trilhas de outras vibes (online)
         </p>
         {themeRadiosRest.map((channel) => renderChannel(channel))}
       </div>

@@ -1,0 +1,61 @@
+import { useEffect, useRef } from "react";
+import { startAmbientFx, type AmbientFxKind } from "@/lib/ambient-fx";
+import { THEMES, type ThemeId } from "@/lib/appearance";
+
+// Qual efeito cada tema ganha; temas fora da lista ficam sem animação.
+const FX_BY_THEME: Partial<Record<ThemeId, Exclude<AmbientFxKind, null>>> = {
+  rain: "rain",
+  storm: "storm",
+  cinematic: "rain",
+  ocean: "waves",
+  glass: "waves",
+  original: "ember",
+  cafe: "ember",
+  gothic: "ember",
+  forest: "leaves",
+  cloud: "leaves",
+  angelic: "leaves",
+  anime: "leaves",
+  scrapbook: "leaves",
+};
+
+const COLORS_BY_FX: Record<
+  Exclude<AmbientFxKind, null>,
+  { tint: string; glow: string }
+> = {
+  rain: { tint: "#9db8d8", glow: "#cfe0f5" },
+  storm: { tint: "#8fa6c4", glow: "#e5eeff" },
+  waves: { tint: "#7fc4d8", glow: "#b8e6f0" },
+  ember: { tint: "#f0a35e", glow: "#ff8c3a" },
+  leaves: { tint: "#a8c89a", glow: "#d8e8c8" },
+};
+
+export function ambientFxKindFor(theme: ThemeId): AmbientFxKind {
+  return FX_BY_THEME[theme] ?? null;
+}
+
+export function AmbientFxLayer({ kind }: { kind: AmbientFxKind }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !kind) return;
+    const colors = COLORS_BY_FX[kind];
+    const stop = startAmbientFx(canvas, kind, colors);
+    return stop;
+  }, [kind]);
+  if (!kind) return null;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-70"
+    />
+  );
+}
+
+export function useAmbientFxTheme(theme: ThemeId, enabled: boolean): AmbientFxKind {
+  const kind = ambientFxKindFor(theme);
+  return enabled ? kind : null;
+}
+
+export const AMBIENT_FX_THEMES = THEMES.filter((t) => FX_BY_THEME[t.id]).map((t) => t.id);
