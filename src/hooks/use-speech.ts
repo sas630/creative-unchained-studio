@@ -31,6 +31,13 @@ export function useSpeech(keys: string, options: VoiceOptions) {
   const sentencesList = useRef<string[]>([]);
   const sentenceIndex = useRef(0);
   const resumeDevice = useRef<((index: number) => boolean) | null>(null);
+  // Navegação por trechos: os trechos da mensagem atual e a função que retoma
+  // de um deles, para os botões voltar/avançar funcionarem nas duas fontes de voz.
+  const chunksList = useRef<string[]>([]);
+  // Ponto de retomada da fala do Google: ao retomar, o loop de trechos pula os anteriores.
+  const resumeAtChunk = useRef(0);
+  const chunksRaw = useRef<string | null>(null);
+  const chunksOverride = useRef<VoiceOptions["reading"] | undefined>(undefined);
   const stop = useCallback(() => {
     session.current.cancel();
     release.current?.();
@@ -41,6 +48,10 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     sentencesList.current = [];
     sentenceIndex.current = 0;
     resumeDevice.current = null;
+    chunksList.current = [];
+    resumeAtChunk.current = 0;
+    chunksRaw.current = null;
+    chunksOverride.current = undefined;
     setState(IDLE);
   }, []);
   useEffect(() => {
@@ -65,6 +76,9 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     const contextText = readingText(raw, "full");
     const hasContext = contextText !== text;
     const chunks = splitSpeech(text);
+    chunksList.current = chunks;
+    chunksRaw.current = raw;
+    chunksOverride.current = override;
 
     function pickDeviceVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
       const all = synth.getVoices();
@@ -162,6 +176,17 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       toast.message("Este navegador não tem voz própria. Usando a voz do Google.");
     }
 
+    // Aproximação: os trechos grandes da fala do Google contêm várias frases.
+    // Ao navegar por trechos, a frase inicial do trecho escolhido vira o ponto de retomada.
+    function deviceIndexForChunk(chunkIndex: number): number {
+      if (chunkIndex <= 0) return 0;
+      let seen = 0;
+      for (let i = 0; i < chunkIndex && i < chunks.length; i += 1) {
+        seen += splitSentences(chunks[i] ?? "").length;
+      }
+      return Math.min(seen, Math.max(0, sentencesList.current.length - 1));
+    }
+
     async function loadChunk(chunk: string, offset = 0): Promise<Blob> {
       const cacheKey = JSON.stringify([options.voice, options.voiceStyle, chunk]);
       const cached = cache.current.get(cacheKey);
@@ -221,7 +246,12 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     // Only one generation in flight; prepare the next bounded block while this one plays.
     let prepared: Promise<Blob | null> | null = null;
 
-    for (let index = 0; index < chunks.length; index++) {
+    // Retomada por trecho: retomar do trecho N recomeça o loop a partir dele,
+    // com cache garantindo que os trechos já gerados não sejam pedidos de novo.
+    const startFrom = resumeAtChunk.current;
+    resumeAtChunk.current = 0;
+
+    for (let index = startFrom; index < chunks.length; index++) {
       const chunk = chunks[index];
       if (!chunk || !ticket.current()) return;
       setState({ id, phase: "loading", chunk: index + 1, total: chunks.length, source: "google" });
@@ -326,5 +356,26 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     else if (action === "cancel") stop();
     else togglePause();
   }
-  return { state, audioRef, speak, stop, togglePause, activate };
+  function skipToChunk(delta: number) {
+    if (!chunksList.current.length || !state.id) return;
+    const current = state.phase === "playing" || state.phase === "paused" ? Math.max(0, state.chunk - 1) : 0;
+    const target = Math.min(Math.max(0, current + delta), chunksList.current.length - 1);
+    if (state.source === "device") {
+      // Voz do aparelho: retoma direto da frase correspondente ao trecho.
+      let seen = 0;
+      for (let i = 0; i < target; i += 1) seen += splitSentences(chunksList.current[i] ?? "").length;
+      resumeDevice.current?.(seen);
+      setState((c) => ({ ...c, phase: "playing", chunk: target + 1, total: chunksList.current.length }));
+      return;
+    }
+    // Voz Google: recomeça a fala a partir do trecho (o cache evita regerar o que já saiu).
+    session.current.cancel();
+    release.current?.();
+    release.current = null;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    resumeAtChunk.current = target;
+    void speak(state.id, chunksRaw.current ?? "", chunksOverride.current);
+  }
+  return { state, audioRef, speak, stop, togglePause, activate, skipToChunk };
 }

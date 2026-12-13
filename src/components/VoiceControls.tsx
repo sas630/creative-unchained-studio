@@ -209,8 +209,8 @@ export function VoiceControls({ options, update, preview, state, stop }: {
 }
 
 function time(seconds: number) { return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`; }
-export function VoicePlayer({ state, audio, togglePause, stop }: {
-  state: SpeechState; audio: HTMLAudioElement | null; togglePause: () => void; stop: () => void;
+export function VoicePlayer({ state, audio, togglePause, stop, skipChunk }: {
+  state: SpeechState; audio: HTMLAudioElement | null; togglePause: () => void; stop: () => void; skipChunk: (delta: number) => void;
 }) {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -234,7 +234,7 @@ export function VoicePlayer({ state, audio, togglePause, stop }: {
         <Button size="icon" variant="ghost" aria-label={state.phase === "loading" ? "Cancelar geração" : state.phase === "paused" ? "Retomar áudio" : "Pausar áudio"} onClick={togglePause}>
           {state.phase === "loading" ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : state.phase === "paused" ? <Play className="size-4" /> : <Pause className="size-4" />}
         </Button>
-        <Button size="icon" variant="ghost" aria-label="Voltar 10 segundos" disabled={!audio} onClick={() => skip(-10)}>
+        <Button size="icon" variant="ghost" aria-label="Trecho anterior" disabled={state.total <= 1} onClick={() => skipChunk(-1)}>
           <RotateCcw className="size-4" />
         </Button>
         <div className="min-w-0 flex-1 space-y-1">
@@ -244,7 +244,7 @@ export function VoicePlayer({ state, audio, togglePause, stop }: {
           </div>
           {audio && <Slider aria-label="Posição do áudio" value={[position]} min={0} max={duration || 1} step={0.1} disabled={!duration} onValueChange={([value]) => { if (value !== undefined) { audio.currentTime = value; setPosition(value); } }} />}
         </div>
-        <Button size="icon" variant="ghost" aria-label="Avançar 10 segundos" disabled={!audio} onClick={() => skip(10)}>
+        <Button size="icon" variant="ghost" aria-label="Próximo trecho" disabled={state.total <= 1} onClick={() => skipChunk(1)}>
           <RotateCw className="size-4" />
         </Button>
         <Button size="icon" variant="ghost" aria-label="Parar áudio" onClick={stop}><Square className="size-4" /></Button>

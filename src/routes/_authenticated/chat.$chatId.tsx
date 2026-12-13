@@ -1427,6 +1427,7 @@ function ChatSurface({
         audio={speech.audioRef.current}
         togglePause={speech.togglePause}
         stop={speech.stop}
+        skipChunk={speech.skipToChunk}
       />
       <form
         onSubmit={(e) => {
