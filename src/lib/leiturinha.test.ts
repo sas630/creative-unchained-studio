@@ -59,14 +59,24 @@ describe("leiturinha", () => {
     expect(normalizeLeiturinha({ channelId: "missing", volume: -10 })).toEqual({
       channelId: null,
       volume: 0,
+      youtubeId: null,
     });
     expect(normalizeLeiturinha({ channelId: "lush", volume: 150 })).toEqual({
       channelId: "lush",
       volume: 100,
+      youtubeId: null,
     });
     expect(normalizeLeiturinha({ channelId: "chuva", volume: 80 })).toEqual({
       channelId: "chuva",
       volume: 80,
+      youtubeId: null,
     });
+  });
+
+  it("accepts a saved YouTube link and rejects invalid ones", () => {
+    expect(
+      normalizeLeiturinha({ channelId: null, volume: 40, youtubeId: "dQw4w9WgXcQ" }),
+    ).toEqual({ channelId: null, volume: 40, youtubeId: "dQw4w9WgXcQ" });
+    expect(normalizeLeiturinha({ channelId: null, volume: 40, youtubeId: "javascript:alert(1)" }).youtubeId).toBeNull();
   });
 });
