@@ -327,6 +327,7 @@ function ChatSurface({
     sendMessage,
     status,
     setMessages,
+    stop,
     regenerate: chatRegenerate,
   } = useChat({
     id: chatId,
@@ -345,6 +346,41 @@ function ChatSurface({
     profile?.local_model ?? "",
   );
   const isLoading = status === "submitted" || status === "streaming" || localBusy;
+
+  // Recarrega do banco o que o servidor já gravou (usado ao voltar para a aba
+  // e ao destravar uma resposta que travou).
+  async function reloadFromDb() {
+    const { data } = await supabase
+      .from("chat_messages")
+      .select("id, role, content")
+      .eq("chat_id", chatId)
+      .order("created_at", { ascending: true });
+    if (!data?.length || data[data.length - 1].role !== "assistant") return;
+    const fresh: UIMessage[] = data.map((r) => ({
+      id: r.id,
+      role: r.role as UIMessage["role"],
+      parts: [{ type: "text", text: r.content }],
+    }));
+    fresh.forEach((m) => persistedIds.current.add(m.id));
+    setMessages(fresh);
+  }
+
+  // Destravamento automático: se o status ficou "enviando" e NADA mudou por
+  // 90s (aba em segundo plano, prévia recarregada, conexão abortada), o chat
+  // ficaria travado para sempre e novas mensagens seriam ignoradas em
+  // silêncio. Detectamos a parada, destravamos e recuperamos o que foi salvo.
+  useEffect(() => {
+    if (status !== "submitted" && status !== "streaming") return;
+    const timer = setTimeout(() => {
+      stop();
+      toast("A resposta travou e a cena foi destravada. Toque em Enviar para tentar de novo.", {
+        duration: 8000,
+      });
+      void reloadFromDb();
+    }, 90_000);
+    return () => clearTimeout(timer);
+    // Depende de `messages`: qualquer pedaço novo de resposta reinicia o contador.
+  }, [messages, status, stop, chatId, setMessages]);
 
   // Mantém a tela acordada enquanto a resposta é gerada.
   useEffect(() => {
@@ -365,19 +401,7 @@ function ChatSurface({
       if (document.visibilityState !== "visible" || isLoading) return;
       const last = messages[messages.length - 1];
       if (last && last.role === "assistant" && !isFallback(last)) return;
-      const { data } = await supabase
-        .from("chat_messages")
-        .select("id, role, content")
-        .eq("chat_id", chatId)
-        .order("created_at", { ascending: true });
-      if (!data?.length || data[data.length - 1].role !== "assistant") return;
-      const fresh: UIMessage[] = data.map((r) => ({
-        id: r.id,
-        role: r.role as UIMessage["role"],
-        parts: [{ type: "text", text: r.content }],
-      }));
-      fresh.forEach((m) => persistedIds.current.add(m.id));
-      setMessages(fresh);
+      await reloadFromDb();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
