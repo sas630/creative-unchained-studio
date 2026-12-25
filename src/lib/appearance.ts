@@ -176,7 +176,7 @@ export function normalizeAppearance(value: unknown): Appearance {
         : 0,
     masterVolume:
       typeof v["masterVolume"] === "number" && Number.isFinite(v["masterVolume"])
-        ? Math.min(100, Math.max(0, v["masterVolume"]))
+        ? Math.min(1000, Math.max(0, v["masterVolume"]))
         : 100,
     masterMuted: v["masterMuted"] === true,
   };

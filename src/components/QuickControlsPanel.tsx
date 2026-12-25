@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, Moon, SlidersHorizontal } from "lucide-react";
+import { Volume2, VolumeX, Moon, SlidersHorizontal, Zap } from "lucide-react";
 import { useAppearance, updateAppearance } from "@/hooks/use-appearance";
 import { setMasterVolume } from "@/lib/master-volume";
+import { MAX_BOOST } from "@/lib/audio-boost";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 /**
  * Painel compacto com dois controles independentes:
- * - volume mestre (0–100%, multiplica cada fonte de áudio do Lumen);
- * - escurecimento gradual da tela (0–100%, camada translúcia que não
- *   altera as cores dos temas e não bloqueia cliques).
+ * - volume mestre (0–1000%: amplificação real via Web Audio com limitador);
+ * - escurecimento gradual (0–100%), adaptado ao tema ativo.
  * Preferências ficam salvas no sistema de personalização existente.
  */
 export function QuickControlsPanel() {
@@ -37,6 +37,7 @@ export function QuickControlsPanel() {
     updateAppearance({ dimIntensity: value, dimEnabled: value > 0 });
   };
   const dimOn = appearance.dimEnabled && appearance.dimIntensity > 0;
+  const boosted = !appearance.masterMuted && appearance.masterVolume > 100;
 
   return (
     <div className="space-y-5 p-1">
@@ -53,10 +54,24 @@ export function QuickControlsPanel() {
           value={[appearance.masterMuted ? 0 : appearance.masterVolume]}
           onValueChange={(v) => changeVolume(v[0] ?? 0)}
           min={0}
-          max={100}
-          step={5}
+          max={MAX_BOOST}
+          step={10}
           aria-label="Volume mestre do Lumen"
         />
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Atalhos de amplificação">
+          {[100, 200, 300, 500, 750, 1000].map((pct) => (
+            <Button
+              key={pct}
+              type="button"
+              size="sm"
+              variant={!appearance.masterMuted && appearance.masterVolume === pct ? "default" : "outline"}
+              className="h-7 px-2 text-xs"
+              onClick={() => changeVolume(pct)}
+            >
+              {pct}%
+            </Button>
+          ))}
+        </div>
         <div className="flex items-center justify-between gap-2">
           <Button
             type="button"
@@ -67,11 +82,18 @@ export function QuickControlsPanel() {
             {appearance.masterMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
             {appearance.masterMuted ? "Restaurar volume" : "Silenciar"}
           </Button>
-          <p className="text-right text-[11px] leading-tight text-muted-foreground">
-            Afeta rádios, sons ambientes e leitura por voz dentro do Lumen.
-            <br />Não muda o volume físico do aparelho.
-          </p>
+          {boosted && (
+            <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-600 dark:text-amber-400">
+              <Zap className="size-3" /> Amplificado
+            </span>
+          )}
         </div>
+        <p className="text-right text-[11px] leading-tight text-muted-foreground">
+          Afeta rádios, sons ambientes e a voz do Google. Acima de 100% o som é
+          amplificado de verdade, com proteção contra distorção; volumes muito
+          altos podem distorcer e cansar a audição.
+          <br />A voz do próprio aparelho e o volume físico do aparelho não são alterados.
+        </p>
       </div>
 
       <div className="border-t border-border/60 pt-4">
@@ -102,8 +124,9 @@ export function QuickControlsPanel() {
               {dimOn ? "Desligar" : "Escurecer"}
             </Button>
             <p className="text-right text-[11px] leading-tight text-muted-foreground">
-              Camada escura translúcida sobre a interface.
-              <br />Funciona com qualquer tema e modo.
+              Sua preferência é mantida; a intensidade se adapta ao tema ativo —
+              temas claros escurecem mais, temas escuros quase nada, e a
+              Madrugada não recebe escuridão extra.
             </p>
           </div>
         </div>

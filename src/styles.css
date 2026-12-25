@@ -1465,8 +1465,12 @@ html[data-wallpaper-motion="true"] body {
   height: auto;
 }
 
-/* Escurecimento gradual: camada translúcida sobre TUDO, sem tocar nas cores dos
-   temas. Não captura cliques; funciona com Claro, Escuro, Madrugada e Conforto. */
+/* Escurecimento gradual adaptável: a camada não captura cliques e a escala
+   (--dim-scale) depende do perfil do tema ativo, definido no use-appearance.
+   - Tema claro: véu escuro TINGIDO com a cor do tema (preserva a paleta).
+   - Tema escuro: intervenção discreta (não vira preto total).
+   - Madrugada: quase nada — a interface já nasceu muito escura.
+   - Fundo personalizado: fator moderado para não manchar a imagem. */
 html[data-dim="true"] body::after {
   content: "";
   position: fixed;
@@ -1474,8 +1478,24 @@ html[data-dim="true"] body::after {
   z-index: 9999;
   pointer-events: none;
   background: #000;
-  opacity: var(--dim-opacity, 0);
+  opacity: calc(var(--dim-opacity, 0) * var(--dim-scale, 1));
   transition: opacity 0.4s ease;
+}
+
+html[data-dim="true"][data-dim-profile="light"] body::after {
+  background: color-mix(in oklab, #000 82%, var(--background));
+}
+
+html[data-dim-profile="dark"] {
+  --dim-scale: 0.45;
+}
+
+html[data-dim-profile="midnight"] {
+  --dim-scale: 0.15;
+}
+
+html[data-dim-profile="custom"] {
+  --dim-scale: 0.6;
 }
 
 html[data-dim="false"] body::after {
