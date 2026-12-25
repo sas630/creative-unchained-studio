@@ -63,6 +63,12 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     keyRotation.current.reset();
     stop();
   }, [keys, stop]);
+  // Volume mestre em tempo real: também no áudio que já está tocando.
+  useEffect(() => {
+    return registerVolumeSource((factor) => {
+      if (audioRef.current) audioRef.current.volume = Math.min(1, factor);
+    });
+  }, []);
 
   async function speak(id: string, raw: string, override?: VoiceOptions["reading"]) {
     stop();

@@ -51,6 +51,7 @@ import { TrashedChat } from "@/components/TrashedChat";
 import { AppearanceDialog, ComfortModeButton, MidnightModeButton } from "@/components/AppearanceControls";
 import { MemoryModePanel, memoriesToPromptFacts, type MemoryRow } from "@/components/MemoryModePanel";
 import { LeiturinhaPanel } from "@/components/LeiturinhaPanel";
+import { QuickControlsPanel } from "@/components/QuickControlsPanel";
 import { extractAndSaveMemories } from "@/lib/memory-extract";
 import { loadChatMessages } from "@/lib/chat-trash";
 import { z } from "zod";
@@ -1157,6 +1158,19 @@ function ChatSurface({
           <ComfortModeButton />
           <MidnightModeButton />
           <AppearanceDialog />
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="sm" variant="ghost" aria-label="Controles rápidos" title="Volume e escurecimento">
+                <Volume2 className="size-4" /> <span className="hidden sm:inline">Controles</span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Controles rápidos</DialogTitle>
+              </DialogHeader>
+              <QuickControlsPanel />
+            </DialogContent>
+          </Dialog>
           <Dialog>
             <DialogTrigger asChild>
               <Button size="sm" variant="ghost" aria-label="Leiturinha: sons calmos em loop">

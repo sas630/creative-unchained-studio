@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { MessageSquareHeart, Plus, Trash2, RotateCcw } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AppearanceDialog } from "@/components/AppearanceControls";
+import { QuickControlsDialog } from "@/components/QuickControlsPanel";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -81,6 +82,7 @@ function ChatList() {
           </div>
           <div className="flex flex-wrap gap-2">
             <AppearanceDialog />
+            <QuickControlsDialog />
             <Button variant="secondary" onClick={() => void newBlankChat()}>
               <Plus className="size-4" /> Cena livre
             </Button>
