@@ -450,6 +450,398 @@ export type Database = {
         }
         Relationships: []
       }
+      wallets: {
+        Row: {
+          balance: number
+          created_at: string
+          id: string
+          is_unlimited: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          created_at?: string
+          id?: string
+          is_unlimited?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          id?: string
+          is_unlimited?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallet_transactions: {
+        Row: {
+          amount: number
+          balance_after: number | null
+          created_at: string
+          id: string
+          metadata: Json | null
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          balance_after?: number | null
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          reason: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number | null
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_flame: {
+        Row: {
+          current_streak: number
+          last_checkin_date: string | null
+          longest_streak: number
+          total_checkins: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          current_streak?: number
+          last_checkin_date?: string | null
+          longest_streak?: number
+          total_checkins?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_streak?: number
+          last_checkin_date?: string | null
+          longest_streak?: number
+          total_checkins?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_flame_shields: {
+        Row: {
+          consumed_on: string | null
+          created_at: string
+          earned_on: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consumed_on?: string | null
+          created_at?: string
+          earned_on: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          consumed_on?: string | null
+          created_at?: string
+          earned_on?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      relics: {
+        Row: {
+          description: string
+          icon: string
+          id: string
+          name: string
+          origin: string
+          position: number
+          price: number
+          rarity: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string
+          icon?: string
+          id?: string
+          name: string
+          origin?: string
+          position?: number
+          price?: number
+          rarity?: string
+          slug: string
+        }
+        Update: {
+          description?: string
+          icon?: string
+          id?: string
+          name?: string
+          origin?: string
+          position?: number
+          price?: number
+          rarity?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      user_relics: {
+        Row: {
+          acquired_via: string
+          created_at: string
+          id: string
+          relic_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          acquired_via?: string
+          created_at?: string
+          id?: string
+          relic_id: string
+          user_id: string
+        }
+        Update: {
+          acquired_via?: string
+          created_at?: string
+          id?: string
+          relic_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      letters: {
+        Row: {
+          body: string
+          category: string
+          icon: string
+          id: string
+          position: number
+          slug: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          category?: string
+          icon?: string
+          id?: string
+          position?: number
+          slug: string
+          title: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          icon?: string
+          id?: string
+          position?: number
+          slug?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      user_letters: {
+        Row: {
+          acquired_via: string
+          created_at: string
+          id: string
+          letter_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          acquired_via?: string
+          created_at?: string
+          id?: string
+          letter_id: string
+          user_id: string
+        }
+        Update: {
+          acquired_via?: string
+          created_at?: string
+          id?: string
+          letter_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      expedition_progress: {
+        Row: {
+          completed_at: string | null
+          expedition_slug: string
+          id: string
+          progress: number
+          rewarded_at: string | null
+          target: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          expedition_slug: string
+          id?: string
+          progress?: number
+          rewarded_at?: string | null
+          target?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          expedition_slug?: string
+          id?: string
+          progress?: number
+          rewarded_at?: string | null
+          target?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      achievements: {
+        Row: {
+          constellation: string
+          description: string
+          icon: string
+          id: string
+          name: string
+          position: number
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          constellation?: string
+          description?: string
+          icon?: string
+          id?: string
+          name: string
+          position?: number
+          slug: string
+        }
+        Update: {
+          constellation?: string
+          description?: string
+          icon?: string
+          id?: string
+          name?: string
+          position?: number
+          slug?: string
+        }
+        Relationships: []
+      }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          achievement_id: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      activity_log: {
+        Row: {
+          created_at: string
+          detail: Json | null
+          event_type: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: Json | null
+          event_type: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detail?: Json | null
+          event_type?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_mascot: {
+        Row: {
+          accessories: Json
+          color: string
+          name: string
+          species: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accessories?: Json
+          color?: string
+          name?: string
+          species?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accessories?: Json
+          color?: string
+          name?: string
+          species?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      inspiration_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

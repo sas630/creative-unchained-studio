@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Feather, MessageSquareHeart, Search, Sparkles, Users } from "lucide-react";
+import { DailyFlameBell, WalletChip } from "@/components/DailyFlameBell";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -74,6 +75,8 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           {loading ? null : user ? (
             <>
+            <WalletChip />
+            <DailyFlameBell />
             <Button asChild variant="ghost" size="icon" aria-label="Buscar">
               <Link to="/search"><Search className="size-4" /></Link>
             </Button>
@@ -89,6 +92,9 @@ export function SiteHeader() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/stories">Minhas histórias</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/observatorio">Observatório</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/settings">Ajustes</Link>
