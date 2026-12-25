@@ -455,7 +455,45 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_wallet: {
+        Args: Record<string, never>
+        Returns: {
+          balance: number
+          is_unlimited: boolean
+        }[]
+      }
+      spend_centealas: {
+        Args: { p_amount: number; p_reason: string; p_metadata?: Json }
+        Returns: Json
+      }
+      award_centealas: {
+        Args: { p_amount: number; p_reason: string; p_metadata?: Json }
+        Returns: Json
+      }
+      claim_daily_checkin: {
+        Args: Record<string, never>
+        Returns: Json
+      }
+      purchase_relic: {
+        Args: { p_slug: string }
+        Returns: Json
+      }
+      claim_letter: {
+        Args: { p_slug: string }
+        Returns: Json
+      }
+      get_expeditions: {
+        Args: Record<string, never>
+        Returns: Json
+      }
+      claim_expedition: {
+        Args: { p_slug: string; p_target: number; p_reward: number }
+        Returns: Json
+      }
+      evaluate_achievements: {
+        Args: Record<string, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
