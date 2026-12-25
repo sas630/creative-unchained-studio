@@ -1,4 +1,4 @@
-import type { AppearanceMode, ThemeId } from "@/lib/appearance";
+import type { ThemeId } from "@/lib/appearance";
 
 export type WallpaperTime = "day" | "sunset" | "night";
 
@@ -293,7 +293,7 @@ export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
 
 export function getThemeWallpaperUrl(
   theme: ThemeId,
-  mode: AppearanceMode,
+  mode: "dark" | "light" | "original",
   midnightMode = false,
   sceneIndex = 0,
 ): string {

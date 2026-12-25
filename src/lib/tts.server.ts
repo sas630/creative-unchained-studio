@@ -38,7 +38,7 @@ export async function handleTtsRequest(
   const body: unknown = await request.json().catch(() => null);
   if (!body || typeof body !== "object")
     return new Response("Requisição de áudio inválida.", { status: 400 });
-  const input = body as { text?: unknown; keys?: unknown; voice?: unknown; keyOffset?: unknown; keyPositions?: unknown; context?: unknown };
+  const input = body as { text?: unknown; keys?: unknown; voice?: unknown; keyOffset?: unknown; keyPositions?: unknown; context?: unknown; voiceStyle?: unknown };
   if (input.voice !== undefined && !isGoogleVoice(input.voice))
     return new Response("Voz inválida.", { status: 400 });
   const voice = isGoogleVoice(input.voice) ? input.voice : "Fenrir";
@@ -72,7 +72,7 @@ export async function handleTtsRequest(
   const headers = () => ({ "X-TTS-Failed-Indices": failed.join(",") });
   const model = TTS_MODEL;
     type Attempt =
-      | { kind: "audio"; keyIndex: number; wav: Uint8Array }
+      | { kind: "audio"; keyIndex: number; wav: Uint8Array<ArrayBuffer> }
       | { kind: "http"; keyIndex: number; status: number }
       | { kind: "network"; keyIndex: number };
     async function attempt(keyIndex: number): Promise<Attempt> {
@@ -133,7 +133,7 @@ export async function handleTtsRequest(
       const results = await Promise.all(pending.splice(0, batch).map(attempt));
       for (const result of results) {
         if (result.kind === "audio")
-          return new Response(result.wav, { headers: { "Content-Type": "audio/wav", "X-TTS-Key-Index": String(result.keyIndex), ...headers() } });
+          return new Response(new Blob([result.wav]), { headers: { "Content-Type": "audio/wav", "X-TTS-Key-Index": String(result.keyIndex), ...headers() } });
         if (result.kind === "http") {
           lastError = `${model}: HTTP ${result.status}`;
           // Mesmo modelo indisponível: não gastar as outras chaves.

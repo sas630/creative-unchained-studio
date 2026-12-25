@@ -5,7 +5,6 @@ import { THEMES, type ThemeId } from "@/lib/appearance";
 // Qual efeito cada tema ganha; temas fora da lista ficam sem animação.
 const FX_BY_THEME: Partial<Record<ThemeId, Exclude<AmbientFxKind, null>>> = {
   rain: "rain",
-  storm: "storm",
   cinematic: "rain",
   ocean: "waves",
   glass: "waves",
