@@ -9,6 +9,7 @@ import {
   selectTheme,
   selectMode,
   selectBubbleColors,
+  dimProfile,
   THEMES,
 } from "./appearance";
 describe("appearance preferences", () => {
@@ -104,5 +105,18 @@ describe("appearance preferences", () => {
     expect(seasonalTheme(new Date(2026, 1, 14))).toBe("carnival");
     expect(seasonalTheme(new Date(2026, 1, 18))).toBe("carnival");
     expect(seasonalTheme(new Date(2026, 1, 19))).toBe(null);
+  });
+  it("adapts the dim veil to the active look", () => {
+    expect(dimProfile({ midnightMode: true, customBackground: null, mode: "dark" })).toBe("midnight");
+    expect(dimProfile({ midnightMode: false, customBackground: "data:image/png;base64,abc", mode: "light" })).toBe("custom");
+    expect(dimProfile({ midnightMode: false, customBackground: null, mode: "light" })).toBe("light");
+    expect(dimProfile({ midnightMode: false, customBackground: null, mode: "dark" })).toBe("dark");
+  });
+  it("clamps master volume to the amplification range and keeps mute separate", () => {
+    expect(normalizeAppearance({ masterVolume: 5000 }).masterVolume).toBe(1000);
+    expect(normalizeAppearance({ masterVolume: -5 }).masterVolume).toBe(0);
+    const boosted = normalizeAppearance({ masterVolume: 750, masterMuted: false });
+    expect(boosted.masterVolume).toBe(750);
+    expect(boosted.masterMuted).toBe(false);
   });
 });

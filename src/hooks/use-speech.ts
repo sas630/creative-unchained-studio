@@ -10,6 +10,7 @@ import {
 } from "@/lib/voice-options";
 import { speechAction, VoiceCache, VoiceKeyRotation, VoiceSession } from "@/lib/voice-session";
 import { getMasterFactor, registerVolumeSource } from "@/lib/master-volume";
+import { attachBoostableMedia, detachBoostableMedia, isBoostAttached } from "@/lib/audio-boost";
 
 export type SpeechState = {
   id: string | null;
@@ -66,7 +67,10 @@ export function useSpeech(keys: string, options: VoiceOptions) {
   // Volume mestre em tempo real: também no áudio que já está tocando.
   useEffect(() => {
     return registerVolumeSource((factor) => {
-      if (audioRef.current) audioRef.current.volume = Math.min(1, factor);
+      const audio = audioRef.current;
+      if (!audio) return;
+      // No grafo amplificado, o elemento fica em 100% e o ganho mestre é quem amplifica.
+      audio.volume = isBoostAttached(audio) ? 1 : Math.min(1, factor);
     });
   }, []);
 
@@ -271,7 +275,8 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
         audio.playbackRate = options.rate;
-        audio.volume = getMasterFactor();
+        // Blob de mesma origem: entra no grafo amplificado (acima de 100% de verdade).
+        audio.volume = attachBoostableMedia(audio) ? 1 : Math.min(1, getMasterFactor());
         audioRef.current = audio;
         const finished = new Promise<boolean>((resolve, reject) => {
           let released = false;
@@ -280,6 +285,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
             released = true;
             audio.onended = null;
             audio.onerror = null;
+            detachBoostableMedia(audio);
             URL.revokeObjectURL(url);
           };
           release.current = () => {

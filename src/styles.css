@@ -1482,8 +1482,13 @@ html[data-dim="true"] body::after {
   transition: opacity 0.4s ease;
 }
 
+/* Claro: véu escuro tingido com a cor do tema — escurece sem matar a paleta. */
 html[data-dim="true"][data-dim-profile="light"] body::after {
   background: color-mix(in oklab, #000 82%, var(--background));
+}
+
+html[data-dim-profile="light"] {
+  --dim-scale: 1;
 }
 
 html[data-dim-profile="dark"] {

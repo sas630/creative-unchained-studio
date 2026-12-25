@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { activeTheme, APPEARANCE_KEY, DEFAULT_APPEARANCE, normalizeAppearance, ORIGINAL_APPEARANCE, type Appearance } from "@/lib/appearance";
+import { activeTheme, dimProfile, APPEARANCE_KEY, DEFAULT_APPEARANCE, normalizeAppearance, ORIGINAL_APPEARANCE, type Appearance } from "@/lib/appearance";
 import { getThemeWallpaperUrl } from "@/lib/theme-wallpapers";
 
 let snapshot = DEFAULT_APPEARANCE;
@@ -44,6 +44,9 @@ function applyAppearance() {
   // Escurecimento gradual: camada translúcida sobre a interface, sem tocar nas cores dos temas.
   root.dataset["dim"] = snapshot.dimEnabled && snapshot.dimIntensity > 0 ? "true" : "false";
   root.style.setProperty("--dim-opacity", String((snapshot.dimIntensity ?? 0) / 100));
+  // Perfil do véu conforme a aparência ativa: claro tingido com a cor do tema,
+  // escuro discreto, Madrugada quase intocada, fundo personalizado moderado.
+  root.dataset["dimProfile"] = dimProfile(snapshot);
   // Papel de parede: o fundo escolhido pelo usuário ("Do Seu Jeito") vence o do tema.
   // Na Madrugada, qualquer cenário ganha o véu noturno em vez de sumir; motion é outra opção à parte.
   const body = document.body;

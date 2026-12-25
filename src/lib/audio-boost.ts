@@ -102,6 +102,11 @@ export function attachBoostableMedia(el: HTMLMediaElement): boolean {
   }
 }
 
+/** Indica se o elemento já está no grafo amplificado (volume 1 + ganho do grafo). */
+export function isBoostAttached(el: HTMLMediaElement): boolean {
+  return createdMap.has(el);
+}
+
 /** Desconecta um elemento cujo áudio terminou (evita nós órfãos). */
 export function detachBoostableMedia(el: HTMLMediaElement): void {
   const node = createdMap.get(el);

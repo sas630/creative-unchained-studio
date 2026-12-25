@@ -232,6 +232,15 @@ export function selectTheme(preferences: Appearance, theme: ThemeId): Appearance
   return { ...preferences, theme, automatic: false };
 }
 
+/** Intensidade do escurecimento conforme a aparência ativa (o véu se adapta ao tema). */
+export function dimProfile(
+  preferences: Pick<Appearance, "midnightMode" | "customBackground" | "mode">,
+): "light" | "dark" | "midnight" | "custom" {
+  if (preferences.midnightMode) return "midnight";
+  if (preferences.customBackground) return "custom";
+  return preferences.mode === "light" ? "light" : "dark";
+}
+
 export function selectMode(preferences: Appearance, mode: "dark" | "light"): Appearance {
   return { ...preferences, mode };
 }

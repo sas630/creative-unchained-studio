@@ -9,11 +9,15 @@
 
 type VolumeApplier = (factor: number) => void;
 
+import { setBoost } from "@/lib/audio-boost";
+
 const appliers = new Set<VolumeApplier>();
 let masterFactor = 1;
 
 export function setMasterVolume(percent: number, muted: boolean) {
   masterFactor = muted ? 0 : Math.min(1000, Math.max(0, percent)) / 100;
+  // Grafo Web Audio (amplificação real acima de 100%) acompanha o mestre.
+  setBoost(percent, muted);
   for (const apply of appliers) {
     try {
       apply(masterFactor);

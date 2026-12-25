@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { registerVolumeSource, getMasterFactor } from "@/lib/master-volume";
+import { attachBoostableNode, sharedContext } from "@/lib/audio-boost";
 import {
   AMBIENT_CHANNELS,
   ASMR_SOUNDS,
@@ -18,6 +19,7 @@ let offlineBound = false;
 type SyntheticEngine = {
   ctx: AudioContext;
   master: GainNode;
+  boosted: boolean;
   nodes: AudioNode[];
   stop: () => void;
 };
@@ -283,10 +285,13 @@ function startSynthetic(
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AudioCtor) return null;
-  const ctx = new AudioCtor();
+  // Contexto compartilhado com a amplificação mestre; sem ele, contexto próprio.
+  const shared = sharedContext();
+  const ctx = shared ?? new AudioCtor();
   const master = ctx.createGain();
   master.gain.value = volume / 100;
-  master.connect(ctx.destination);
+  const boosted = shared ? attachBoostableNode(master) : false;
+  if (!boosted) master.connect(ctx.destination);
   const nodes =
     kind === "waves"
       ? buildWaves(ctx, master)
@@ -304,6 +309,7 @@ function startSynthetic(
   return {
     ctx,
     master,
+    boosted,
     nodes,
     stop: () => {
       for (const node of nodes) {
@@ -318,7 +324,14 @@ function startSynthetic(
           // Nó já desconectado.
         }
       }
-      void ctx.close();
+      try {
+        master.disconnect();
+      } catch {
+        // Já desconectado.
+      }
+      // Contexto próprio (sem amplificação disponível) morre com o som;
+      // o compartilhado fica vivo para as próximas fontes.
+      if (!shared) void ctx.close();
     },
   };
 }
@@ -456,8 +469,13 @@ export function useLeiturinha() {
   const changeVolume = (volume: number) => {
     setState((prev) => ({ ...prev, volume }));
     lastSetVolume.current = volume;
-    getAudio().volume = Math.min(1, (volume / 100) * getMasterFactor());
-    if (synthetic) synthetic.master.gain.value = Math.min(1, (volume / 100) * getMasterFactor());
+    const factor = getMasterFactor();
+    getAudio().volume = Math.min(1, (volume / 100) * factor);
+    if (synthetic) {
+      synthetic.master.gain.value = synthetic.boosted
+        ? volume / 100
+        : Math.min(1, (volume / 100) * factor);
+    }
   };
 
   // Volume mestre: multiplica o volume individual em tempo real (incluindo agora).
@@ -465,7 +483,11 @@ export function useLeiturinha() {
   useEffect(() => {
     const apply = (factor: number) => {
       getAudio().volume = Math.min(1, (lastSetVolume.current / 100) * factor);
-      if (synthetic) synthetic.master.gain.value = Math.min(1, (lastSetVolume.current / 100) * factor);
+      if (synthetic) {
+        synthetic.master.gain.value = synthetic.boosted
+          ? lastSetVolume.current / 100
+          : Math.min(1, (lastSetVolume.current / 100) * factor);
+      }
     };
     return registerVolumeSource(apply);
   }, []);
