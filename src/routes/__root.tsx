@@ -136,12 +136,20 @@ function RootShell({ children }: { children: ReactNode }) {
 function AuthSync({ queryClient }: { queryClient: QueryClient }) {
   const router = useRouter();
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-    });
-    return () => data.subscription.unsubscribe();
+    // Sem Supabase conectado, o app segue funcionando (aparência, volume e
+    // leitura são locais): apenas a sincronização de login fica desligada.
+    let subscription: { unsubscribe: () => void } | null = null;
+    try {
+      const { data } = supabase.auth.onAuthStateChange((event) => {
+        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+        router.invalidate();
+        if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      });
+      subscription = data.subscription;
+    } catch {
+      return;
+    }
+    return () => subscription?.unsubscribe();
   }, [router, queryClient]);
   return null;
 }
