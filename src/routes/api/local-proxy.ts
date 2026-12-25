@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { safeTunnelUrl, verifyRequestAuth } from "@/lib/api-auth.server";
 
 /**
  * Ponte para modelos "locais" expostos por um endereço público (ngrok etc.).
@@ -17,27 +18,31 @@ const Body = z.object({
 });
 
 function normalizeBaseUrl(raw: string) {
-  let url = raw.trim();
-  const md = url.match(/\[?(https?:\/\/[^\s\]\)<>]+)\]?(?:\(([^)]*)\))?/i);
-  if (md) url = md[1];
-  url = url.replace(/[\[\]\(\)<>]/g, "").replace(/\/+$/, "");
-  if (!/^https?:\/\//i.test(url)) url = `http://${url}`;
-  if (!/\/v\d+$/i.test(url)) url = `${url}/v1`;
-  return url;
+  return safeTunnelUrl(raw);
 }
 
 export const Route = createFileRoute("/api/local-proxy")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const auth = await verifyRequestAuth(request);
+        if (!auth) {
+          return Response.json({ error: "Entre na sua conta para usar o modo local." }, { status: 401 });
+        }
         let body: z.infer<typeof Body>;
         try {
           body = Body.parse(await request.json());
         } catch {
           return Response.json({ error: "Pedido inválido." }, { status: 400 });
         }
-
-        const target = `${normalizeBaseUrl(body.baseUrl)}${body.path}`;
+        const normalized = normalizeBaseUrl(body.baseUrl);
+        if (!normalized) {
+          return Response.json(
+            { error: "Endereço do túnel inválido. Use um endereço http(s) público (ex.: ngrok)." },
+            { status: 400 },
+          );
+        }
+        const target = `${normalized}${body.path}`;
         const method = body.path === "/models" && !body.payload ? "GET" : "POST";
 
         let upstream: Response;

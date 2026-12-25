@@ -62,6 +62,10 @@ export type Appearance = {
   bubbleColorUser: string | null;
   bubbleColorAssistant: string | null;
   ambientFx: boolean;
+  dimEnabled: boolean;
+  dimIntensity: number;
+  masterVolume: number;
+  masterMuted: boolean;
 };
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -82,6 +86,10 @@ export const DEFAULT_APPEARANCE: Appearance = {
   bubbleColorUser: null,
   bubbleColorAssistant: null,
   ambientFx: false,
+  dimEnabled: false,
+  dimIntensity: 0,
+  masterVolume: 100,
+  masterMuted: false,
 };
 
 export const ORIGINAL_APPEARANCE: Appearance = {
@@ -102,6 +110,10 @@ export const ORIGINAL_APPEARANCE: Appearance = {
   bubbleColorUser: null,
   bubbleColorAssistant: null,
   ambientFx: false,
+  dimEnabled: false,
+  dimIntensity: 0,
+  masterVolume: 100,
+  masterMuted: false,
 };
 
 export const APPEARANCE_KEY = "lumen-appearance-v1";
@@ -157,6 +169,16 @@ export function normalizeAppearance(value: unknown): Appearance {
     bubbleColorUser: hexColor(v["bubbleColorUser"]),
     bubbleColorAssistant: hexColor(v["bubbleColorAssistant"]),
     ambientFx: v["ambientFx"] === true,
+    dimEnabled: v["dimEnabled"] === true,
+    dimIntensity:
+      typeof v["dimIntensity"] === "number" && Number.isFinite(v["dimIntensity"])
+        ? Math.min(100, Math.max(0, v["dimIntensity"]))
+        : 0,
+    masterVolume:
+      typeof v["masterVolume"] === "number" && Number.isFinite(v["masterVolume"])
+        ? Math.min(100, Math.max(0, v["masterVolume"]))
+        : 100,
+    masterMuted: v["masterMuted"] === true,
   };
 }
 

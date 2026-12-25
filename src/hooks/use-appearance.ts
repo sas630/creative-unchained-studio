@@ -26,19 +26,24 @@ function applyAppearance() {
   root.dataset["bubbles"] = snapshot.bubbles;
   root.style.setProperty("--reading-size", `${snapshot.textSize}px`);
   root.style.setProperty("--comfort-opacity", `${(snapshot.comfortIntensity ?? 40) / 100}`);
-  // Do Seu Jeito: cores e transparência dos balões escolhidas pelo usuário. Cor nula = a do tema.
-  root.style.setProperty(
-    "--bubble-user",
-    snapshot.bubbleColorUser
-      ? colorMixOver(snapshot.bubbleColorUser, snapshot.bubbleOpacity)
-      : `color-mix(in srgb, var(--bubble-user) ${snapshot.bubbleOpacity}%, transparent)`,
-  );
-  root.style.setProperty(
-    "--bubble-assistant",
-    snapshot.bubbleColorAssistant
-      ? colorMixOver(snapshot.bubbleColorAssistant, snapshot.bubbleOpacity)
-      : `color-mix(in srgb, var(--bubble-assistant) ${snapshot.bubbleOpacity}%, transparent)`,
-  );
+  // Do Seu Jeito: cores dos balões escolhidas pelo usuário vão para variáveis
+  // PRÓPRIAS (--custom-bubble-*). Os temas continuam donos de --bubble-*;
+  // as regras dos balões escolhem: personalização > tema > padrão.
+  // Assim, zerar a cor devolve o tema na hora, e trocar de tema volta a funcionar.
+  if (snapshot.bubbleColorUser) {
+    root.style.setProperty("--custom-bubble-user", colorMixOver(snapshot.bubbleColorUser, snapshot.bubbleOpacity));
+  } else {
+    root.style.removeProperty("--custom-bubble-user");
+  }
+  if (snapshot.bubbleColorAssistant) {
+    root.style.setProperty("--custom-bubble-assistant", colorMixOver(snapshot.bubbleColorAssistant, snapshot.bubbleOpacity));
+  } else {
+    root.style.removeProperty("--custom-bubble-assistant");
+  }
+  root.style.setProperty("--bubble-opacity-factor", String(snapshot.bubbleOpacity / 100));
+  // Escurecimento gradual: camada translúcida sobre a interface, sem tocar nas cores dos temas.
+  root.dataset["dim"] = snapshot.dimEnabled && snapshot.dimIntensity > 0 ? "true" : "false";
+  root.style.setProperty("--dim-opacity", String((snapshot.dimIntensity ?? 0) / 100));
   // Papel de parede: o fundo escolhido pelo usuário ("Do Seu Jeito") vence o do tema.
   // Na Madrugada, qualquer cenário ganha o véu noturno em vez de sumir; motion é outra opção à parte.
   const body = document.body;

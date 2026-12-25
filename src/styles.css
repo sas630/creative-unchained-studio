@@ -400,11 +400,11 @@
 }
 
 .appearance-preview .chat-bubble-user {
-  background: var(--bubble-user);
+  background: var(--custom-bubble-user, var(--bubble-user));
 }
 
 .appearance-preview .chat-bubble-assistant {
-  background: var(--bubble-assistant);
+  background: var(--custom-bubble-assistant, var(--bubble-assistant));
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble {
@@ -414,11 +414,12 @@ html[data-appearance]:not([data-appearance="original"]) .chat-bubble {
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble-user {
-  background: var(--bubble-user);
+  /* Hierarquia: personalização explícita > tema > padrão. */
+  background: var(--custom-bubble-user, var(--bubble-user));
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble-assistant {
-  background: var(--bubble-assistant);
+  background: var(--custom-bubble-assistant, var(--bubble-assistant));
 }
 
 html[data-appearance="y2k"] .chat-shell > header,
@@ -1462,4 +1463,27 @@ html[data-wallpaper-motion="true"] body {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Escurecimento gradual: camada translúcida sobre TUDO, sem tocar nas cores dos
+   temas. Não captura cliques; funciona com Claro, Escuro, Madrugada e Conforto. */
+html[data-dim="true"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #000;
+  opacity: var(--dim-opacity, 0);
+  transition: opacity 0.4s ease;
+}
+
+html[data-dim="false"] body::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dim="true"] body::after {
+    transition: none;
+  }
 }

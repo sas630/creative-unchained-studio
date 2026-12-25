@@ -9,6 +9,7 @@ import {
   type VoiceOptions,
 } from "@/lib/voice-options";
 import { speechAction, VoiceCache, VoiceKeyRotation, VoiceSession } from "@/lib/voice-session";
+import { getMasterFactor, registerVolumeSource } from "@/lib/master-volume";
 
 export type SpeechState = {
   id: string | null;
@@ -106,6 +107,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       if (voice) utterance.voice = voice;
       utterance.rate = options.rate;
       utterance.pitch = options.pitch;
+      utterance.volume = getMasterFactor();
       let watchdog = 0;
       const clearWatchdog = () => window.clearTimeout(watchdog);
       utterance.onend = () => {
@@ -263,6 +265,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
         audio.playbackRate = options.rate;
+        audio.volume = getMasterFactor();
         audioRef.current = audio;
         const finished = new Promise<boolean>((resolve, reject) => {
           let released = false;

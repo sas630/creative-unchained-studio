@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { registerVolumeSource } from "@/lib/master-volume";
 import {
   AMBIENT_CHANNELS,
   ASMR_SOUNDS,
@@ -454,9 +455,19 @@ export function useLeiturinha() {
 
   const changeVolume = (volume: number) => {
     setState((prev) => ({ ...prev, volume }));
-    getAudio().volume = volume / 100;
-    if (synthetic) synthetic.master.gain.value = volume / 100;
+    lastSetVolume.current = volume;
+    applyVolume();
   };
+
+  // Volume mestre: multiplica o volume individual em tempo real (incluindo agora).
+  const lastSetVolume = useRef(50);
+  useEffect(() => {
+    const apply = (factor: number) => {
+      getAudio().volume = Math.min(1, (lastSetVolume.current / 100) * factor);
+      if (synthetic) synthetic.master.gain.value = Math.min(1, (lastSetVolume.current / 100) * factor);
+    };
+    return registerVolumeSource(apply);
+  }, []);
 
   return { state, playing, error, toggle, stop, changeVolume, setError, playYouTube };
 }
