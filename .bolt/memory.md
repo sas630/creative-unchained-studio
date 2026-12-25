@@ -1,5 +1,12 @@
 # Project memory
 
+## Economy & progression (Centelhas universe) — added 2026-12-25
+
+- Backend fully in Supabase via migrations: `wallets` (balance >= 0, `is_unlimited` server-only flag), `wallet_transactions` (append-only ledger), `daily_flame` + shields, `relics`/`user_relics`, `letters`/`user_letters`, `expedition_progress`, `achievements`/`user_achievements`, `activity_log`, `user_mascot`, `inspiration_favorites`. Catalogs seeded (6 relics, 12 letters, 8 achievements). SECURITY DEFINER RPCs: get_wallet, spend/award_centealas, claim_daily_checkin (America/Sao_Paulo, milestones 7/14/30/60/100), purchase_relic, claim_letter, get_expeditions (progress DERIVED from real activity), claim_expedition, evaluate_achievements. Fix migration `20261225220000_fix_claim_expedition_progress.sql`: claim_expedition read progress at wrong JSON level (needed `-> p_slug ->> 'progress'`).
+- Frontend: `src/hooks/use-economy.ts` (wallet/flame/transactions queries, saoPauloToday helper); `src/components/DailyFlameBell.tsx` (header bell with amber dot when gift available + WalletChip "✦ N"/"∞" linking to /observatorio); `src/routes/_authenticated/observatorio.tsx` (tabs: Constelações com conquistas por constelação, Chama Diária, Expedições (7 expeditions mapped to RPC slugs), Museu (buy relics), Correio (claim letters), Mascote (species/name/color upsert), Inspiração (17 static prompts, favorites in DB, "Criar história" creates story row), Diário (transactions ledger)). Wired into SiteHeader (chip + bell + menu link) and supabase types.ts (tables + Functions).
+- Owner unlimited wallet: structure ready, NO owner ID configured — `auth.users` is empty; granting requires SQL ops on the specific user row (never client-side). Pending until the owner account exists.
+- Tests: 100/100 passing, clean build, clean tsc after adding economy code.
+
 ## Product intent & audience
 
 - Chat app (Vite + React) with a TTS reading feature ("Voz e leitura") offering two audio sources: Google cloud voice (rotating key pool, HTTP 429 fallback) and device voice.
