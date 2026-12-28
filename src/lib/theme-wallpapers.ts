@@ -1,4 +1,5 @@
 import { ESTETICA_BASE, type ThemeId } from "@/lib/appearance";
+import { AESTHETIC_WALLPAPERS } from "@/lib/aesthetic-wallpapers";
 
 export type WallpaperTime = "day" | "sunset" | "night";
 
@@ -363,8 +364,9 @@ const THEME_WALLPAPER_BASES: Record<BaseThemeId, ThemeWallpaperSet> = {
 
 // As versões "Estética" têm cena ilustrada própria, desenhada no espírito da foto
 // original (mesmo clima, cores e motivos) — sem usar a imagem literal.
-export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
+export const THEME_WALLPAPERS = {
   ...THEME_WALLPAPER_BASES,
+  ...AESTHETIC_WALLPAPERS,
   "coffee-collage-estetica": {
     sourcePage: "/scenes/coffee-collage.svg",
     scenes: [{ scene: "art-coffee-collage", title: "Vapor do café", image: "/scenes/coffee-collage.svg" }],

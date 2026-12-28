@@ -368,6 +368,143 @@
   --reading-font: Georgia, ui-serif, serif;
 }
 
+[data-appearance="juminocore"],
+[data-appearance="shoujo-core"],
+[data-appearance="y2k-bubblegum"],
+[data-appearance="paris-pink-aesthetic"],
+[data-appearance="coquette"],
+[data-appearance="candycore"],
+[data-appearance="cutecore"],
+[data-appearance="decora-core"] {
+  --theme-bg: oklch(0.96 0.035 350);
+  --theme-ink: oklch(0.28 0.06 335);
+  --theme-card: oklch(0.99 0.018 350);
+  --theme-primary: oklch(0.58 0.18 345);
+  --theme-on-primary: oklch(0.99 0.01 350);
+  --theme-secondary: oklch(0.88 0.08 340);
+  --theme-border: oklch(0.68 0.12 340);
+  --bubble-user: oklch(0.86 0.1 345);
+  --bubble-assistant: oklch(0.93 0.04 240);
+  --bubble-radius: 14px;
+  --bubble-shadow: 2px 3px 0 color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+[data-appearance="heiseiretro-core"],
+[data-appearance="webcore"],
+[data-appearance="galaxy-2016"] {
+  --theme-bg: oklch(0.2 0.04 250);
+  --theme-ink: oklch(0.96 0.02 90);
+  --theme-card: oklch(0.27 0.05 255);
+  --theme-primary: oklch(0.76 0.16 75);
+  --theme-on-primary: oklch(0.18 0.04 250);
+  --theme-secondary: oklch(0.36 0.08 250);
+  --theme-border: oklch(0.56 0.12 230);
+  --bubble-user: oklch(0.36 0.1 250);
+  --bubble-assistant: oklch(0.3 0.08 280);
+  --bubble-radius: 4px;
+  --bubble-shadow: 0 0 12px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+[data-appearance="cottagore-core"],
+[data-appearance="goblincore"],
+[data-appearance="morute"],
+[data-appearance="cottagecore"],
+[data-appearance="fairycore"],
+[data-appearance="tropical-core"] {
+  --theme-bg: oklch(0.93 0.045 125);
+  --theme-ink: oklch(0.27 0.055 145);
+  --theme-card: oklch(0.97 0.025 100);
+  --theme-primary: oklch(0.48 0.13 145);
+  --theme-on-primary: oklch(0.98 0.02 125);
+  --theme-secondary: oklch(0.82 0.08 115);
+  --theme-border: oklch(0.58 0.1 135);
+  --bubble-user: oklch(0.78 0.1 125);
+  --bubble-assistant: oklch(0.91 0.04 80);
+  --bubble-radius: 18px;
+}
+
+[data-appearance="clean-core"],
+[data-appearance="cleancore"],
+[data-appearance="frutiger-aero"],
+[data-appearance="poolrooms"],
+[data-appearance="hopecore"] {
+  --theme-bg: oklch(0.94 0.035 210);
+  --theme-ink: oklch(0.24 0.055 220);
+  --theme-card: oklch(0.99 0.01 210);
+  --theme-primary: oklch(0.53 0.14 205);
+  --theme-on-primary: oklch(0.98 0.015 210);
+  --theme-secondary: oklch(0.82 0.1 195);
+  --theme-border: oklch(0.57 0.1 205);
+  --bubble-user: oklch(0.78 0.11 200);
+  --bubble-assistant: oklch(0.98 0.01 210);
+  --bubble-radius: 12px;
+}
+
+[data-appearance="glitch-core"],
+[data-appearance="glitchcore"],
+[data-appearance="scenecore"],
+[data-appearance="cybercore"],
+[data-appearance="arcadecore"] {
+  --theme-bg: oklch(0.16 0.035 285);
+  --theme-ink: oklch(0.96 0.03 170);
+  --theme-card: oklch(0.23 0.06 285);
+  --theme-primary: oklch(0.78 0.2 170);
+  --theme-on-primary: oklch(0.13 0.03 285);
+  --theme-secondary: oklch(0.31 0.12 300);
+  --theme-border: oklch(0.57 0.18 170);
+  --bubble-user: oklch(0.29 0.12 300);
+  --bubble-assistant: oklch(0.22 0.08 190);
+  --bubble-radius: 3px;
+  --bubble-shadow: 3px 3px 0 oklch(0.68 0.2 85);
+}
+
+[data-appearance="weird-core"],
+[data-appearance="weirdcore"],
+[data-appearance="trauma-core"],
+[data-appearance="meatcore"],
+[data-appearance="liminal-space"] {
+  --theme-bg: oklch(0.17 0.018 80);
+  --theme-ink: oklch(0.94 0.025 75);
+  --theme-card: oklch(0.24 0.025 70);
+  --theme-primary: oklch(0.7 0.15 55);
+  --theme-on-primary: oklch(0.16 0.02 70);
+  --theme-secondary: oklch(0.34 0.05 70);
+  --theme-border: oklch(0.56 0.08 55);
+  --bubble-user: oklch(0.3 0.08 25);
+  --bubble-assistant: oklch(0.27 0.035 75);
+  --bubble-radius: 2px;
+}
+
+[data-appearance="angel-core"],
+[data-appearance="angelcore"],
+[data-appearance="dream-core"],
+[data-appearance="dreamcore"],
+[data-appearance="animecore"] {
+  --theme-bg: oklch(0.94 0.025 260);
+  --theme-ink: oklch(0.26 0.045 255);
+  --theme-card: oklch(0.99 0.012 270);
+  --theme-primary: oklch(0.61 0.13 250);
+  --theme-on-primary: oklch(0.98 0.01 260);
+  --theme-secondary: oklch(0.85 0.07 275);
+  --theme-border: oklch(0.62 0.1 260);
+  --bubble-user: oklch(0.82 0.09 250);
+  --bubble-assistant: oklch(0.96 0.018 270);
+  --bubble-radius: 16px;
+}
+
+[data-appearance="dark-academy"] {
+  --theme-bg: oklch(0.19 0.028 75);
+  --theme-ink: oklch(0.94 0.025 80);
+  --theme-card: oklch(0.27 0.04 70);
+  --theme-primary: oklch(0.72 0.12 82);
+  --theme-on-primary: oklch(0.18 0.025 70);
+  --theme-secondary: oklch(0.34 0.055 70);
+  --theme-border: oklch(0.52 0.08 75);
+  --bubble-user: oklch(0.34 0.08 45);
+  --bubble-assistant: oklch(0.29 0.04 70);
+  --reading-font: var(--font-serif);
+}
+
 .theme-swatch {
   background: var(--background);
   color: var(--foreground);
