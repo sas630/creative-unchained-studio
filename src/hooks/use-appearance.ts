@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { activeTheme, dimProfile, APPEARANCE_KEY, DEFAULT_APPEARANCE, normalizeAppearance, ORIGINAL_APPEARANCE, type Appearance } from "@/lib/appearance";
+import { activeTheme, cssThemeId, dimProfile, isEsteticaTheme, APPEARANCE_KEY, DEFAULT_APPEARANCE, normalizeAppearance, ORIGINAL_APPEARANCE, type Appearance } from "@/lib/appearance";
 import { getThemeWallpaperUrl } from "@/lib/theme-wallpapers";
 
 let snapshot = DEFAULT_APPEARANCE;
@@ -16,7 +16,9 @@ export function updateAppearance(patch: Partial<Appearance>) {
 export function restoreAppearance() { updateAppearance(ORIGINAL_APPEARANCE); }
 function applyAppearance() {
   const root = document.documentElement;
-  root.dataset["appearance"] = activeTheme(snapshot, new Date());
+  const currentTheme = activeTheme(snapshot, new Date());
+  // Vibes "Estética" vestem o mesmo visual da vibe original: o CSS olha só para o id base.
+  root.dataset["appearance"] = cssThemeId(currentTheme);
   root.dataset["mode"] = snapshot.mode;
   root.dataset["comfort"] = snapshot.comfortMode ? "true" : "false";
   root.dataset["comfortTone"] = snapshot.comfortTone ?? "amber";
@@ -71,14 +73,15 @@ function applyAppearance() {
     applyWallpaper(snapshot.customBackground, snapshot.midnightMode);
     return;
   }
-  if (!snapshot.wallpaper) {
+  // Versões "Estética" nunca ganham foto: só paleta, texturas e balões.
+  if (!snapshot.wallpaper || isEsteticaTheme(currentTheme)) {
     root.style.removeProperty("--midnight-wallpaper");
     body.style.backgroundImage = "none";
     body.style.animation = "none";
     return;
   }
   applyWallpaper(
-    getThemeWallpaperUrl(activeTheme(snapshot, new Date()), snapshot.mode, snapshot.midnightMode),
+    getThemeWallpaperUrl(currentTheme, snapshot.mode, snapshot.midnightMode),
     snapshot.midnightMode,
   );
 }

@@ -147,6 +147,18 @@ export const THEME_RADIO_BY_THEME: Record<ThemeId, string> = {
   "forest-playlist": "vento",
   "delicate-bloom": "lush",
   daydreamer: "secret",
+  "coffee-collage-estetica": "groove",
+  "rainy-mono-estetica": "chuva",
+  "cherry-mono-estetica": "7soul",
+  "mono-cats-estetica": "illstreet",
+  "winter-collage-estetica": "xmasrocks",
+  "kawaii-pop-estetica": "indiepop",
+  "sakura-otaku-estetica": "folkfwd",
+  "blue-melancholy-estetica": "secret",
+  "study-night-estetica": "fluid",
+  "forest-playlist-estetica": "vento",
+  "delicate-bloom-estetica": "lush",
+  "daydreamer-estetica": "secret",
 };
 
 // Sons gerados pelo próprio navegador: funcionam até sem internet. Misturáveis com as rádios.

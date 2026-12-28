@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   THEMES,
   THEME_CATEGORIES,
+  isEsteticaTheme,
   type ThemeCategory,
 } from "@/lib/appearance";
 import { updateAppearance, useAppearance } from "@/hooks/use-appearance";
@@ -34,7 +35,11 @@ function WallpapersPage() {
   };
 
   const visibleThemes = useMemo(
-    () => THEMES.filter((theme) => category === "all" || theme.category === category),
+    () =>
+      THEMES.filter(
+        (theme) =>
+          !isEsteticaTheme(theme.id) && (category === "all" || theme.category === category),
+      ),
     [category],
   );
 

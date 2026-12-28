@@ -52,9 +52,46 @@ export const THEMES = [
   { id: "forest-playlist", name: "Forest Playlist", mark: "♫", category: "reading" },
   { id: "delicate-bloom", name: "Flores Delicadas", mark: "♡", category: "dark" },
   { id: "daydreamer", name: "Daydreamer", mark: "☾", category: "dream" },
+  { id: "coffee-collage-estetica", name: "Coffee Collage Estética", mark: "☕", category: "reading" },
+  { id: "rainy-mono-estetica", name: "Chuva Monocromática Estética", mark: "☂", category: "dark" },
+  { id: "cherry-mono-estetica", name: "Cherry Preto & Branco Estética", mark: "✿", category: "modern" },
+  { id: "mono-cats-estetica", name: "Gatinhos em Preto & Branco Estética", mark: "●", category: "dream" },
+  { id: "winter-collage-estetica", name: "Winter Collage Estética", mark: "❄", category: "seasonal" },
+  { id: "kawaii-pop-estetica", name: "Kawaii Pop Estética", mark: "☆", category: "dream" },
+  { id: "sakura-otaku-estetica", name: "Sakura Otaku Estética", mark: "✿", category: "dream" },
+  { id: "blue-melancholy-estetica", name: "Blue Melancholy Estética", mark: "✦", category: "dark" },
+  { id: "study-night-estetica", name: "Study Night Estética", mark: "☾", category: "reading" },
+  { id: "forest-playlist-estetica", name: "Forest Playlist Estética", mark: "♫", category: "reading" },
+  { id: "delicate-bloom-estetica", name: "Flores Delicadas Estética", mark: "♡", category: "dark" },
+  { id: "daydreamer-estetica", name: "Daydreamer Estética", mark: "☾", category: "dream" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];
+
+// Vibes "Estética": mesma paleta, fontes e texturas da vibe original, mas sem a
+// foto de fundo — a interface usa só a estética. Compartilham o visual via cssThemeId.
+export const ESTETICA_BASE: Partial<Record<ThemeId, ThemeId>> = {
+  "coffee-collage-estetica": "coffee-collage",
+  "rainy-mono-estetica": "rainy-mono",
+  "cherry-mono-estetica": "cherry-mono",
+  "mono-cats-estetica": "mono-cats",
+  "winter-collage-estetica": "winter-collage",
+  "kawaii-pop-estetica": "kawaii-pop",
+  "sakura-otaku-estetica": "sakura-otaku",
+  "blue-melancholy-estetica": "blue-melancholy",
+  "study-night-estetica": "study-night",
+  "forest-playlist-estetica": "forest-playlist",
+  "delicate-bloom-estetica": "delicate-bloom",
+  "daydreamer-estetica": "daydreamer",
+};
+
+export function cssThemeId(theme: ThemeId): ThemeId {
+  return ESTETICA_BASE[theme] ?? theme;
+}
+
+export function isEsteticaTheme(theme: ThemeId): boolean {
+  return theme in ESTETICA_BASE;
+}
 
 export type Appearance = {
   theme: ThemeId;

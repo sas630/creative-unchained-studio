@@ -1,4 +1,4 @@
-import type { ThemeId } from "@/lib/appearance";
+import { ESTETICA_BASE, type ThemeId } from "@/lib/appearance";
 
 export type WallpaperTime = "day" | "sunset" | "night";
 
@@ -13,7 +13,9 @@ export type ThemeWallpaperSet = { sourcePage: string; scenes: WallpaperScene[] }
  * Each vibe lists several scenes; the first one is the classic look of the theme.
  * To expand a vibe, add more verified scene IDs (every scene has day/sunset/night variants).
  */
-export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
+type BaseThemeId = Exclude<ThemeId, keyof typeof ESTETICA_BASE>;
+
+const THEME_WALLPAPER_BASES: Record<BaseThemeId, ThemeWallpaperSet> = {
   y2k: {
     sourcePage: "https://anibg.com/backgrounds/bedroom/",
     scenes: [
@@ -357,6 +359,24 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
       { scene: "local-daydreamer", title: "Daydreamer", image: "/bbec4f35218cb300b5b915d082b940c1.jpg" },
     ],
   },
+};
+
+// As versões "Estética" não têm foto própria: reaproveitam as cenas da vibe original
+// caso o fundo seja ligado, mas o app nunca aplica foto nelas por conta própria.
+export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
+  ...THEME_WALLPAPER_BASES,
+  "coffee-collage-estetica": THEME_WALLPAPER_BASES["coffee-collage"],
+  "rainy-mono-estetica": THEME_WALLPAPER_BASES["rainy-mono"],
+  "cherry-mono-estetica": THEME_WALLPAPER_BASES["cherry-mono"],
+  "mono-cats-estetica": THEME_WALLPAPER_BASES["mono-cats"],
+  "winter-collage-estetica": THEME_WALLPAPER_BASES["winter-collage"],
+  "kawaii-pop-estetica": THEME_WALLPAPER_BASES["kawaii-pop"],
+  "sakura-otaku-estetica": THEME_WALLPAPER_BASES["sakura-otaku"],
+  "blue-melancholy-estetica": THEME_WALLPAPER_BASES["blue-melancholy"],
+  "study-night-estetica": THEME_WALLPAPER_BASES["study-night"],
+  "forest-playlist-estetica": THEME_WALLPAPER_BASES["forest-playlist"],
+  "delicate-bloom-estetica": THEME_WALLPAPER_BASES["delicate-bloom"],
+  "daydreamer-estetica": THEME_WALLPAPER_BASES["daydreamer"],
 };
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {

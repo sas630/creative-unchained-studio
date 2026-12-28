@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { startAmbientFx, type AmbientFxKind } from "@/lib/ambient-fx";
-import { THEMES, type ThemeId } from "@/lib/appearance";
+import { THEMES, cssThemeId, type ThemeId } from "@/lib/appearance";
 
 // Qual efeito cada tema ganha; temas fora da lista ficam sem animação.
 const FX_BY_THEME: Partial<Record<ThemeId, Exclude<AmbientFxKind, null>>> = {
@@ -30,7 +30,7 @@ const COLORS_BY_FX: Record<
 };
 
 export function ambientFxKindFor(theme: ThemeId): AmbientFxKind {
-  return FX_BY_THEME[theme] ?? null;
+  return FX_BY_THEME[cssThemeId(theme)] ?? null;
 }
 
 export function AmbientFxLayer({ kind }: { kind: AmbientFxKind }) {

@@ -21,6 +21,8 @@ import { Slider } from "@/components/ui/slider";
 import {
   THEMES,
   THEME_CATEGORIES,
+  cssThemeId,
+  isEsteticaTheme,
   selectTheme,
   selectMode,
   selectMidnight,
@@ -392,7 +394,7 @@ export function AppearanceControls() {
               className="theme-choice h-auto min-h-24 min-w-0 flex-col items-stretch gap-2 whitespace-normal p-2 text-left"
             >
               <span
-                data-appearance={theme.id}
+                data-appearance={cssThemeId(theme.id)}
                 data-mode={preferences.mode}
                 className="theme-swatch flex h-12 items-center justify-between rounded border px-3"
                 aria-hidden="true"
@@ -571,7 +573,7 @@ export function AppearanceControls() {
 // Galeria "Do Seu Jeito": várias cenas por vibe, com botão para ver mais cenas da vibe.
 function BackgroundGallery({ preferences }: { preferences: Appearance }) {
   const [expandedTheme, setExpandedTheme] = useState<ThemeId | null>(null);
-  const galleryItems = THEMES.flatMap((theme) => {
+  const galleryItems = THEMES.filter((theme) => !isEsteticaTheme(theme.id)).flatMap((theme) => {
     const scenes = getThemeScenes(theme.id);
     const shown = expandedTheme === theme.id ? scenes : scenes.slice(0, 1);
     return shown.map((wallpaper, index) => ({ theme, wallpaper, index }));
