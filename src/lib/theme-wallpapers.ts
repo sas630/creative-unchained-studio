@@ -2,7 +2,7 @@ import type { ThemeId } from "@/lib/appearance";
 
 export type WallpaperTime = "day" | "sunset" | "night";
 
-type WallpaperScene = { scene: string; title: string };
+type WallpaperScene = { scene: string; title: string; image?: string };
 
 export type ThemeWallpaperSet = { sourcePage: string; scenes: WallpaperScene[] };
 
@@ -285,6 +285,66 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
       { scene: "bg-471", title: "Véspera do festival" },
     ],
   },
+  "coffee-collage": {
+    sourcePage: "/13fb6ff2f6176f2728bfb1d2d576a7d7.jpg",
+    scenes: [
+      { scene: "local-coffee-collage", title: "Coffee Collage", image: "/13fb6ff2f6176f2728bfb1d2d576a7d7.jpg" },
+    ],
+  },
+  "rainy-mono": {
+    sourcePage: "/00e6af38a4008b2ade85e12b451da9e7.jpg",
+    scenes: [
+      { scene: "local-rainy-mono", title: "Chuva na janela", image: "/00e6af38a4008b2ade85e12b451da9e7.jpg" },
+    ],
+  },
+  "cherry-mono": {
+    sourcePage: "/01bde16c2f3b949ed43dde72301537b5.jpg",
+    scenes: [
+      { scene: "local-cherry-mono", title: "Cherry em fita", image: "/01bde16c2f3b949ed43dde72301537b5.jpg" },
+    ],
+  },
+  "mono-cats": {
+    sourcePage: "/05af983b653821962e3c5c55548a3386.jpg",
+    scenes: [
+      { scene: "local-mono-cats", title: "Gatinhos e música", image: "/05af983b653821962e3c5c55548a3386.jpg" },
+    ],
+  },
+  "winter-collage": {
+    sourcePage: "/6c3b6bc9f79571f374e3711a301bf19d.jpg",
+    scenes: [
+      { scene: "local-winter-collage", title: "Inverno de papel", image: "/6c3b6bc9f79571f374e3711a301bf19d.jpg" },
+    ],
+  },
+  "kawaii-pop": {
+    sourcePage: "/d9950f60d550459dd0ed294b65639c13.jpg",
+    scenes: [
+      { scene: "local-kawaii-pop", title: "Kawaii Pop", image: "/d9950f60d550459dd0ed294b65639c13.jpg" },
+    ],
+  },
+  "sakura-otaku": {
+    sourcePage: "/17a09b5fa971fea933585a4b65a9d0f1.jpg",
+    scenes: [
+      { scene: "local-sakura-otaku", title: "Sakura Otaku", image: "/17a09b5fa971fea933585a4b65a9d0f1.jpg" },
+    ],
+  },
+  "blue-melancholy": {
+    sourcePage: "/73c5df7efb736128342133706db80053.jpg",
+    scenes: [
+      { scene: "local-blue-melancholy", title: "Flores azuis", image: "/73c5df7efb736128342133706db80053.jpg" },
+    ],
+  },
+  "study-night": {
+    sourcePage: "/5956e0e2177d4baad59893902dfbdf3a.jpg",
+    scenes: [
+      { scene: "local-study-night", title: "Study Night", image: "/5956e0e2177d4baad59893902dfbdf3a.jpg" },
+    ],
+  },
+  "forest-playlist": {
+    sourcePage: "/a735f3be7b92d3124e9a6c769b18e688_(1).jpg",
+    scenes: [
+      { scene: "local-forest-playlist", title: "Forest Playlist", image: "/a735f3be7b92d3124e9a6c769b18e688_(1).jpg" },
+    ],
+  },
 };
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
@@ -305,7 +365,7 @@ export function getThemeWallpaperUrl(
       ? "day"
       : defaultTime(theme);
 
-  return `https://anibg.com/i/s/${scene.scene}/${time}-1920.jpg`;
+  return scene.image ?? `https://anibg.com/i/s/${scene.scene}/${time}-1920.jpg`;
 }
 
 function defaultTime(theme: ThemeId): WallpaperTime {

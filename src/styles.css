@@ -947,6 +947,173 @@ html[data-appearance="silver"] .chat-composer {
 }
 
 
+/* Vibes importadas: cada imagem também tem uma paleta própria quando o fundo está desligado. */
+[data-appearance="coffee-collage"] {
+  --theme-bg: #f3e7d8;
+  --theme-card: #fffaf2;
+  --theme-secondary: #dfc6ad;
+  --theme-ink: #493126;
+  --theme-primary: #7c5036;
+  --theme-on-primary: #fffaf2;
+  --theme-border: #b28b6e;
+  --bubble-user: #e7cdb8;
+  --bubble-assistant: #fffaf2;
+  --theme-bubble-user: #e7cdb8;
+  --theme-bubble-assistant: #fffaf2;
+  --reading-font: "Fraunces", Georgia, serif;
+  --bubble-radius: 8px 18px 8px 18px;
+}
+
+[data-appearance="rainy-mono"] {
+  --theme-bg: #e6e8e7;
+  --theme-card: #f8f9f7;
+  --theme-secondary: #c8cecc;
+  --theme-ink: #293333;
+  --theme-primary: #526261;
+  --theme-on-primary: #ffffff;
+  --theme-border: #8c9895;
+  --bubble-user: #cbd5d2;
+  --bubble-assistant: #f8f9f7;
+  --theme-bubble-user: #cbd5d2;
+  --theme-bubble-assistant: #f8f9f7;
+  --reading-font: var(--font-sans);
+  --bubble-radius: 14px;
+}
+
+[data-appearance="cherry-mono"] {
+  --theme-bg: #f7f7f5;
+  --theme-card: #ffffff;
+  --theme-secondary: #e3e2de;
+  --theme-ink: #202124;
+  --theme-primary: #3b3b3b;
+  --theme-on-primary: #ffffff;
+  --theme-border: #8d8d88;
+  --bubble-user: #deded9;
+  --bubble-assistant: #ffffff;
+  --theme-bubble-user: #deded9;
+  --theme-bubble-assistant: #ffffff;
+  --reading-font: "Playfair Display", Georgia, serif;
+  --bubble-radius: 2px;
+}
+
+[data-appearance="mono-cats"] {
+  --theme-bg: #e8e8e5;
+  --theme-card: #fafaf8;
+  --theme-secondary: #c9c9c5;
+  --theme-ink: #202020;
+  --theme-primary: #383838;
+  --theme-on-primary: #ffffff;
+  --theme-border: #777773;
+  --bubble-user: #d0d0cc;
+  --bubble-assistant: #fafaf8;
+  --theme-bubble-user: #d0d0cc;
+  --theme-bubble-assistant: #fafaf8;
+  --reading-font: var(--font-sans);
+  --bubble-radius: 18px 18px 4px 18px;
+}
+
+[data-appearance="winter-collage"] {
+  --theme-bg: #ddd8d0;
+  --theme-card: #f5eee3;
+  --theme-secondary: #c9c1b5;
+  --theme-ink: #302d2d;
+  --theme-primary: #82424a;
+  --theme-on-primary: #fffaf2;
+  --theme-border: #8d7d77;
+  --bubble-user: #e5c7c5;
+  --bubble-assistant: #f5eee3;
+  --theme-bubble-user: #e5c7c5;
+  --theme-bubble-assistant: #f5eee3;
+  --reading-font: "Cormorant Garamond", Georgia, serif;
+  --reading-size: 17px;
+  --bubble-radius: 4px 14px 4px 14px;
+}
+
+[data-appearance="kawaii-pop"] {
+  --theme-bg: #fff0f7;
+  --theme-card: #fffaf8;
+  --theme-secondary: #f6cde4;
+  --theme-ink: #704b69;
+  --theme-primary: #c46eaa;
+  --theme-on-primary: #ffffff;
+  --theme-border: #d89bc0;
+  --bubble-user: #f6d5e8;
+  --bubble-assistant: #fffaf8;
+  --theme-bubble-user: #f6d5e8;
+  --theme-bubble-assistant: #fffaf8;
+  --reading-font: "Nunito Sans", var(--font-sans);
+  --bubble-radius: 22px;
+  --bubble-shadow: 0 4px 14px color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+[data-appearance="sakura-otaku"] {
+  --theme-bg: #f5eee8;
+  --theme-card: #fffaf4;
+  --theme-secondary: #e6d2c1;
+  --theme-ink: #4b3d3b;
+  --theme-primary: #ae635c;
+  --theme-on-primary: #ffffff;
+  --theme-border: #bd9484;
+  --bubble-user: #f0d1ce;
+  --bubble-assistant: #fffaf4;
+  --theme-bubble-user: #f0d1ce;
+  --theme-bubble-assistant: #fffaf4;
+  --reading-font: "Nunito Sans", var(--font-sans);
+  --bubble-radius: 10px 20px 10px 20px;
+}
+
+[data-appearance="blue-melancholy"] {
+  --theme-bg: #e6eef8;
+  --theme-card: #f5f8fd;
+  --theme-secondary: #c6d6eb;
+  --theme-ink: #1e3450;
+  --theme-primary: #2f63a3;
+  --theme-on-primary: #ffffff;
+  --theme-border: #7797be;
+  --bubble-user: #c9daf1;
+  --bubble-assistant: #f5f8fd;
+  --theme-bubble-user: #c9daf1;
+  --theme-bubble-assistant: #f5f8fd;
+  --reading-font: "Cormorant Garamond", Georgia, serif;
+  --reading-size: 17px;
+  --bubble-radius: 6px;
+  --bubble-shadow: 0 5px 18px color-mix(in oklab, var(--primary) 16%, transparent);
+}
+
+[data-appearance="study-night"] {
+  --theme-bg: #e7eddf;
+  --theme-card: #f7f9f0;
+  --theme-secondary: #c8d5bd;
+  --theme-ink: #26362b;
+  --theme-primary: #42644b;
+  --theme-on-primary: #ffffff;
+  --theme-border: #829982;
+  --bubble-user: #d3e1c8;
+  --bubble-assistant: #f7f9f0;
+  --theme-bubble-user: #d3e1c8;
+  --theme-bubble-assistant: #f7f9f0;
+  --reading-font: "Caveat", Georgia, cursive;
+  --reading-size: 19px;
+  --bubble-radius: 5px 16px 5px 16px;
+}
+
+[data-appearance="forest-playlist"] {
+  --theme-bg: #e4eee5;
+  --theme-card: #f5faf3;
+  --theme-secondary: #c1d4c3;
+  --theme-ink: #20382b;
+  --theme-primary: #286044;
+  --theme-on-primary: #ffffff;
+  --theme-border: #72917b;
+  --bubble-user: #cbe0d0;
+  --bubble-assistant: #f5faf3;
+  --theme-bubble-user: #cbe0d0;
+  --theme-bubble-assistant: #f5faf3;
+  --reading-font: "JetBrains Mono", ui-monospace, monospace;
+  --bubble-radius: 4px;
+  --bubble-shadow: 0 4px 14px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
 /* Identidade visual dos temas novos: fundos, balões, fontes e detalhes de UI */
 [data-appearance="y2k-night"] {
   --reading-font: "Pixelify Sans", ui-monospace, monospace;

@@ -135,6 +135,16 @@ export const THEME_RADIO_BY_THEME: Record<ThemeId, string> = {
   christmas: "xmasrocks",
   carnival: "reggae",
   june: "suburbsofgoa",
+  "coffee-collage": "groove",
+  "rainy-mono": "chuva",
+  "cherry-mono": "7soul",
+  "mono-cats": "illstreet",
+  "winter-collage": "xmasrocks",
+  "kawaii-pop": "indiepop",
+  "sakura-otaku": "folkfwd",
+  "blue-melancholy": "secret",
+  "study-night": "fluid",
+  "forest-playlist": "vento",
 };
 
 // Sons gerados pelo próprio navegador: funcionam até sem internet. Misturáveis com as rádios.

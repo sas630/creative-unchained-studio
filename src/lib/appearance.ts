@@ -40,6 +40,16 @@ export const THEMES = [
   { id: "christmas", name: "Natal", mark: "❄", category: "seasonal" },
   { id: "carnival", name: "Carnaval", mark: "✺", category: "seasonal" },
   { id: "june", name: "Festa Junina", mark: "⚑", category: "seasonal" },
+  { id: "coffee-collage", name: "Coffee Collage", mark: "☕", category: "reading" },
+  { id: "rainy-mono", name: "Chuva Monocromática", mark: "☂", category: "dark" },
+  { id: "cherry-mono", name: "Cherry Preto & Branco", mark: "✿", category: "modern" },
+  { id: "mono-cats", name: "Gatinhos em Preto & Branco", mark: "●", category: "dream" },
+  { id: "winter-collage", name: "Winter Collage", mark: "❄", category: "seasonal" },
+  { id: "kawaii-pop", name: "Kawaii Pop", mark: "☆", category: "dream" },
+  { id: "sakura-otaku", name: "Sakura Otaku", mark: "✿", category: "dream" },
+  { id: "blue-melancholy", name: "Blue Melancholy", mark: "✦", category: "dark" },
+  { id: "study-night", name: "Study Night", mark: "☾", category: "reading" },
+  { id: "forest-playlist", name: "Forest Playlist", mark: "♫", category: "reading" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

@@ -20,7 +20,7 @@ describe("anime theme wallpapers", () => {
     expect(getThemeScenes("ocean").length).toBeGreaterThanOrEqual(1);
     for (const theme of THEMES) {
       for (const wallpaper of getThemeScenes(theme.id)) {
-        expect(wallpaper.scene).toMatch(/^bg-\d+$/);
+        if (!wallpaper.image) expect(wallpaper.scene).toMatch(/^bg-\d+$/);
         expect(wallpaper.title.length).toBeGreaterThan(0);
       }
     }
@@ -44,9 +44,14 @@ describe("anime theme wallpapers", () => {
 
   it("uses secure, permanent AniBG image URLs", () => {
     for (const theme of THEMES) {
-      expect(getThemeWallpaperUrl(theme.id, "original")).toMatch(
-        /^https:\/\/anibg\.com\/i\/s\/bg-\d+\/(day|sunset|night)-1920\.jpg$/,
-      );
+      const url = getThemeWallpaperUrl(theme.id, "original");
+      if (getThemeScenes(theme.id)[0]?.image) {
+        expect(url).toMatch(/^\/[^\s]+\.jpg$/);
+      } else {
+        expect(url).toMatch(
+          /^https:\/\/anibg\.com\/i\/s\/bg-\d+\/(day|sunset|night)-1920\.jpg$/,
+        );
+      }
     }
   });
 
