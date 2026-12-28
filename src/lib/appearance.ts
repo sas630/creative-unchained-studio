@@ -50,6 +50,8 @@ export const THEMES = [
   { id: "blue-melancholy", name: "Blue Melancholy", mark: "✦", category: "dark" },
   { id: "study-night", name: "Study Night", mark: "☾", category: "reading" },
   { id: "forest-playlist", name: "Forest Playlist", mark: "♫", category: "reading" },
+  { id: "delicate-bloom", name: "Flores Delicadas", mark: "♡", category: "dark" },
+  { id: "daydreamer", name: "Daydreamer", mark: "☾", category: "dream" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

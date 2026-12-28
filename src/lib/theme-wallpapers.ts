@@ -345,6 +345,18 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
       { scene: "local-forest-playlist", title: "Forest Playlist", image: "/a735f3be7b92d3124e9a6c769b18e688_(1).jpg" },
     ],
   },
+  "delicate-bloom": {
+    sourcePage: "/a094228063cad37b0bf454a55115a2d3.jpg",
+    scenes: [
+      { scene: "local-delicate-bloom", title: "Flores Delicadas", image: "/a094228063cad37b0bf454a55115a2d3.jpg" },
+    ],
+  },
+  daydreamer: {
+    sourcePage: "/bbec4f35218cb300b5b915d082b940c1.jpg",
+    scenes: [
+      { scene: "local-daydreamer", title: "Daydreamer", image: "/bbec4f35218cb300b5b915d082b940c1.jpg" },
+    ],
+  },
 };
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {

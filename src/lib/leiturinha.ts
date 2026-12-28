@@ -145,6 +145,8 @@ export const THEME_RADIO_BY_THEME: Record<ThemeId, string> = {
   "blue-melancholy": "secret",
   "study-night": "fluid",
   "forest-playlist": "vento",
+  "delicate-bloom": "lush",
+  daydreamer: "secret",
 };
 
 // Sons gerados pelo próprio navegador: funcionam até sem internet. Misturáveis com as rádios.

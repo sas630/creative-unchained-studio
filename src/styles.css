@@ -1114,6 +1114,41 @@ html[data-appearance="silver"] .chat-composer {
   --bubble-shadow: 0 4px 14px color-mix(in oklab, var(--primary) 14%, transparent);
 }
 
+[data-appearance="delicate-bloom"] {
+  --theme-bg: #242121;
+  --theme-card: #352d2d;
+  --theme-secondary: #594346;
+  --theme-ink: #fbf2ee;
+  --theme-primary: #d58b96;
+  --theme-on-primary: #291f20;
+  --theme-border: #a96d78;
+  --bubble-user: #64464d;
+  --bubble-assistant: #3a3132;
+  --theme-bubble-user: #64464d;
+  --theme-bubble-assistant: #3a3132;
+  --reading-font: "Cormorant Garamond", Georgia, serif;
+  --reading-size: 17px;
+  --bubble-radius: 8px 20px 8px 20px;
+  --bubble-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+}
+
+[data-appearance="daydreamer"] {
+  --theme-bg: #eee3dc;
+  --theme-card: #f8f1ea;
+  --theme-secondary: #d7b5b2;
+  --theme-ink: #322629;
+  --theme-primary: #713b4b;
+  --theme-on-primary: #fff8f1;
+  --theme-border: #9d7274;
+  --bubble-user: #e3c5c2;
+  --bubble-assistant: #f8f1ea;
+  --theme-bubble-user: #e3c5c2;
+  --theme-bubble-assistant: #f8f1ea;
+  --reading-font: "Playfair Display", Georgia, serif;
+  --bubble-radius: 3px 14px 3px 14px;
+  --bubble-shadow: 3px 4px 0 color-mix(in oklab, var(--border) 48%, transparent);
+}
+
 /* Identidade visual dos temas novos: fundos, balões, fontes e detalhes de UI */
 [data-appearance="y2k-night"] {
   --reading-font: "Pixelify Sans", ui-monospace, monospace;
