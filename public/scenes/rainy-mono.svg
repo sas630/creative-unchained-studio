@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4343"/>
+      <stop offset="0.6" stop-color="#6b7472"/>
+      <stop offset="1" stop-color="#aeb6b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <g fill="#242e2e">
+    <rect x="0" y="420" width="240" height="480"/>
+    <rect x="260" y="300" width="200" height="600"/>
+    <rect x="480" y="500" width="170" height="400"/>
+    <rect x="1150" y="360" width="190" height="540"/>
+    <rect x="1360" y="480" width="240" height="420"/>
+    <rect x="680" y="240" width="180" height="260"/>
+    <rect x="880" y="420" width="240" height="480"/>
+  </g>
+  <g fill="#c8cecc" opacity="0.7">
+    <rect x="300" y="340" width="34" height="46"/><rect x="360" y="340" width="34" height="46"/>
+    <rect x="300" y="420" width="34" height="46"/><rect x="360" y="420" width="34" height="46"/>
+    <rect x="710" y="290" width="30" height="40"/><rect x="770" y="290" width="30" height="40"/>
+    <rect x="1190" y="410" width="32" height="44"/><rect x="1250" y="410" width="32" height="44"/>
+    <rect x="1190" y="490" width="32" height="44"/>
+  </g>
+  <g stroke="#e6e8e7" stroke-width="3" opacity="0.55" stroke-linecap="round">
+    <line x1="120" y1="0" x2="70" y2="260"/><line x1="420" y1="0" x2="370" y2="300"/>
+    <line x1="760" y1="0" x2="710" y2="220"/><line x1="1020" y1="0" x2="970" y2="340"/>
+    <line x1="1330" y1="0" x2="1280" y2="260"/><line x1="1520" y1="0" x2="1470" y2="180"/>
+    <line x1="240" y1="0" x2="190" y2="180"/><line x1="900" y1="0" x2="850" y2="140"/>
+  </g>
+  <g stroke="#dfe3e1" stroke-width="4" opacity="0.5" stroke-linecap="round">
+    <line x1="200" y1="760" x2="120" y2="800"/><line x1="620" y1="790" x2="540" y2="830"/>
+    <line x1="1050" y1="770" x2="970" y2="810"/><line x1="1420" y1="800" x2="1340" y2="840"/>
+  </g>
+  <rect width="1600" height="900" fill="#1b1b1b" opacity="0.12"/>
+</svg>

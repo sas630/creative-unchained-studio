@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#f1f0eb"/>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="300" cy="160" r="60"/><circle cx="380" cy="150" r="80"/><circle cx="460" cy="165" r="55"/>
+  </g>
+  <g stroke="#202020" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M200 560 Q 330 420 520 470"/>
+    <path d="M380 470 Q 520 380 700 440"/>
+    <path d="M640 520 Q 780 440 900 500"/>
+  </g>
+  <g fill="#202020">
+    <circle cx="620" cy="560" r="60"/>
+    <path d="M575 545 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" fill="#f1f0eb"/>
+    <path d="M630 540 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" fill="#f1f0eb"/>
+    <path d="M600 590 q20 14 44 2" stroke="#f1f0eb" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M560 640 l-14 40 M600 646 l0 42 M640 644 l14 38" stroke="#202020" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g stroke="#202020" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M760 660 q30 -60 90 -46"/>
+    <path d="M760 660 q40 10 44 70"/>
+  </g>
+  <g fill="#202020" opacity="0.85">
+    <path d="M1000 700 l-24 -18 -34 4 10 -32 -14 -30 34 -2 22 -26 18 28 32 8 -22 26z" opacity="0"/>
+    <circle cx="1050" cy="180" r="26"/>
+    <path d="M1035 196 q-16 60 10 110 M1065 196 q20 56 -4 108" stroke="#202020" stroke-width="7" fill="none"/>
+    <ellipse cx="1050" cy="330" rx="44" ry="30"/>
+    <path d="M1030 350 q-30 40 -60 44 M1075 348 q34 34 62 36" stroke="#202020" stroke-width="7" fill="none"/>
+  </g>
+  <g fill="#d9a6a5" opacity="0.7">
+    <circle cx="1400" cy="560" r="14"/><circle cx="1450" cy="600" r="10"/><circle cx="1370" cy="620" r="9"/>
+    <circle cx="150" cy="420" r="11"/><circle cx="120" cy="470" r="8"/>
+  </g>
+  <g fill="#202020" opacity="0.55">
+    <path d="M1240 760 q40 -30 80 0 q-40 30 -80 0z"/>
+    <path d="M360 760 q34 -24 68 0 q-34 24 -68 0z"/>
+  </g>
+  <rect width="1600" height="900" fill="#f1f0eb" opacity="0.06"/>
+</svg>

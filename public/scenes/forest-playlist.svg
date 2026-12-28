@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="forest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080b09"/>
+      <stop offset="0.6" stop-color="#0d3325"/>
+      <stop offset="1" stop-color="#17472c"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd4a8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#9fd4a8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#forest)"/>
+  <polygon points="500,0 700,0 900,900 620,900" fill="url(#ray)"/>
+  <polygon points="1000,0 1120,0 1400,900 1200,900" fill="url(#ray)" opacity="0.7"/>
+  <polygon points="180,0 260,0 420,900 280,900" fill="url(#ray)" opacity="0.5"/>
+  <g stroke="#0a1f14" stroke-width="34" fill="none" stroke-linecap="round">
+    <path d="M240 900 Q 260 500 180 140"/>
+    <path d="M760 900 Q 780 560 720 220"/>
+    <path d="M1380 900 Q 1360 540 1460 180"/>
+  </g>
+  <g fill="#2f7044" opacity="0.9">
+    <ellipse cx="170" cy="130" rx="130" ry="46" transform="rotate(-16 170 130)"/>
+    <ellipse cx="700" cy="210" rx="120" ry="42" transform="rotate(12 700 210)"/>
+    <ellipse cx="1460" cy="170" rx="130" ry="44" transform="rotate(-8 1460 170)"/>
+  </g>
+  <g fill="#3d8a52" opacity="0.7">
+    <ellipse cx="420" cy="90" rx="100" ry="36" transform="rotate(20 420 90)"/>
+    <ellipse cx="1080" cy="80" rx="110" ry="38" transform="rotate(-18 1080 80)"/>
+  </g>
+  <g fill="#d8d6bb" opacity="0.85">
+    <path d="M640 700 q14 -34 34 0 q-2 26 -17 40 q-15 -14 -17 -40z"/>
+    <path d="M700 640 q10 -24 24 0 q-2 18 -12 28 q-10 -10 -12 -28z" opacity="0.7"/>
+  </g>
+  <g fill="#2f7044" opacity="0.8">
+    <ellipse cx="320" cy="820" rx="90" ry="30"/>
+    <ellipse cx="1240" cy="850" rx="110" ry="34"/>
+  </g>
+  <g fill="#d8d6bb" opacity="0.5">
+    <circle cx="860" cy="500" r="3"/><circle cx="940" cy="560" r="2.5"/><circle cx="760" cy="620" r="2.5"/>
+  </g>
+</svg>

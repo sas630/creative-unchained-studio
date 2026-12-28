@@ -75,9 +75,8 @@ function applyAppearance() {
     applyWallpaper(snapshot.customBackground, snapshot.midnightMode);
     return;
   }
-  // Versões "Estética" nunca ganham foto: o fundo delas é desenhado no CSS,
-  // inspirado na imagem da vibe. Limpar o inline deixa o CSS do tema aparecer.
-  if (!snapshot.wallpaper || isEsteticaTheme(currentTheme)) {
+  // Versões "Estética" têm cena ilustrada própria; o resto segue o fluxo normal.
+  if (!snapshot.wallpaper) {
     root.style.removeProperty("--midnight-wallpaper");
     body.style.backgroundImage = "";
     body.style.animation = "none";

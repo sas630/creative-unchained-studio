@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lamp" cx="0.24" cy="0.8" r="0.55">
+      <stop offset="0" stop-color="#f2d7a0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#f2d7a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11150e"/>
+      <stop offset="1" stop-color="#2a3520"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#room)"/>
+  <rect width="1600" height="900" fill="url(#lamp)"/>
+  <g stroke="#39452d" stroke-width="4" opacity="0.7">
+    <line x1="0" y1="180" x2="1600" y2="180"/><line x1="0" y1="200" x2="1600" y2="200"/>
+    <line x1="0" y1="220" x2="1600" y2="220"/><line x1="0" y1="240" x2="1600" y2="240"/>
+    <line x1="200" y1="160" x2="200" y2="260"/><line x1="400" y1="160" x2="400" y2="260"/>
+    <line x1="600" y1="160" x2="600" y2="260"/><line x1="800" y1="160" x2="800" y2="260"/>
+    <line x1="1000" y1="160" x2="1000" y2="260"/><line x1="1200" y1="160" x2="1200" y2="260"/>
+    <line x1="1400" y1="160" x2="1400" y2="260"/>
+  </g>
+  <g fill="#d8cfb5" opacity="0.9">
+    <rect x="1080" y="380" width="180" height="120" rx="6" transform="rotate(-4 1080 380)"/>
+    <rect x="1120" y="620" width="160" height="110" rx="6" transform="rotate(3 1120 620)"/>
+  </g>
+  <g stroke="#527a3d" stroke-width="5" fill="none" opacity="0.85" stroke-linecap="round">
+    <path d="M1120 430 q30 -14 60 0 M1130 460 q40 -16 80 0" opacity="0"/>
+    <path d="M260 300 q-20 -60 20 -90 M260 300 q30 -50 76 -58"/>
+  </g>
+  <g fill="#527a3d">
+    <ellipse cx="270" cy="200" rx="34" ry="16" transform="rotate(-24 270 200)"/>
+    <ellipse cx="340" cy="236" rx="30" ry="14" transform="rotate(18 340 236)"/>
+  </g>
+  <g>
+    <path d="M420 900 L 460 700 L 540 700 L 580 900 Z" fill="#39452d"/>
+    <ellipse cx="500" cy="690" rx="70" ry="26" fill="#d8cfb5" opacity="0.35"/>
+  </g>
+  <g fill="#d8cfb5" opacity="0.6">
+    <circle cx="820" cy="200" r="3"/><circle cx="900" cy="240" r="2.5"/><circle cx="760" cy="260" r="2.5"/>
+    <circle cx="960" cy="160" r="3"/><circle cx="1350" cy="300" r="2.5"/>
+  </g>
+  <rect x="0" y="840" width="1600" height="60" fill="#0d1109" opacity="0.8"/>
+</svg>

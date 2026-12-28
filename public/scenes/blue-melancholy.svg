@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2c55"/>
+      <stop offset="0.5" stop-color="#164f91"/>
+      <stop offset="1" stop-color="#071a3a"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9f2ff"/>
+      <stop offset="0.7" stop-color="#cfe2fa"/>
+      <stop offset="1" stop-color="#cfe2fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#water)"/>
+  <circle cx="800" cy="210" r="140" fill="url(#moon)"/>
+  <circle cx="800" cy="210" r="82" fill="#eaf3ff"/>
+  <circle cx="770" cy="190" r="14" fill="#c9ddf7" opacity="0.7"/>
+  <circle cx="830" cy="235" r="10" fill="#c9ddf7" opacity="0.6"/>
+  <g stroke="#a9c9e6" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.75">
+    <line x1="700" y1="380" x2="900" y2="380"/>
+    <line x1="730" y1="430" x2="870" y2="430"/>
+    <line x1="680" y1="490" x2="920" y2="490"/>
+    <line x1="740" y1="560" x2="860" y2="560"/>
+    <line x1="660" y1="640" x2="940" y2="640"/>
+    <line x1="720" y1="720" x2="880" y2="720"/>
+  </g>
+  <g stroke="#7ea6d9" stroke-width="4" fill="none" opacity="0.5">
+    <line x1="200" y1="480" x2="430" y2="480"/>
+    <line x1="1180" y1="520" x2="1430" y2="520"/>
+    <line x1="140" y1="620" x2="330" y2="620"/>
+    <line x1="1250" y1="700" x2="1480" y2="700"/>
+    <line x1="420" y1="780" x2="640" y2="780"/>
+  </g>
+  <g fill="#a9c9e6" opacity="0.8">
+    <circle cx="320" cy="140" r="3"/><circle cx="480" cy="90" r="2.5"/><circle cx="1150" cy="100" r="3"/>
+    <circle cx="1300" cy="170" r="2.5"/><circle cx="220" cy="250" r="2.5"/><circle cx="1420" cy="280" r="3"/>
+  </g>
+  <g fill="#e9eef7" opacity="0.9">
+    <path d="M520 620 q16 -10 30 0 q-4 -18 -15 -20 q10 -4 8 -12 q-16 -2 -20 10 q-14 -8 -22 4 q10 8 12 16z"/>
+  </g>
+  <g stroke="#e9eef7" stroke-width="5" fill="none" opacity="0.65" stroke-linecap="round">
+    <path d="M380 700 q-22 -18 -8 -34 q16 -12 4 -26"/>
+  </g>
+</svg>

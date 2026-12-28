@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5661"/>
+      <stop offset="0.55" stop-color="#8d97a1"/>
+      <stop offset="0.8" stop-color="#c8b49a"/>
+      <stop offset="1" stop-color="#ddd8d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="220" cy="120" r="5"/><circle cx="420" cy="80" r="4"/><circle cx="700" cy="140" r="4"/>
+    <circle cx="980" cy="90" r="5"/><circle cx="1240" cy="130" r="4"/><circle cx="1460" cy="70" r="4"/>
+    <circle cx="120" cy="240" r="4"/><circle cx="560" cy="220" r="3"/><circle cx="880" cy="260" r="4"/>
+    <circle cx="1180" cy="230" r="3"/><circle cx="1420" cy="290" r="4"/><circle cx="320" cy="330" r="3"/>
+  </g>
+  <path d="M0 560 L 260 420 L 560 570 L 840 440 L 1140 590 L 1420 470 L 1600 560 V 900 H 0 Z" fill="#39424c" opacity="0.85"/>
+  <path d="M0 640 L 320 540 L 640 660 L 980 540 L 1300 660 L 1600 580 V 900 H 0 Z" fill="#2c333c" opacity="0.9"/>
+  <g>
+    <rect x="640" y="620" width="180" height="130" fill="#171719"/>
+    <path d="M620 630 L 730 560 L 840 630 Z" fill="#702e32"/>
+    <rect x="672" y="662" width="34" height="34" fill="#f5d9a0" opacity="0.9"/>
+    <rect x="742" y="662" width="34" height="34" fill="#e8b84a" opacity="0.75"/>
+  </g>
+  <g>
+    <rect x="1120" y="660" width="150" height="100" fill="#171719"/>
+    <path d="M1105 668 L 1195 610 L 1285 668 Z" fill="#5a3a3e"/>
+    <rect x="1148" y="690" width="28" height="28" fill="#f5d9a0" opacity="0.85"/>
+  </g>
+  <g fill="#ffffff" opacity="0.95">
+    <ellipse cx="380" cy="760" rx="60" ry="24"/>
+    <circle cx="380" cy="730" r="26"/><circle cx="380" cy="700" r="18"/>
+    <ellipse cx="1240" cy="810" rx="50" ry="20"/>
+    <circle cx="1240" cy="786" r="22"/><circle cx="1240" cy="760" r="15"/>
+  </g>
+  <g stroke="#702e32" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M880 740 q10 -50 40 -60 M880 740 q-24 -34 -12 -66"/>
+  </g>
+  <g fill="#f5eee3" opacity="0.8">
+    <circle cx="900" cy="640" r="8"/><circle cx="120" cy="700" r="7"/><circle cx="1480" cy="740" r="7"/>
+  </g>
+</svg>

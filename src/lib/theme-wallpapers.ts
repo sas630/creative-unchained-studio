@@ -361,22 +361,58 @@ const THEME_WALLPAPER_BASES: Record<BaseThemeId, ThemeWallpaperSet> = {
   },
 };
 
-// As versões "Estética" não têm foto própria: reaproveitam as cenas da vibe original
-// caso o fundo seja ligado, mas o app nunca aplica foto nelas por conta própria.
+// As versões "Estética" têm cena ilustrada própria, desenhada no espírito da foto
+// original (mesmo clima, cores e motivos) — sem usar a imagem literal.
 export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
   ...THEME_WALLPAPER_BASES,
-  "coffee-collage-estetica": THEME_WALLPAPER_BASES["coffee-collage"],
-  "rainy-mono-estetica": THEME_WALLPAPER_BASES["rainy-mono"],
-  "cherry-mono-estetica": THEME_WALLPAPER_BASES["cherry-mono"],
-  "mono-cats-estetica": THEME_WALLPAPER_BASES["mono-cats"],
-  "winter-collage-estetica": THEME_WALLPAPER_BASES["winter-collage"],
-  "kawaii-pop-estetica": THEME_WALLPAPER_BASES["kawaii-pop"],
-  "sakura-otaku-estetica": THEME_WALLPAPER_BASES["sakura-otaku"],
-  "blue-melancholy-estetica": THEME_WALLPAPER_BASES["blue-melancholy"],
-  "study-night-estetica": THEME_WALLPAPER_BASES["study-night"],
-  "forest-playlist-estetica": THEME_WALLPAPER_BASES["forest-playlist"],
-  "delicate-bloom-estetica": THEME_WALLPAPER_BASES["delicate-bloom"],
-  "daydreamer-estetica": THEME_WALLPAPER_BASES["daydreamer"],
+  "coffee-collage-estetica": {
+    sourcePage: "/scenes/coffee-collage.svg",
+    scenes: [{ scene: "art-coffee-collage", title: "Vapor do café", image: "/scenes/coffee-collage.svg" }],
+  },
+  "rainy-mono-estetica": {
+    sourcePage: "/scenes/rainy-mono.svg",
+    scenes: [{ scene: "art-rainy-mono", title: "Cidade na garoa", image: "/scenes/rainy-mono.svg" }],
+  },
+  "cherry-mono-estetica": {
+    sourcePage: "/scenes/cherry-mono.svg",
+    scenes: [{ scene: "art-cherry-mono", title: "Galho de cereja", image: "/scenes/cherry-mono.svg" }],
+  },
+  "mono-cats-estetica": {
+    sourcePage: "/scenes/mono-cats.svg",
+    scenes: [{ scene: "art-mono-cats", title: "Gatinho de óculos", image: "/scenes/mono-cats.svg" }],
+  },
+  "winter-collage-estetica": {
+    sourcePage: "/scenes/winter-collage.svg",
+    scenes: [{ scene: "art-winter-collage", title: "Vila Nevada", image: "/scenes/winter-collage.svg" }],
+  },
+  "kawaii-pop-estetica": {
+    sourcePage: "/scenes/kawaii-pop.svg",
+    scenes: [{ scene: "art-kawaii-pop", title: "Céu de algodão doce", image: "/scenes/kawaii-pop.svg" }],
+  },
+  "sakura-otaku-estetica": {
+    sourcePage: "/scenes/sakura-otaku.svg",
+    scenes: [{ scene: "art-sakura-otaku", title: "Rua das cerejeiras", image: "/scenes/sakura-otaku.svg" }],
+  },
+  "blue-melancholy-estetica": {
+    sourcePage: "/scenes/blue-melancholy.svg",
+    scenes: [{ scene: "art-blue-melancholy", title: "Lago sob a lua", image: "/scenes/blue-melancholy.svg" }],
+  },
+  "study-night-estetica": {
+    sourcePage: "/scenes/study-night.svg",
+    scenes: [{ scene: "art-study-night", title: "Abajur na mesa", image: "/scenes/study-night.svg" }],
+  },
+  "forest-playlist-estetica": {
+    sourcePage: "/scenes/forest-playlist.svg",
+    scenes: [{ scene: "art-forest-playlist", title: "Raios na mata", image: "/scenes/forest-playlist.svg" }],
+  },
+  "delicate-bloom-estetica": {
+    sourcePage: "/scenes/delicate-bloom.svg",
+    scenes: [{ scene: "art-delicate-bloom", title: "Buquê no escuro", image: "/scenes/delicate-bloom.svg" }],
+  },
+  "daydreamer-estetica": {
+    sourcePage: "/scenes/daydreamer.svg",
+    scenes: [{ scene: "art-daydreamer", title: "Poente de outono", image: "/scenes/daydreamer.svg" }],
+  },
 };
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
