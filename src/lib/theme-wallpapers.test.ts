@@ -46,7 +46,7 @@ describe("anime theme wallpapers", () => {
     for (const theme of THEMES) {
       const url = getThemeWallpaperUrl(theme.id, "original");
       if (getThemeScenes(theme.id)[0]?.image) {
-        expect(url).toMatch(/^\/[^\s]+\.(jpg|svg)$/);
+        expect(url).toMatch(/^(?:\/[^\s]+\.(jpg|svg)|https:\/\/images\.pexels\.com\/photos\/)/);
       } else {
         expect(url).toMatch(
           /^https:\/\/anibg\.com\/i\/s\/bg-\d+\/(day|sunset|night)-1920\.jpg$/,

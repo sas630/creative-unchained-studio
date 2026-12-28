@@ -9,18 +9,18 @@ describe("estetica theme duplicates", () => {
     for (const [twin, base] of Object.entries(ESTETICA_BASE) as [ThemeId, ThemeId][]) {
       expect(THEMES.some((t) => t.id === twin)).toBe(true);
       expect(THEMES.some((t) => t.id === base)).toBe(true);
-      expect(THEME_WALLPAPERS[twin].scenes[0]?.image).toMatch(/^\/scenes\//);
+      expect(THEME_WALLPAPERS[twin].scenes[0]?.image).toMatch(/^https:\/\/images\.pexels\.com\/photos\//);
       expect(getThemeScenes(twin)[0]?.image).not.toBe(
         getThemeScenes(base)[0]?.image,
       );
     }
   });
 
-  it("estetica twins use illustrated scene files, never the literal photo", () => {
+  it("estetica twins use their own high-quality photo scene", () => {
     for (const theme of THEMES) {
       const url = getThemeWallpaperUrl(theme.id, "original");
       if (isEsteticaTheme(theme.id)) {
-        expect(url).toMatch(/^\/scenes\/[\w-]+\.svg$/);
+        expect(url).toMatch(/^https:\/\/images\.pexels\.com\/photos\//);
       } else if (theme.id === "coffee-collage") {
         expect(url).toMatch(/^\/[^\s]+\.jpg$/);
       }
