@@ -1449,6 +1449,208 @@ html[data-appearance="gothic"] .chat-shell > header p {
   letter-spacing: 0.03em;
 }
 
+/* Camada estética das vibes importadas: texturas, acabamento dos balões e
+   cabeçalho inspirados na linguagem visual de cada imagem (não na imagem em si). */
+
+/* Coffee Collage: xadrez de toalha + poá sutil, ar de caderno vintage. */
+html[data-appearance="coffee-collage"] body {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--border) 26%, transparent) 1.2px, transparent 1.3px),
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--border) 7%, transparent) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--border) 7%, transparent) 0 14px, transparent 14px 28px);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
+html[data-appearance="coffee-collage"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+html[data-appearance="coffee-collage"] .chat-shell > header p {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* Chuva Monocromática: fios de chuva na vertical e véu de garoa no topo. */
+html[data-appearance="rainy-mono"] body {
+  background-image:
+    repeating-linear-gradient(-18deg, color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px, transparent 1px 32px),
+    linear-gradient(180deg, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 45%);
+}
+html[data-appearance="rainy-mono"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+html[data-appearance="rainy-mono"] .chat-shell > header p {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Cherry Preto & Branco: zine — meios-tons miúdos e contorno de tinta nos balões. */
+html[data-appearance="cherry-mono"] body {
+  background-image: radial-gradient(color-mix(in oklab, var(--theme-ink) 12%, transparent) 1px, transparent 1.1px);
+  background-size: 12px 12px;
+}
+html[data-appearance="cherry-mono"] .chat-bubble {
+  border: 1.5px solid color-mix(in oklab, var(--theme-ink) 65%, var(--border));
+}
+html[data-appearance="cherry-mono"] .chat-shell > header p {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+/* Gatinhos em Preto & Branco: recadinho colado — contorno branco de adesivo. */
+html[data-appearance="mono-cats"] body {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--border) 30%, transparent) 1.2px, transparent 1.3px),
+    radial-gradient(color-mix(in oklab, var(--border) 18%, transparent) 1px, transparent 1.1px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+html[data-appearance="mono-cats"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--theme-ink) 70%, var(--border));
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--theme-card) 92%, transparent),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+}
+html[data-appearance="mono-cats"] .chat-shell > header p {
+  font-family: "Nunito Sans", var(--font-sans);
+  font-weight: 600;
+}
+
+/* Winter Collage: neve caindo esparsa e acabamento de foto colada com fita. */
+html[data-appearance="winter-collage"] body {
+  background-image:
+    radial-gradient(circle at 22% 18%, color-mix(in oklab, var(--theme-card) 70%, transparent) 2px, transparent 2.6px),
+    radial-gradient(circle at 74% 42%, color-mix(in oklab, var(--theme-card) 55%, transparent) 1.5px, transparent 2px),
+    radial-gradient(circle at 48% 78%, color-mix(in oklab, var(--theme-card) 65%, transparent) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 88% 88%, color-mix(in oklab, var(--theme-card) 45%, transparent) 1.4px, transparent 2px),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-card) 22%, transparent), transparent 55%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+html[data-appearance="winter-collage"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  box-shadow: 2px 3px 0 color-mix(in oklab, var(--border) 42%, transparent);
+}
+html[data-appearance="winter-collage"] .chat-shell > header p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.05em;
+}
+
+/* Kawaii Pop: poá de confeiteiro em duas cores e contorno de bala de goma. */
+html[data-appearance="kawaii-pop"] body {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--primary) 16%, transparent) 2.4px, transparent 2.6px),
+    radial-gradient(color-mix(in oklab, var(--theme-secondary) 34%, transparent) 2px, transparent 2.2px);
+  background-size: 30px 30px, 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+html[data-appearance="kawaii-pop"] .chat-bubble {
+  border: 2px solid color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+html[data-appearance="kawaii-pop"] .chat-shell > header p {
+  font-family: "Nunito Sans", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Sakura Otaku: pétalas espalhadas e clima de revista otaku. */
+html[data-appearance="sakura-otaku"] body {
+  background-image:
+    radial-gradient(ellipse 5px 3px at 14% 12%, color-mix(in oklab, var(--primary) 24%, transparent) 40%, transparent 60%),
+    radial-gradient(ellipse 4px 2.6px at 62% 28%, color-mix(in oklab, var(--primary) 18%, transparent) 40%, transparent 60%),
+    radial-gradient(ellipse 6px 3.4px at 84% 66%, color-mix(in oklab, var(--primary) 22%, transparent) 40%, transparent 60%),
+    radial-gradient(ellipse 4px 2.6px at 32% 82%, color-mix(in oklab, var(--primary) 16%, transparent) 40%, transparent 60%),
+    radial-gradient(ellipse 5px 3px at 70% 92%, color-mix(in oklab, var(--primary) 20%, transparent) 40%, transparent 60%);
+}
+html[data-appearance="sakura-otaku"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+html[data-appearance="sakura-otaku"] .chat-shell > header p {
+  font-family: "Nunito Sans", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Blue Melancholy: ondulações de água e brilho frio vindo de cima. */
+html[data-appearance="blue-melancholy"] body {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% 0%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 70%),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--primary) 6%, transparent) 0 1px, transparent 1px 44px);
+}
+html[data-appearance="blue-melancholy"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+}
+html[data-appearance="blue-melancholy"] .chat-shell > header p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Study Night: xadrez de manta + grão de filme, aconchego de madrugada. */
+html[data-appearance="study-night"] body {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--primary) 8%, transparent) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--primary) 8%, transparent) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--border) 6%, transparent) 0 1px, transparent 1px 6px);
+}
+html[data-appearance="study-night"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+}
+html[data-appearance="study-night"] .chat-shell > header p {
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+}
+
+/* Forest Playlist: penumbra de mata — brilhos verdes nos cantos e grão leve. */
+html[data-appearance="forest-playlist"] body {
+  background-image:
+    radial-gradient(circle at 10% 10%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 45%),
+    radial-gradient(circle at 90% 85%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 48%),
+    radial-gradient(color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+html[data-appearance="forest-playlist"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--primary) 38%, var(--border));
+}
+html[data-appearance="forest-playlist"] .chat-shell > header p {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Flores Delicadas: bokeh de pétalas no escuro e fio de contorno rosado. */
+html[data-appearance="delicate-bloom"] body {
+  background-image:
+    radial-gradient(circle at 18% 22%, color-mix(in oklab, var(--primary) 14%, transparent) 14px, transparent 34px),
+    radial-gradient(circle at 78% 60%, color-mix(in oklab, var(--primary) 10%, transparent) 18px, transparent 42px),
+    radial-gradient(circle at 42% 88%, color-mix(in oklab, var(--primary) 8%, transparent) 10px, transparent 28px),
+    radial-gradient(color-mix(in oklab, var(--primary) 10%, transparent) 0.8px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+html[data-appearance="delicate-bloom"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--primary) 34%, transparent);
+}
+html[data-appearance="delicate-bloom"] .chat-shell > header p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+/* Daydreamer: papel milimetrado de diário com recortes e lembranças. */
+html[data-appearance="daydreamer"] body {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--border) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 16%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+html[data-appearance="daydreamer"] .chat-bubble {
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+}
+html[data-appearance="daydreamer"] .chat-shell > header p {
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+}
+
 /* Overrides manuais de fonte e balões */
 html[data-reading-font="original"] {
   --reading-font: var(--font-sans);
