@@ -19,6 +19,8 @@ function applyAppearance() {
   const currentTheme = activeTheme(snapshot, new Date());
   // Vibes "Estética" vestem o mesmo visual da vibe original: o CSS olha só para o id base.
   root.dataset["appearance"] = cssThemeId(currentTheme);
+  // Marca quando a vibe ativa é uma versão "Estética" (fundo desenhado, sem foto).
+  root.dataset["estetica"] = isEsteticaTheme(currentTheme) ? "true" : "false";
   root.dataset["mode"] = snapshot.mode;
   root.dataset["comfort"] = snapshot.comfortMode ? "true" : "false";
   root.dataset["comfortTone"] = snapshot.comfortTone ?? "amber";
@@ -73,10 +75,11 @@ function applyAppearance() {
     applyWallpaper(snapshot.customBackground, snapshot.midnightMode);
     return;
   }
-  // Versões "Estética" nunca ganham foto: só paleta, texturas e balões.
+  // Versões "Estética" nunca ganham foto: o fundo delas é desenhado no CSS,
+  // inspirado na imagem da vibe. Limpar o inline deixa o CSS do tema aparecer.
   if (!snapshot.wallpaper || isEsteticaTheme(currentTheme)) {
     root.style.removeProperty("--midnight-wallpaper");
-    body.style.backgroundImage = "none";
+    body.style.backgroundImage = "";
     body.style.animation = "none";
     return;
   }

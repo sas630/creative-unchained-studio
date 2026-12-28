@@ -1651,6 +1651,106 @@ html[data-appearance="daydreamer"] .chat-shell > header p {
   font-size: 1.4rem;
 }
 
+/* Fundos "inspirados": cenas desenhadas em gradiente para as versões Estética,
+   evocando cada imagem sem usá-la. Ficam por cima das texturas sutis do tema. */
+
+html[data-estetica="true"] body {
+  background-attachment: fixed;
+}
+
+/* Coffee Collage: vapor do café e sol quente de tarde sobre a mesa. */
+html[data-estetica="true"][data-appearance="coffee-collage"] body {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 78% 8%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 12%, transparent), transparent 40%),
+    linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--theme-ink) 14%, transparent));
+}
+
+/* Chuva Monocromática: vidro escuro em cima, cidade borrada embaixo. */
+html[data-estetica="true"][data-appearance="rainy-mono"] body {
+  background-image:
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 22%, transparent), transparent 50%),
+    linear-gradient(0deg, color-mix(in oklab, var(--theme-ink) 16%, transparent), transparent 35%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-card) 40%, transparent), transparent 30%);
+}
+
+/* Cherry P&B: folha em branco com mancha de tinta difusa e vinheta de revista. */
+html[data-estetica="true"][data-appearance="cherry-mono"] body {
+  background-image:
+    radial-gradient(circle at 24% 18%, color-mix(in oklab, var(--primary) 14%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--theme-ink) 18%, transparent), transparent 60%);
+}
+
+/* Gatinhos P&B: parede cinza com clarão quente de luminária no canto. */
+html[data-estetica="true"][data-appearance="mono-cats"] body {
+  background-image:
+    radial-gradient(circle at 82% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 50%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 10%, transparent), transparent 45%);
+}
+
+/* Winter Collage: entardecer frio — céu cinza-azulado caindo sobre papel bege. */
+html[data-estetica="true"][data-appearance="winter-collage"] body {
+  background-image:
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 16%, transparent), transparent 55%),
+    linear-gradient(0deg, color-mix(in oklab, var(--theme-ink) 12%, transparent), transparent 40%);
+}
+
+/* Kawaii Pop: céu de algodão doce — rosa, lilás e amanteigado com nuvens fofas. */
+html[data-estetica="true"][data-appearance="kawaii-pop"] body {
+  background-image:
+    radial-gradient(ellipse 140px 55px at 18% 16%, color-mix(in oklab, var(--theme-card) 80%, transparent) 40%, transparent 75%),
+    radial-gradient(ellipse 180px 70px at 74% 30%, color-mix(in oklab, var(--theme-card) 70%, transparent) 40%, transparent 75%),
+    radial-gradient(ellipse 120px 48px at 50% 84%, color-mix(in oklab, var(--theme-card) 60%, transparent) 40%, transparent 75%),
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 14%, transparent), color-mix(in oklab, var(--theme-secondary) 20%, transparent) 70%);
+}
+
+/* Sakura Otaku: fim de tarde no bairro florido — creme em cima, folhagem embaixo. */
+html[data-estetica="true"][data-appearance="sakura-otaku"] body {
+  background-image:
+    radial-gradient(circle at 20% 10%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 45%),
+    linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--theme-primary) 18%, transparent)),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-card) 45%, transparent), transparent 35%);
+}
+
+/* Blue Melancholy: lago noturno — brilho de lua e raios de luz afundando na água. */
+html[data-estetica="true"][data-appearance="blue-melancholy"] body {
+  background-image:
+    radial-gradient(ellipse 40% 30% at 50% 0%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 75%),
+    linear-gradient(170deg, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 40%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 24%, transparent), color-mix(in oklab, var(--primary) 12%, transparent));
+}
+
+/* Study Night: abajur aceso na mesa — clarão quente no canto, quarto em penumbra. */
+html[data-estetica="true"][data-appearance="study-night"] body {
+  background-image:
+    radial-gradient(circle at 12% 82%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 18%, transparent), transparent 60%);
+}
+
+/* Forest Playlist: raios de sol atravessando a mata escura na diagonal. */
+html[data-estetica="true"][data-appearance="forest-playlist"] body {
+  background-image:
+    linear-gradient(115deg, transparent 12%, color-mix(in oklab, var(--primary) 14%, transparent) 20%, transparent 28%),
+    linear-gradient(115deg, transparent 42%, color-mix(in oklab, var(--primary) 10%, transparent) 50%, transparent 58%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 22%, transparent), color-mix(in oklab, var(--theme-primary) 10%, transparent));
+}
+
+/* Flores Delicadas: buquê no escuro — halos rosados flutuando na penumbra. */
+html[data-estetica="true"][data-appearance="delicate-bloom"] body {
+  background-image:
+    radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--primary) 20%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 75% 70%, color-mix(in oklab, var(--primary) 14%, transparent) 0%, transparent 45%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 20%, transparent), transparent 50%);
+}
+
+/* Daydreamer: pôr do sol de outono — damasco no horizonte, crepúsculo em cima. */
+html[data-estetica="true"][data-appearance="daydreamer"] body {
+  background-image:
+    radial-gradient(ellipse 55% 35% at 50% 100%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 80%),
+    linear-gradient(180deg, color-mix(in oklab, var(--theme-ink) 16%, transparent), transparent 55%),
+    linear-gradient(0deg, color-mix(in oklab, var(--theme-card) 30%, transparent), transparent 30%);
+}
+
 /* Overrides manuais de fonte e balões */
 html[data-reading-font="original"] {
   --reading-font: var(--font-sans);
