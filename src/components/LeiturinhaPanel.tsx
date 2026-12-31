@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CloudLightning,
   CloudRain,
@@ -10,6 +10,7 @@ import {
   Pause,
   Radio,
   Sparkles,
+  Timer,
   Volume2,
   Link2,
   Feather,
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useAppearance } from "@/hooks/use-appearance";
+import { registerYouTubeFrame, youtubeCommand } from "@/lib/youtube-remote";
 import {
   AMBIENT_CHANNELS,
   ASMR_SOUNDS,
@@ -28,6 +30,7 @@ import {
   THEME_RADIOS,
   THEME_RADIO_BY_THEME,
   extractYouTubeId,
+  type LeiturinhaState,
 } from "@/lib/leiturinha";
 import { THEMES } from "@/lib/appearance";
 import { useLeiturinha } from "@/hooks/use-leiturinha";
@@ -52,11 +55,30 @@ const NATURE_IDS = new Set(NATURE_SOUNDS.map((s) => s.id));
 const ASMR_IDS = new Set(ASMR_SOUNDS.map((s) => s.id));
 
 export function LeiturinhaPanel() {
-  const { state, playing, error, toggle, stop, changeVolume, setError, playYouTube } =
-    useLeiturinha();
+  const {
+    state,
+    playing,
+    error,
+    toggle,
+    stop,
+    changeVolume,
+    setError,
+    playYouTube,
+    sleepMinutes,
+    sleepRemaining,
+    setSleepTimer,
+  } = useLeiturinha();
   const preferences = useAppearance();
   const [youtubeUrl, setYoutubeUrl] = useState("");
   const [youtubeError, setYoutubeError] = useState<string | null>(null);
+  const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
+
+  // O player escondido obedece aos mesmos controles do Lumen (volume, mudo,
+  // trilha mais baixa durante a leitura): o gancho comanda o embed.
+  useEffect(() => {
+    registerYouTubeFrame(frame);
+    return () => registerYouTubeFrame(null);
+  }, [frame]);
 
   const themeRadioId = THEME_RADIO_BY_THEME[preferences.theme];
   const themeRadio = useMemo(
@@ -112,7 +134,12 @@ export function LeiturinhaPanel() {
     setYoutubeUrl("");
   };
 
-  const youtubeActive = state.channelId === "youtube" && playing && state.youtubeId;
+  const youtubeNowPlaying = state.channelId === "youtube" && playing && state.youtubeId;
+  // Volume ambiente refletido no player do YouTube (0–100 na escala do embed).
+  useEffect(() => {
+    if (!youtubeNowPlaying) return;
+    youtubeCommand("setVolume", [state.volume]);
+  }, [youtubeNowPlaying, state.volume]);
 
   return (
     <div className="space-y-4">
@@ -176,21 +203,23 @@ export function LeiturinhaPanel() {
           <Button
             type="button"
             size="sm"
-            variant={youtubeActive ? "secondary" : "outline"}
+            variant={youtubeNowPlaying ? "secondary" : "outline"}
             disabled={!youtubeUrl.trim()}
             onClick={handleYouTube}
-            aria-pressed={Boolean(youtubeActive)}
+            aria-pressed={Boolean(youtubeNowPlaying)}
           >
             <Link2 className="size-4" /> Tocar
           </Button>
         </div>
         {youtubeError && <p className="text-xs text-destructive">{youtubeError}</p>}
-        {youtubeActive && state.youtubeId && (
+        {youtubeNowPlaying && state.youtubeId && (
           <div className="space-y-1.5">
-            {/* Player escondido: só o áudio interessa. O loop infinito vem do próprio embed. */}
+            {/* Player escondido: só o áudio interessa. Sem `enablejsapi=1` o embed
+                não aceita comandos de volume e pausa dos controles do Lumen. */}
             <div aria-hidden="true" className="h-0 w-0 overflow-hidden">
               <iframe
-                src={`https://www.youtube.com/embed/${state.youtubeId}?autoplay=1&loop=1&playlist=${state.youtubeId}`}
+                ref={setFrame}
+                src={`https://www.youtube.com/embed/${state.youtubeId}?autoplay=1&loop=1&playlist=${state.youtubeId}&enablejsapi=1`}
                 allow="autoplay; encrypted-media"
                 title="Música do YouTube"
               />
@@ -245,6 +274,37 @@ export function LeiturinhaPanel() {
         />
         <p className="text-xs text-muted-foreground">
           Separado do volume da voz: dá para ouvir música e história ao mesmo tempo.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-sm">
+          <span className="flex items-center gap-2">
+            <Timer className="size-4" /> Timer para dormir
+          </span>
+          {sleepMinutes > 0 && (
+            <span className="tabular-nums text-muted-foreground">
+              {Math.floor(sleepRemaining / 60)}:
+              {String(sleepRemaining % 60).padStart(2, "0")}
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {[0, 15, 30, 60].map((minutes) => (
+            <Button
+              key={minutes}
+              type="button"
+              size="sm"
+              variant={sleepMinutes === minutes ? "default" : "outline"}
+              className="h-7 px-2 text-xs"
+              onClick={() => setSleepTimer(minutes)}
+            >
+              {minutes === 0 ? "Desligado" : `${minutes} min`}
+            </Button>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground">
+          O som desliga sozinho no tempo escolhido — bom para chuva ou fogueira na hora de dormir.
         </p>
       </div>
 

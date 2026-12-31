@@ -10,6 +10,7 @@ import {
 } from "@/lib/voice-options";
 import { speechAction, VoiceCache, VoiceKeyRotation, VoiceSession } from "@/lib/voice-session";
 import { getMasterFactor, registerVolumeSource } from "@/lib/master-volume";
+import { setDucked } from "@/lib/audio-duck";
 import { attachBoostableMedia, detachBoostableMedia, isBoostAttached } from "@/lib/audio-boost";
 
 export type SpeechState = {
@@ -38,6 +39,9 @@ export function useSpeech(keys: string, options: VoiceOptions) {
   const chunksList = useRef<string[]>([]);
   // Ponto de retomada da fala do Google: ao retomar, o loop de trechos pula os anteriores.
   const resumeAtChunk = useRef(0);
+  // Próximo trecho já carregado e pronto para tocar: a emenda entre blocos
+  // fica sem vão porque o play() não espera rede nem decodificação.
+  const nextAudioRef = useRef<HTMLAudioElement | null>(null);
   const chunksRaw = useRef<string | null>(null);
   const chunksOverride = useRef<VoiceOptions["reading"] | undefined>(undefined);
   const stop = useCallback(() => {
@@ -46,6 +50,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     release.current = null;
     audioRef.current?.pause();
     audioRef.current = null;
+    nextAudioRef.current = null;
     window.speechSynthesis?.cancel();
     sentencesList.current = [];
     sentenceIndex.current = 0;
@@ -54,6 +59,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     resumeAtChunk.current = 0;
     chunksRaw.current = null;
     chunksOverride.current = undefined;
+    setDucked(false);
     setState(IDLE);
   }, []);
   useEffect(() => {
@@ -82,6 +88,8 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       return;
     }
     const ticket = session.current.start();
+    // Trilha do Leiturinha abaixa enquanto a voz lê (e volta no fim/parada).
+    setDucked(true);
     const spoken = text;
     // Contexto = mensagem inteira (emoção); fala = só o que será lido.
     const contextText = readingText(raw, "full");
@@ -179,7 +187,10 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     }
 
     if (options.mode === "device" || !keys.trim()) {
-      if (await device(text)) return;
+      if (await device(text)) {
+        setDucked(false);
+        return;
+      }
       if (!keys.trim()) {
         toast.error("Este navegador não tem voz de leitura. Adicione uma chave do Google em Ajustes.");
         return;
@@ -269,21 +280,23 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         const blob = prepared ? (await prepared) ?? (await loadChunk(chunk)) : await loadChunk(chunk);
         prepared = null;
         if (!ticket.current()) return;
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
+        // Reaproveita o áudio do próximo trecho já carregado, quando é este bloco.
+        const audio = nextAudioRef.current ?? new Audio(URL.createObjectURL(blob));
+        nextAudioRef.current = null;
         audio.playbackRate = options.rate;
         // Blob de mesma origem: entra no grafo amplificado (acima de 100% de verdade).
         audio.volume = attachBoostableMedia(audio) ? 1 : Math.min(1, getMasterFactor());
         audioRef.current = audio;
         const finished = new Promise<boolean>((resolve, reject) => {
           let released = false;
+          const url = audio.src;
           const cleanup = () => {
             if (released) return;
             released = true;
             audio.onended = null;
             audio.onerror = null;
             detachBoostableMedia(audio);
-            URL.revokeObjectURL(url);
+            if (url.startsWith("blob:")) URL.revokeObjectURL(url);
           };
           release.current = () => {
             cleanup();
@@ -310,7 +323,17 @@ export function useSpeech(keys: string, options: VoiceOptions) {
           source: "google",
         });
         const next = chunks[index + 1];
-        if (next && ticket.current()) prepared = loadChunk(next).catch(() => null);
+        if (next && ticket.current()) {
+          prepared = loadChunk(next).catch(() => null);
+          // Já deixa o próximo áudio decodificado e pronto: emenda sem vão.
+          void prepared.then((blob) => {
+            if (!blob || !ticket.current()) return;
+            const ready = new Audio(URL.createObjectURL(blob));
+            ready.playbackRate = options.rate;
+            ready.load();
+            nextAudioRef.current = ready;
+          });
+        }
         resumeAtChunk.current = index + 1;
         if (!(await completion)) {
           if (ticket.current()) {
@@ -327,6 +350,8 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         release.current = null;
         audioRef.current?.pause();
         audioRef.current = null;
+        nextAudioRef.current = null;
+        setDucked(false);
         if (await device(chunks.slice(index).join(" ")))
           toast.message("Usando a voz pt-BR do aparelho; Google indisponível.");
         else {
@@ -336,7 +361,10 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         return;
       }
     }
-    if (ticket.current()) setState(IDLE);
+    if (ticket.current()) {
+      setDucked(false);
+      setState(IDLE);
+    }
   }
 
   function togglePause() {

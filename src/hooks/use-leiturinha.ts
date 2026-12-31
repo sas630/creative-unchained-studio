@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { registerVolumeSource, getMasterFactor } from "@/lib/master-volume";
 import { attachBoostableNode, sharedContext } from "@/lib/audio-boost";
+import { getDuckFactor, registerDuckListener } from "@/lib/audio-duck";
+import { youtubeCommand } from "@/lib/youtube-remote";
 import {
   AMBIENT_CHANNELS,
   ASMR_SOUNDS,
@@ -289,7 +291,9 @@ function startSynthetic(
   const shared = sharedContext();
   const ctx = shared ?? new AudioCtor();
   const master = ctx.createGain();
-  master.gain.value = volume / 100;
+  // Entrada suave: sobe até o volume pedido sem estalo.
+  master.gain.setValueAtTime(0.0001, ctx.currentTime);
+  master.gain.setTargetAtTime(Math.max(volume / 100, 0), ctx.currentTime, 0.15);
   const boosted = shared ? attachBoostableNode(master) : false;
   if (!boosted) master.connect(ctx.destination);
   const nodes =
@@ -312,26 +316,34 @@ function startSynthetic(
     boosted,
     nodes,
     stop: () => {
-      for (const node of nodes) {
-        try {
-          (node as AudioBufferSourceNode & OscillatorNode).stop?.();
-        } catch {
-          // Nó já parado: segue o fechamento.
-        }
-        try {
-          node.disconnect();
-        } catch {
-          // Nó já desconectado.
-        }
-      }
+      // Saída suave: o som desce antes dos nós pararem, sem estalo.
       try {
-        master.disconnect();
+        master.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
       } catch {
-        // Já desconectado.
+        // Sem rampa disponível: para direto.
       }
-      // Contexto próprio (sem amplificação disponível) morre com o som;
-      // o compartilhado fica vivo para as próximas fontes.
-      if (!shared) void ctx.close();
+      window.setTimeout(() => {
+        for (const node of nodes) {
+          try {
+            (node as AudioBufferSourceNode & OscillatorNode).stop?.();
+          } catch {
+            // Nó já parado: segue o fechamento.
+          }
+          try {
+            node.disconnect();
+          } catch {
+            // Nó já desconectado.
+          }
+        }
+        try {
+          master.disconnect();
+        } catch {
+          // Já desconectado.
+        }
+        // Contexto próprio (sem amplificação disponível) morre com o som;
+        // o compartilhado fica vivo para as próximas fontes.
+        if (!shared) void ctx.close();
+      }, 500);
     },
   };
 }
@@ -341,6 +353,10 @@ function isSyntheticKind(kind: string): kind is SyntheticSound["kind"] {
 }
 
 let ambientVolume = 50;
+// Paradas iniciadas pelo próprio app são marcadas aqui: o evento de pausa
+// do navegador só vira aviso quando a parada veio de fora (ligação, outro app).
+let stopping = false;
+let streamGen = 0;
 
 export function useLeiturinha() {
   const [state, setState] = useState<LeiturinhaState>(() => {
@@ -353,6 +369,10 @@ export function useLeiturinha() {
   });
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sleepMinutes, setSleepMinutes] = useState(0);
+  const [sleepRemaining, setSleepRemaining] = useState(0);
+  const sleepFired = useRef(false);
+  const youtubeActive = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
 
@@ -367,6 +387,13 @@ export function useLeiturinha() {
   useEffect(() => {
     if (offlineBound) return;
     offlineBound = true;
+    // Interrupção no celular (ligação, outro app): avisa em vez de calar sem
+    // explicação; paradas iniciadas pelo app passam pela marca `stopping`.
+    getAudio().addEventListener("pause", () => {
+      if (stopping) return;
+      setPlaying(false);
+      setError("O som parou porque outro app usou o áudio. Toque nele de novo para retomar.");
+    });
     // Internet caiu: para com aviso amigável; a leitura por voz não é afetada.
     window.addEventListener("offline", () => {
       const current = getAudio();
@@ -376,6 +403,7 @@ export function useLeiturinha() {
         return;
       }
       if (hasStream && !current.paused) {
+        stopping = true;
         current.pause();
         current.removeAttribute("src");
         current.load();
@@ -386,6 +414,12 @@ export function useLeiturinha() {
   }, []);
 
   const stop = () => {
+    stopping = true;
+    streamGen += 1;
+    if (youtubeActive.current) {
+      youtubeActive.current = false;
+      youtubeCommand("pauseVideo");
+    }
     const current = getAudio();
     current.pause();
     current.removeAttribute("src");
@@ -400,7 +434,9 @@ export function useLeiturinha() {
 
   const play = (channelId: string, sourceIndex = 0) => {
     stop();
+    stopping = false;
     ambientVolume = stateRef.current.volume;
+    const generation = streamGen;
     const nature = [...NATURE_SOUNDS, ...ASMR_SOUNDS].find((s) => s.id === channelId);
     if (nature) {
       const engine = startSynthetic(nature.kind, stateRef.current.volume);
@@ -434,13 +470,21 @@ export function useLeiturinha() {
     }
     const current = getAudio();
     current.src = source;
-    current.volume = stateRef.current.volume / 100;
     current.loop = true;
+    const duck = getDuckFactor();
+    current.volume = Math.min(1, (stateRef.current.volume / 100) * getMasterFactor() * duck);
     setError(null);
     current
       .play()
-      .then(() => setPlaying(true))
+      .then(() => {
+        if (generation !== streamGen) return;
+        setPlaying(true);
+        // Rádios de outros servidores ficam de fora do grafo amplificado:
+        // sem cabeçalho CORS, roteá-las pelo grafo as silenciaria.
+        startWatchdog(channelId, generation);
+      })
       .catch(() => {
+        if (generation !== streamGen) return;
         if (sourceIndex + 1 < sources.length) {
           play(channelId, sourceIndex + 1);
           return;
@@ -448,6 +492,32 @@ export function useLeiturinha() {
         setPlaying(false);
         setError("Não consegui tocar agora. Toque novamente em alguns segundos.");
       });
+  };
+
+  // Vigia da rádio: se o fluxo engasgar (trava sem fim nem erro), troca
+  // para o servidor reserva; sem reserva, avisa com mensagem amigável.
+  const watchdog = (channelId: string, generation: number) => {
+    const current = getAudio();
+    if (generation !== streamGen) return;
+    if (!current.paused && current.currentTime > 0 && current.readyState < 2) {
+      stopping = true;
+      current.pause();
+      const channel =
+        AMBIENT_CHANNELS.find((c) => c.id === channelId) ??
+        THEME_RADIOS.find((c) => c.id === channelId);
+      const hasFallback = Boolean(channel?.fallbackUrl);
+      if (hasFallback) {
+        play(channelId, 1);
+        return;
+      }
+      setPlaying(false);
+      setError("A rádio parou de responder. Toque nela de novo para retomar.");
+      return;
+    }
+    window.setTimeout(() => watchdog(channelId, generation), 10_000);
+  };
+  const startWatchdog = (channelId: string, generation: number) => {
+    window.setTimeout(() => watchdog(channelId, generation), 10_000);
   };
 
   const toggle = (channelId: string) => {
@@ -461,36 +531,89 @@ export function useLeiturinha() {
 
   const playYouTube = (videoId: string) => {
     stop();
+    stopping = false;
+    youtubeActive.current = true;
     setState((prev) => ({ ...prev, channelId: "youtube", youtubeId: videoId }));
     setError(null);
     setPlaying(true);
   };
 
+  // Timer para dormir: desliga o som sozinho nos minutos escolhidos.
+  const setSleepTimer = (minutes: number) => {
+    setSleepMinutes(minutes);
+    setSleepRemaining(minutes * 60);
+    sleepFired.current = false;
+    if (!minutes) {
+      setSleepRemaining(0);
+      return;
+    }
+    if (!playing && !youtubeActive.current) return;
+    setError(null);
+  };
+
+  useEffect(() => {
+    if (!sleepMinutes) return;
+    const interval = window.setInterval(() => {
+      setSleepRemaining((prev) => {
+        if (prev <= 1) {
+          if (!sleepFired.current) {
+            sleepFired.current = true;
+            stop();
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sleepMinutes > 0]);
+
+  const applyVolumes = (volume: number) => {
+    const factor = getMasterFactor();
+    const duck = getDuckFactor();
+    getAudio().volume = Math.min(1, (volume / 100) * factor * duck);
+    if (synthetic) {
+      synthetic.master.gain.value = synthetic.boosted
+        ? volume / 100 * duck
+        : Math.min(1, (volume / 100) * factor * duck);
+    }
+    // YouTube acompanha o mesmo volume efetivo (0–100 na escala do embed).
+    youtubeCommand("setVolume", [Math.round(Math.min(1, factor * duck) * volume)]);
+  };
+
   const changeVolume = (volume: number) => {
     setState((prev) => ({ ...prev, volume }));
     lastSetVolume.current = volume;
-    const factor = getMasterFactor();
-    getAudio().volume = Math.min(1, (volume / 100) * factor);
-    if (synthetic) {
-      synthetic.master.gain.value = synthetic.boosted
-        ? volume / 100
-        : Math.min(1, (volume / 100) * factor);
-    }
+    applyVolumes(volume);
   };
 
   // Volume mestre: multiplica o volume individual em tempo real (incluindo agora).
   const lastSetVolume = useRef(50);
   useEffect(() => {
     const apply = (factor: number) => {
-      getAudio().volume = Math.min(1, (lastSetVolume.current / 100) * factor);
-      if (synthetic) {
-        synthetic.master.gain.value = synthetic.boosted
-          ? lastSetVolume.current / 100
-          : Math.min(1, (lastSetVolume.current / 100) * factor);
-      }
+      applyVolumes(lastSetVolume.current);
+      void factor;
     };
     return registerVolumeSource(apply);
   }, []);
 
-  return { state, playing, error, toggle, stop, changeVolume, setError, playYouTube };
+  // Ducking: a trilha abaixa enquanto a voz lê e volta quando a leitura acaba.
+  useEffect(() => {
+    return registerDuckListener(() => applyVolumes(lastSetVolume.current));
+  }, []);
+
+  return {
+    state,
+    playing,
+    error,
+    toggle,
+    stop,
+    changeVolume,
+    setError,
+    playYouTube,
+    sleepMinutes,
+    sleepRemaining,
+    setSleepTimer,
+  };
 }
