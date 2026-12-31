@@ -215,12 +215,12 @@ export const AESTHETIC_WALLPAPERS: Record<string, ThemeWallpaperSet> = {
     ["bg-258", "Ponto de ônibus em pintura"],
     ["bg-027", "Galeria coberta com luzes coloridas"],
   ]),
-  weirdcore: set(anibg("ancient-ruins"), [
-    ["bg-345", "Ruínas cobertas de musgo"],
-    ["bg-431", "Círculo de pedras alpino"],
-    ["bg-340", "Pátio de castelo de pedra"],
-    ["bg-383", "Ruínas submersas"],
-    ["bg-377", "Taverna de madeira junto ao mar"],
+  weirdcore: set(anibg("subway-station"), [
+    ["bg-403", "Plataforma curva do metrô"],
+    ["bg-044", "Hall de catracas vazio"],
+    ["bg-149", "Escadaria da estação"],
+    ["bg-360", "Corredor escolar dos anos 90"],
+    ["bg-366", "Escadas rolantes do metrô"],
   ]),
   animecore: set(anibg("classroom"), [
     ["bg-001", "Sala de aula junto à janela"],
