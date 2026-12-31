@@ -16,6 +16,14 @@ const FX_BY_THEME: Partial<Record<ThemeId, Exclude<AmbientFxKind, null>>> = {
   angelic: "leaves",
   anime: "leaves",
   scrapbook: "leaves",
+  // Vidro escorrendo: gotas reais deslizando, nas vibes de chuva e nas liminares de água.
+  "rainy-mono": "glass",
+  "rainy-mono-estetica": "glass",
+  poolrooms: "waves",
+  "frutiger-aero": "waves",
+  "tropical-core": "waves",
+  "dream-core": "waves",
+  dreamcore: "waves",
 };
 
 const COLORS_BY_FX: Record<
@@ -30,6 +38,9 @@ const COLORS_BY_FX: Record<
 };
 
 export function ambientFxKindFor(theme: ThemeId): AmbientFxKind {
+  const fx = FX_BY_THEME[theme];
+  if (fx) return fx;
+  // Duplicatas Estéticas herdam o efeito da vibe original.
   return FX_BY_THEME[cssThemeId(theme)] ?? null;
 }
 
