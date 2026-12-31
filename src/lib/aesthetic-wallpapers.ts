@@ -7,6 +7,13 @@ function scene(sceneId: string, title: string, sourcePage: string): ThemeWallpap
   };
 }
 
+function illustratedScene(sceneId: string, title: string, image: string): ThemeWallpaperSet {
+  return {
+    sourcePage: image,
+    scenes: [{ scene: sceneId, title, image }],
+  };
+}
+
 export const AESTHETIC_WALLPAPERS: Record<string, ThemeWallpaperSet> = {
   juminocore: scene("bg-164", "Mesa de estudos pintada", "https://anibg.com/backgrounds/study/"),
   "heiseiretro-core": scene("bg-022", "Quarto retrô de janela ampla", "https://anibg.com/backgrounds/bedroom/"),
@@ -46,16 +53,64 @@ export const AESTHETIC_WALLPAPERS: Record<string, ThemeWallpaperSet> = {
   webcore: scene("bg-271", "Sala retrô com TV de tubo", "https://anibg.com/backgrounds/living-room/"),
   "liminal-space": scene("bg-237", "Travessia molhada entre torres", "https://anibg.com/backgrounds/city-street/"),
   arcadecore: scene("bg-338", "Barracas de festival", "https://anibg.com/backgrounds/festival/"),
-  "coffee-collage-estetica": scene("bg-041", "Confeitaria vintage", "https://anibg.com/backgrounds/cafe/"),
-  "rainy-mono-estetica": scene("bg-415", "Corredor da escola na chuva", "https://anibg.com/backgrounds/school-hallway/"),
-  "cherry-mono-estetica": scene("bg-119", "Ponte florida", "https://anibg.com/backgrounds/cherry-blossom/"),
-  "mono-cats-estetica": scene("bg-278", "Sala com vista da baía", "https://anibg.com/backgrounds/living-room/"),
-  "winter-collage-estetica": scene("bg-437", "Vila congelada à beira do lago", "https://anibg.com/backgrounds/snowy-village/"),
-  "kawaii-pop-estetica": scene("bg-352", "Escadarias do santuário na neve", "https://anibg.com/backgrounds/snowy-village/"),
-  "sakura-otaku-estetica": scene("bg-167", "Fosso do castelo florido", "https://anibg.com/backgrounds/cherry-blossom/"),
-  "blue-melancholy-estetica": scene("bg-054", "Cais do porto de pesca", "https://anibg.com/backgrounds/beach/"),
-  "study-night-estetica": scene("bg-218", "Café à moda antiga", "https://anibg.com/backgrounds/cafe/"),
-  "forest-playlist-estetica": scene("bg-160", "Riacho da montanha", "https://anibg.com/backgrounds/forest/"),
-  "delicate-bloom-estetica": scene("bg-008", "Praia vazia de verão", "https://anibg.com/backgrounds/beach/"),
-  "daydreamer-estetica": scene("bg-184", "Quarto ao entardecer", "https://anibg.com/backgrounds/bedroom/"),
+  "coffee-collage-estetica": illustratedScene(
+    "local-coffee-collage-estetica",
+    "Café anime em colagem quente",
+    "/scenes/coffee-collage.svg",
+  ),
+  "rainy-mono-estetica": illustratedScene(
+    "local-rainy-mono-estetica",
+    "Cidade anime em preto e branco sob a chuva",
+    "/scenes/rainy-mono.svg",
+  ),
+  "cherry-mono-estetica": illustratedScene(
+    "local-cherry-mono-estetica",
+    "Cherry anime em preto, branco e estrelas",
+    "/scenes/cherry-mono.svg",
+  ),
+  "mono-cats-estetica": illustratedScene(
+    "local-mono-cats-estetica",
+    "Gatinhos anime monocromáticos",
+    "/scenes/mono-cats.svg",
+  ),
+  "winter-collage-estetica": illustratedScene(
+    "local-winter-collage-estetica",
+    "Inverno anime em recortes de papel",
+    "/scenes/winter-collage.svg",
+  ),
+  "kawaii-pop-estetica": illustratedScene(
+    "local-kawaii-pop-estetica",
+    "Kawaii anime em tons pastel",
+    "/scenes/kawaii-pop.svg",
+  ),
+  "sakura-otaku-estetica": illustratedScene(
+    "local-sakura-otaku-estetica",
+    "Sakura anime entre flores e folhagens",
+    "/scenes/sakura-otaku.svg",
+  ),
+  "blue-melancholy-estetica": illustratedScene(
+    "local-blue-melancholy-estetica",
+    "Flores azuis anime à luz da lua",
+    "/scenes/blue-melancholy.svg",
+  ),
+  "study-night-estetica": illustratedScene(
+    "local-study-night-estetica",
+    "Study Night anime na estação",
+    "/scenes/study-night.svg",
+  ),
+  "forest-playlist-estetica": illustratedScene(
+    "local-forest-playlist-estetica",
+    "Playlist anime no verde da floresta",
+    "/scenes/forest-playlist.svg",
+  ),
+  "delicate-bloom-estetica": illustratedScene(
+    "local-delicate-bloom-estetica",
+    "Buquê anime delicado em fundo escuro",
+    "/scenes/delicate-bloom.svg",
+  ),
+  "daydreamer-estetica": illustratedScene(
+    "local-daydreamer-estetica",
+    "Daydreamer anime em colagem de sonhos",
+    "/scenes/daydreamer.svg",
+  ),
 };

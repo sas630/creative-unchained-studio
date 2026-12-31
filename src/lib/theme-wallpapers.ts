@@ -362,7 +362,7 @@ const THEME_WALLPAPER_BASES: Record<BaseThemeId, ThemeWallpaperSet> = {
   },
 };
 
-// As versões "Estética" usam cenas fotográficas próprias, sem repetir a imagem do tema base.
+// As versões "Estética" usam cenas ilustradas próprias, inspiradas no tema base.
 export const THEME_WALLPAPERS = {
   ...THEME_WALLPAPER_BASES,
   ...AESTHETIC_WALLPAPERS,
