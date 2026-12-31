@@ -1,46 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f5b36"/>
-      <stop offset="0.45" stop-color="#6f9a5e"/>
-      <stop offset="0.75" stop-color="#e8d7bc"/>
-      <stop offset="1" stop-color="#f5eee8"/>
-    </linearGradient>
-  </defs>
-  <rect width="1600" height="900" fill="url(#sky)"/>
-  <circle cx="1150" cy="560" r="90" fill="#f2d7a0" opacity="0.9"/>
-  <g stroke="#2f5b36" stroke-width="26" fill="none" stroke-linecap="round">
-    <path d="M180 900 Q 220 560 140 320"/>
-    <path d="M300 900 Q 330 620 430 400"/>
-  </g>
-  <g fill="#e58ea0">
-    <ellipse cx="120" cy="300" rx="70" ry="34" transform="rotate(-18 120 300)"/>
-    <ellipse cx="230" cy="380" rx="60" ry="30" transform="rotate(14 230 380)"/>
-    <ellipse cx="440" cy="390" rx="64" ry="32" transform="rotate(-10 440 390)"/>
-    <ellipse cx="330" cy="470" rx="52" ry="26" transform="rotate(20 330 470)"/>
-  </g>
-  <g fill="#d97a90" opacity="0.8">
-    <ellipse cx="80" cy="430" rx="46" ry="24" transform="rotate(24 80 430)"/>
-    <ellipse cx="520" cy="330" rx="44" ry="22" transform="rotate(-24 520 330)"/>
-  </g>
-  <g fill="#e58ea0" opacity="0.85">
-    <ellipse cx="1220" cy="120" rx="54" ry="26" transform="rotate(12 1220 120)"/>
-    <ellipse cx="1360" cy="200" rx="46" ry="22" transform="rotate(-16 1360 200)"/>
-    <ellipse cx="1120" cy="230" rx="40" ry="20" transform="rotate(-6 1120 230)"/>
-  </g>
-  <g fill="#e58ea0" opacity="0.5">
-    <ellipse cx="700" cy="160" rx="36" ry="18" transform="rotate(-10 700 160)"/>
-    <ellipse cx="860" cy="90" rx="30" ry="15" transform="rotate(18 860 90)"/>
-  </g>
-  <g fill="#171717" opacity="0.85">
-    <rect x="900" y="700" width="300" height="200" rx="8"/>
-  </g>
-  <g fill="#e8d7bc" opacity="0.9">
-    <rect x="930" y="730" width="70" height="90" rx="4"/>
-    <rect x="1020" y="730" width="70" height="90" rx="4"/>
-    <rect x="1110" y="730" width="60" height="90" rx="4"/>
-  </g>
-  <g fill="#171717" opacity="0.6">
-    <circle cx="640" cy="780" r="5"/><circle cx="700" cy="820" r="4"/><circle cx="760" cy="770" r="4"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#f3e7d8"/><stop offset="1" stop-color="#bdc69a"/></linearGradient><pattern id="pixel" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#f3c0c6"/><rect width="15" height="15" fill="#fff0e6"/><rect x="15" y="15" width="15" height="15" fill="#fff0e6"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#room)"/><path d="M0 0h470v1000H0Z" fill="#315c44" opacity=".93"/><g fill="#78a66f"><ellipse cx="90" cy="170" rx="90" ry="42" transform="rotate(-35 90 170)"/><ellipse cx="230" cy="300" rx="120" ry="52" transform="rotate(28 230 300)"/><ellipse cx="130" cy="540" rx="100" ry="40" transform="rotate(-25 130 540)"/><ellipse cx="370" cy="680" rx="110" ry="44" transform="rotate(20 370 680)"/></g>
+<g transform="translate(720 120)"><rect width="620" height="580" rx="14" fill="#a66b57" opacity=".45"/><path d="M28 35h565v500H28Z" fill="#f9efe3" stroke="#704c3f" stroke-width="12"/><g fill="#c76e78"><rect x="70" y="70" width="100" height="150"/><rect x="192" y="70" width="100" height="150"/><rect x="314" y="70" width="100" height="150"/><rect x="436" y="70" width="100" height="150"/><rect x="70" y="250" width="100" height="150"/><rect x="192" y="250" width="100" height="150"/><rect x="314" y="250" width="100" height="150"/><rect x="436" y="250" width="100" height="150"/></g><g fill="#fff0e6"><path d="M105 110h30v85h-30zM227 110h30v85h-30zM349 110h30v85h-30zM471 110h30v85h-30zM105 290h30v85h-30zM227 290h30v85h-30zM349 290h30v85h-30zM471 290h30v85h-30z"/></g></g>
+<g transform="translate(485 430)"><path d="M120 80q70-100 140 0l-20 250H140Z" fill="#e9b3b1" stroke="#4b3c3b" stroke-width="12"/><circle cx="190" cy="95" r="82" fill="#f6d0c2" stroke="#4b3c3b" stroke-width="12"/><path d="M110 95q75-150 160 0" fill="#473738" stroke="#4b3c3b" stroke-width="12"/><circle cx="160" cy="112" r="10"/><circle cx="220" cy="112" r="10"/><path d="M163 155q28 22 54 0" fill="none" stroke="#9e5e67" stroke-width="8"/><path d="M130 330q60 80 120 0" fill="none" stroke="#4b3c3b" stroke-width="12"/></g>
+<g transform="translate(1120 730)"><rect width="330" height="170" fill="url(#pixel)" stroke="#4d3c39" stroke-width="12"/><path d="M75 120q88-190 180 0" fill="none" stroke="#4d3c39" stroke-width="13"/><circle cx="160" cy="65" r="40" fill="#f2c0b9" stroke="#4d3c39" stroke-width="9"/></g>
+<g fill="#e48b9b"><ellipse cx="560" cy="180" rx="48" ry="21" transform="rotate(-30 560 180)"/><ellipse cx="610" cy="220" rx="40" ry="18" transform="rotate(20 610 220)"/><ellipse cx="1390" cy="420" rx="50" ry="22" transform="rotate(-20 1390 420)"/></g><text x="520" y="900" font-family="Georgia" font-size="42" fill="#4b3c39" letter-spacing="8">SAKURA / OTAKU ROOM</text>
 </svg>

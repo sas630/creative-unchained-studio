@@ -1,42 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="forest" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#080b09"/>
-      <stop offset="0.6" stop-color="#0d3325"/>
-      <stop offset="1" stop-color="#17472c"/>
-    </linearGradient>
-    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9fd4a8" stop-opacity="0.4"/>
-      <stop offset="1" stop-color="#9fd4a8" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="1600" height="900" fill="url(#forest)"/>
-  <polygon points="500,0 700,0 900,900 620,900" fill="url(#ray)"/>
-  <polygon points="1000,0 1120,0 1400,900 1200,900" fill="url(#ray)" opacity="0.7"/>
-  <polygon points="180,0 260,0 420,900 280,900" fill="url(#ray)" opacity="0.5"/>
-  <g stroke="#0a1f14" stroke-width="34" fill="none" stroke-linecap="round">
-    <path d="M240 900 Q 260 500 180 140"/>
-    <path d="M760 900 Q 780 560 720 220"/>
-    <path d="M1380 900 Q 1360 540 1460 180"/>
-  </g>
-  <g fill="#2f7044" opacity="0.9">
-    <ellipse cx="170" cy="130" rx="130" ry="46" transform="rotate(-16 170 130)"/>
-    <ellipse cx="700" cy="210" rx="120" ry="42" transform="rotate(12 700 210)"/>
-    <ellipse cx="1460" cy="170" rx="130" ry="44" transform="rotate(-8 1460 170)"/>
-  </g>
-  <g fill="#3d8a52" opacity="0.7">
-    <ellipse cx="420" cy="90" rx="100" ry="36" transform="rotate(20 420 90)"/>
-    <ellipse cx="1080" cy="80" rx="110" ry="38" transform="rotate(-18 1080 80)"/>
-  </g>
-  <g fill="#d8d6bb" opacity="0.85">
-    <path d="M640 700 q14 -34 34 0 q-2 26 -17 40 q-15 -14 -17 -40z"/>
-    <path d="M700 640 q10 -24 24 0 q-2 18 -12 28 q-10 -10 -12 -28z" opacity="0.7"/>
-  </g>
-  <g fill="#2f7044" opacity="0.8">
-    <ellipse cx="320" cy="820" rx="90" ry="30"/>
-    <ellipse cx="1240" cy="850" rx="110" ry="34"/>
-  </g>
-  <g fill="#d8d6bb" opacity="0.5">
-    <circle cx="860" cy="500" r="3"/><circle cx="940" cy="560" r="2.5"/><circle cx="760" cy="620" r="2.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="forest" x2="0" y2="1"><stop stop-color="#06130f"/><stop offset=".58" stop-color="#0c3322"/><stop offset="1" stop-color="#6d814b"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="1600" height="1000" fill="url(#forest)"/><path d="M0 0q200 100 310 0t300 0 300 0 390 0 300 0v210q-200-80-390 0t-380 0-380 0-450 0Z" fill="#17442b"/><path d="M0 790q300-270 600 0t600 0 400 0v210H0Z" fill="#071711"/>
+<g transform="translate(900 90)"><rect width="580" height="330" fill="#090f0d" stroke="#89aa70" stroke-width="8"/><rect x="42" y="44" width="496" height="170" fill="#1b4d32"/><path d="M42 185q100-140 230-20t266-60v109H42Z" fill="#4c8a55"/><text x="55" y="91" font-family="Arial" font-size="27" fill="#e0e7c8" letter-spacing="4">FOREST PLAYLIST</text><g fill="#b7d48b"><circle cx="465" cy="83" r="20"/><path d="M463 76l14 9-14 9z" fill="#102318"/></g><text x="70" y="270" font-family="Arial" font-size="23" fill="#afc69e">IN THE NIGHT / LOST IN THE GREEN</text></g>
+<g transform="translate(370 300)"><rect width="500" height="370" fill="#18251c" stroke="#b0bd88" stroke-width="7"/><rect x="30" y="30" width="440" height="185" fill="#315c3b"/><path d="M30 180q160-180 280-35t160-80v150H30Z" fill="#83a566"/><rect x="194" y="125" width="90" height="88" fill="#15221a"/><path d="M186 130l53-40 53 40" fill="#5a3c34"/><g fill="#d6e1b4"><rect x="210" y="145" width="18" height="25"/><rect x="244" y="145" width="18" height="25"/></g><text x="58" y="270" font-family="Georgia" font-size="31" fill="#d8e3b9">forest station</text><text x="58" y="315" font-family="Arial" font-size="20" fill="#afc69e" letter-spacing="5">EARLY MORNING / GREEN LIGHT</text></g>
+<g transform="translate(105 650)"><path d="M0 80q80-140 160 0v160H0Z" fill="#263f2c" stroke="#bdce99" stroke-width="9"/><circle cx="80" cy="80" r="55" fill="#819f68"/><path d="M42 79q38-55 76 0" fill="none" stroke="#d5e3bb" stroke-width="8"/><circle cx="62" cy="85" r="7" fill="#173021"/><circle cx="98" cy="85" r="7" fill="#173021"/><path d="M66 115q15 12 29 0" fill="none" stroke="#173021" stroke-width="6"/></g>
+<g transform="translate(1220 620)"><ellipse cx="120" cy="200" rx="125" ry="32" fill="#c9d89b" opacity=".5"/><path d="M25 80h190v130q-20 45-95 45t-95-45Z" fill="#d4d5b3" stroke="#0a1710" stroke-width="11"/><ellipse cx="120" cy="80" rx="95" ry="28" fill="#78a26a" stroke="#0a1710" stroke-width="11"/></g>
+<g fill="#9fc27f" opacity=".75"><ellipse cx="90" cy="180" rx="70" ry="23" transform="rotate(-35 90 180)"/><ellipse cx="1450" cy="560" rx="100" ry="28" transform="rotate(30 1450 560)"/><ellipse cx="300" cy="120" rx="80" ry="24" transform="rotate(22 300 120)"/></g><text x="90" y="925" font-family="Arial" font-size="34" fill="#cbdba9" letter-spacing="9">QUIET ROADS / SOFT SONGS</text>
 </svg>

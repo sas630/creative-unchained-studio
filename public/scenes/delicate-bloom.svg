@@ -1,36 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="b1" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#d58b96" stop-opacity="0.75"/>
-      <stop offset="1" stop-color="#d58b96" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="b2" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#a36b78" stop-opacity="0.6"/>
-      <stop offset="1" stop-color="#a36b78" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1600" height="900" fill="#050505"/>
-  <circle cx="480" cy="300" r="330" fill="url(#b1)"/>
-  <circle cx="1180" cy="560" r="380" fill="url(#b2)"/>
-  <circle cx="900" cy="140" r="220" fill="url(#b2)" opacity="0.6"/>
-  <g fill="#5b2933">
-    <path d="M540 470 q60 -80 140 -50 q70 26 60 100 q-8 66 -80 96 l-70 26 q-64 -44 -70 -104 q-4 -44 20 -68z" opacity="0.9"/>
-    <path d="M610 520 q40 -30 90 -12" stroke="#e9e4da" stroke-width="5" fill="none" opacity="0.5"/>
-  </g>
-  <g stroke="#a36b78" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85">
-    <path d="M840 700 q60 -40 120 -6"/>
-    <path d="M380 720 q40 -60 100 -40"/>
-  </g>
-  <g fill="#e9e4da" opacity="0.8">
-    <ellipse cx="1120" cy="260" rx="46" ry="18" transform="rotate(-18 1120 260)"/>
-    <ellipse cx="1190" cy="300" rx="38" ry="15" transform="rotate(20 1190 300)"/>
-    <path d="M1130 290 q-8 40 10 70" stroke="#e9e4da" stroke-width="5" fill="none"/>
-  </g>
-  <g fill="#d58b96" opacity="0.9">
-    <circle cx="300" cy="160" r="5"/><circle cx="1340" cy="180" r="4"/><circle cx="1420" cy="760" r="5"/>
-    <circle cx="220" cy="780" r="4"/><circle cx="980" cy="820" r="4"/>
-  </g>
-  <g fill="#e9e4da" opacity="0.5">
-    <circle cx="200" cy="420" r="2.5"/><circle cx="760" cy="90" r="2.5"/><circle cx="1260" cy="640" r="2.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="black" x2="0" y2="1"><stop stop-color="#080909"/><stop offset="1" stop-color="#262125"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="1600" height="1000" fill="url(#black)"/><circle cx="1300" cy="190" r="190" fill="#d58b96" opacity=".12" filter="url(#glow)"/><g fill="#f6e9e3"><circle cx="114" cy="115" r="6"/><circle cx="280" cy="220" r="5"/><circle cx="1380" cy="580" r="6"/><circle cx="1260" cy="820" r="4"/></g>
+<g transform="translate(560 110)"><path d="M210 690q-160-170-40-310t285-40q130 100 25 350Z" fill="#cbb1a8" stroke="#efe7df" stroke-width="9"/><path d="M240 620q-105-160 22-290 170 65 176 290Z" fill="#dad0c6" stroke="#efe7df" stroke-width="9"/><g fill="#a85d6e" stroke="#efe7df" stroke-width="7"><path d="M240 420q-105-100-35-170 90 7 95 110Z"/><path d="M350 350q-30-130 65-137 74 72-20 160Z"/><path d="M450 470q-20-145 78-139 52 84-42 162Z"/><path d="M245 565q-92-90-25-150 83 11 90 100Z"/></g><path d="M205 700q180-60 345 0" fill="none" stroke="#f6f0ea" stroke-width="9"/><path d="M230 650q-95 180-180 210M540 670q100 120 160 190" fill="none" stroke="#d0a9a3" stroke-width="15"/></g>
+<g transform="translate(120 330)"><circle cx="180" cy="180" r="140" fill="#d9d0ce" opacity=".23" stroke="#f3e7e0" stroke-width="8"/><circle cx="180" cy="180" r="96" fill="#171417" stroke="#f3e7e0" stroke-width="6"/><path d="M130 178q50-68 100 0" fill="none" stroke="#d58b96" stroke-width="10"/><circle cx="150" cy="192" r="12" fill="#f3e7e0"/><circle cx="210" cy="192" r="12" fill="#f3e7e0"/><path d="M155 240q27 20 52 0" fill="none" stroke="#f3e7e0" stroke-width="8"/></g>
+<g transform="translate(1120 640) rotate(12)"><rect width="280" height="180" rx="16" fill="#202024" stroke="#ece2dd" stroke-width="9"/><circle cx="140" cy="90" r="55" fill="#151516" stroke="#d58b96" stroke-width="10"/><circle cx="140" cy="90" r="19" fill="#d58b96"/><path d="M42 40h55" stroke="#ece2dd" stroke-width="10"/></g>
+<g fill="none" stroke="#f5e7e1" stroke-width="7"><path d="M260 780c38-48 78-48 116 0-38 48-78 48-116 0Z"/><path d="M1290 330c38-48 78-48 116 0-38 48-78 48-116 0Z"/><path d="M380 100c38-48 78-48 116 0-38 48-78 48-116 0Z"/></g><text x="90" y="930" font-family="Georgia" font-style="italic" font-size="50" fill="#f0d9d5" letter-spacing="8">DELICATE / TENDER / BLOOM</text>
 </svg>

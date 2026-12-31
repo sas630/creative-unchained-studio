@@ -1,37 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a4343"/>
-      <stop offset="0.6" stop-color="#6b7472"/>
-      <stop offset="1" stop-color="#aeb6b3"/>
-    </linearGradient>
-  </defs>
-  <rect width="1600" height="900" fill="url(#g)"/>
-  <g fill="#242e2e">
-    <rect x="0" y="420" width="240" height="480"/>
-    <rect x="260" y="300" width="200" height="600"/>
-    <rect x="480" y="500" width="170" height="400"/>
-    <rect x="1150" y="360" width="190" height="540"/>
-    <rect x="1360" y="480" width="240" height="420"/>
-    <rect x="680" y="240" width="180" height="260"/>
-    <rect x="880" y="420" width="240" height="480"/>
-  </g>
-  <g fill="#c8cecc" opacity="0.7">
-    <rect x="300" y="340" width="34" height="46"/><rect x="360" y="340" width="34" height="46"/>
-    <rect x="300" y="420" width="34" height="46"/><rect x="360" y="420" width="34" height="46"/>
-    <rect x="710" y="290" width="30" height="40"/><rect x="770" y="290" width="30" height="40"/>
-    <rect x="1190" y="410" width="32" height="44"/><rect x="1250" y="410" width="32" height="44"/>
-    <rect x="1190" y="490" width="32" height="44"/>
-  </g>
-  <g stroke="#e6e8e7" stroke-width="3" opacity="0.55" stroke-linecap="round">
-    <line x1="120" y1="0" x2="70" y2="260"/><line x1="420" y1="0" x2="370" y2="300"/>
-    <line x1="760" y1="0" x2="710" y2="220"/><line x1="1020" y1="0" x2="970" y2="340"/>
-    <line x1="1330" y1="0" x2="1280" y2="260"/><line x1="1520" y1="0" x2="1470" y2="180"/>
-    <line x1="240" y1="0" x2="190" y2="180"/><line x1="900" y1="0" x2="850" y2="140"/>
-  </g>
-  <g stroke="#dfe3e1" stroke-width="4" opacity="0.5" stroke-linecap="round">
-    <line x1="200" y1="760" x2="120" y2="800"/><line x1="620" y1="790" x2="540" y2="830"/>
-    <line x1="1050" y1="770" x2="970" y2="810"/><line x1="1420" y1="800" x2="1340" y2="840"/>
-  </g>
-  <rect width="1600" height="900" fill="#1b1b1b" opacity="0.12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c2527"/><stop offset=".58" stop-color="#687574"/><stop offset="1" stop-color="#b8bfba"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e5e8e5" stop-opacity=".28"/><stop offset="1" stop-color="#192022" stop-opacity=".35"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#sky)"/><rect x="40" y="0" width="730" height="1000" fill="url(#glass)" stroke="#151c1d" stroke-width="28"/><path d="M404 0v1000" stroke="#182021" stroke-width="28"/>
+<g stroke="#f5f7f2" stroke-width="5" opacity=".55"><path d="M100 40l-70 250M220 0l-70 270M330 90l-70 260M530 15l-70 250M665 50l-70 260M90 430l-80 300M280 380l-80 300M520 450l-80 300M700 360l-80 300"/><path d="M870 0l-70 260M1040 70l-70 280M1220 0l-70 300M1420 80l-70 260M1560 0l-70 270"/></g>
+<g fill="#202a2b"><path d="M0 720h210V500h125v220h180V430h126v290h170V540h110v180h180V390h130v330h170V475h130v245h160v280H0Z"/><path d="M900 720h700v280H900Z"/></g>
+<g fill="#c9d2ce" opacity=".75"><path d="M110 555h35v45h-35zM170 555h35v45h-35zM370 485h35v45h-35zM430 485h35v45h-35zM730 590h30v38h-30zM1010 470h32v45h-32zM1070 470h32v45h-32zM1300 540h30v44h-30zM1360 540h30v44h-30z"/></g>
+<g transform="translate(1050 450)"><path d="M0 188q160-248 320 0Z" fill="#202728" stroke="#d9ded9" stroke-width="8"/><path d="M160 188v242" stroke="#202728" stroke-width="16"/><circle cx="160" cy="290" r="40" fill="#d6d9d4"/><path d="M136 283q24-30 48 0M143 307q17 14 34 0" fill="none" stroke="#303637" stroke-width="8"/><path d="M90 330q70 80 140 0v180H90Z" fill="#4e5958" stroke="#d6d9d4" stroke-width="8"/></g>
+<g transform="translate(1120 110)"><path d="M0 80q145-160 290 0" fill="none" stroke="#181f20" stroke-width="22"/><circle cx="58" cy="90" r="55" fill="none" stroke="#181f20" stroke-width="18"/><circle cx="232" cy="90" r="55" fill="none" stroke="#181f20" stroke-width="18"/><path d="M113 88h64" stroke="#181f20" stroke-width="18"/></g>
+<rect x="70" y="805" width="610" height="110" fill="#151b1c" opacity=".82"/><text x="105" y="870" font-family="Georgia" font-style="italic" font-size="42" fill="#e7ebe7">rain keeps the city quiet</text>
 </svg>

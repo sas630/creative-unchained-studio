@@ -1,38 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <rect width="1600" height="900" fill="#f1f0eb"/>
-  <g fill="#ffffff" opacity="0.8">
-    <circle cx="300" cy="160" r="60"/><circle cx="380" cy="150" r="80"/><circle cx="460" cy="165" r="55"/>
-  </g>
-  <g stroke="#202020" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.9">
-    <path d="M200 560 Q 330 420 520 470"/>
-    <path d="M380 470 Q 520 380 700 440"/>
-    <path d="M640 520 Q 780 440 900 500"/>
-  </g>
-  <g fill="#202020">
-    <circle cx="620" cy="560" r="60"/>
-    <path d="M575 545 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" fill="#f1f0eb"/>
-    <path d="M630 540 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" fill="#f1f0eb"/>
-    <path d="M600 590 q20 14 44 2" stroke="#f1f0eb" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M560 640 l-14 40 M600 646 l0 42 M640 644 l14 38" stroke="#202020" stroke-width="9" stroke-linecap="round"/>
-  </g>
-  <g stroke="#202020" stroke-width="7" fill="none" stroke-linecap="round">
-    <path d="M760 660 q30 -60 90 -46"/>
-    <path d="M760 660 q40 10 44 70"/>
-  </g>
-  <g fill="#202020" opacity="0.85">
-    <path d="M1000 700 l-24 -18 -34 4 10 -32 -14 -30 34 -2 22 -26 18 28 32 8 -22 26z" opacity="0"/>
-    <circle cx="1050" cy="180" r="26"/>
-    <path d="M1035 196 q-16 60 10 110 M1065 196 q20 56 -4 108" stroke="#202020" stroke-width="7" fill="none"/>
-    <ellipse cx="1050" cy="330" rx="44" ry="30"/>
-    <path d="M1030 350 q-30 40 -60 44 M1075 348 q34 34 62 36" stroke="#202020" stroke-width="7" fill="none"/>
-  </g>
-  <g fill="#d9a6a5" opacity="0.7">
-    <circle cx="1400" cy="560" r="14"/><circle cx="1450" cy="600" r="10"/><circle cx="1370" cy="620" r="9"/>
-    <circle cx="150" cy="420" r="11"/><circle cx="120" cy="470" r="8"/>
-  </g>
-  <g fill="#202020" opacity="0.55">
-    <path d="M1240 760 q40 -30 80 0 q-40 30 -80 0z"/>
-    <path d="M360 760 q34 -24 68 0 q-34 24 -68 0z"/>
-  </g>
-  <rect width="1600" height="900" fill="#f1f0eb" opacity="0.06"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#d4d4cf"/><stop offset="1" stop-color="#f5f5ef"/></linearGradient><pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="8" r="1.5" fill="#222" opacity=".16"/><circle cx="17" cy="18" r="1" fill="#222" opacity=".12"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#wall)"/><rect width="1600" height="1000" fill="url(#grain)"/><path d="M0 700q300-220 610 0t600 0 390 0v300H0Z" fill="#777773" opacity=".3"/>
+<g transform="translate(470 170)"><path d="M110 170L44 24l150 74q130-62 260 0L604 24l-66 146q40 90-15 176-75 115-216 115T91 522q-55-86-15-176Z" fill="#f4f4ee" stroke="#202020" stroke-width="15"/><ellipse cx="252" cy="310" rx="45" ry="60" fill="#242424"/><ellipse cx="395" cy="310" rx="45" ry="60" fill="#242424"/><path d="M280 405q42 28 85 0" fill="none" stroke="#202020" stroke-width="12" stroke-linecap="round"/><path d="M130 350L18 330M135 385L10 400M500 350l112-20M495 385l125 15" stroke="#202020" stroke-width="8" stroke-linecap="round"/><path d="M190 504q105 50 210 0v260H190Z" fill="#4b4b49" stroke="#202020" stroke-width="15"/></g>
+<g transform="translate(120 115) rotate(-12)"><circle cx="150" cy="150" r="125" fill="#a7a7a1" stroke="#202020" stroke-width="15"/><circle cx="150" cy="150" r="78" fill="#565653"/><path d="M70 105q-35-110 60-107M230 105q35-110-60-107" fill="none" stroke="#202020" stroke-width="28"/><circle cx="150" cy="150" r="25" fill="#c7c7bf"/></g>
+<g transform="translate(1140 105) rotate(8)"><rect width="280" height="185" rx="18" fill="#e8e8e2" stroke="#202020" stroke-width="14"/><circle cx="142" cy="92" r="61" fill="#a0a09b" stroke="#202020" stroke-width="12"/><circle cx="142" cy="92" r="27" fill="#202020"/><path d="M50 210q95-80 190 0" fill="#bdbdb6" stroke="#202020" stroke-width="12"/></g>
+<g transform="translate(1030 625)"><path d="M0 80q150-110 300 0v230H0Z" fill="#ecece6" stroke="#222" stroke-width="13"/><circle cx="150" cy="80" r="65" fill="#777" stroke="#222" stroke-width="13"/><path d="M100 63q50-45 100 0M102 95q48 45 96 0" fill="none" stroke="#ecece6" stroke-width="9"/><path d="M-30 195h360" stroke="#222" stroke-width="14"/></g>
+<g transform="translate(210 650)"><path d="M0 250q60-250 120 0M105 250q60-250 120 0" fill="none" stroke="#202020" stroke-width="30"/><ellipse cx="120" cy="135" rx="95" ry="45" fill="#353533" stroke="#202020" stroke-width="12"/><path d="M45 135q75-95 150 0" fill="none" stroke="#d5d5ce" stroke-width="10"/><circle cx="120" cy="135" r="15" fill="#d5d5ce"/></g>
+<text x="92" y="930" font-family="Georgia" font-size="42" letter-spacing="7" fill="#202020">SOFT NOISES / SMALL CATS</text>
 </svg>

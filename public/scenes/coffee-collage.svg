@@ -1,41 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f3e7d8"/>
-      <stop offset="1" stop-color="#e5d2bb"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="0.78" cy="0.12" r="0.5">
-      <stop offset="0" stop-color="#ffe9c4" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1600" height="900" fill="url(#wall)"/>
-  <rect width="1600" height="900" fill="url(#sun)"/>
-  <g stroke="#b28b6e" stroke-width="3" opacity="0.35">
-    <line x1="0" y1="120" x2="1600" y2="120"/><line x1="0" y1="150" x2="1600" y2="150"/>
-    <line x1="0" y1="620" x2="1600" y2="620"/><line x1="0" y1="650" x2="1600" y2="650"/>
-  </g>
-  <g opacity="0.9">
-    <ellipse cx="1050" cy="640" rx="260" ry="40" fill="#c9a984" opacity="0.6"/>
-    <circle cx="1050" cy="560" r="150" fill="#fffaf2" stroke="#7c5036" stroke-width="10"/>
-    <circle cx="1050" cy="560" r="112" fill="#6b4327"/>
-    <path d="M1000 520 q20 -26 48 -14 q30 12 52 -10" stroke="#a97e58" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <path d="M960 380 q-16 -34 8 -62 M1050 370 q-18 -40 10 -72 M1140 380 q-16 -34 8 -62" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.75"/>
-  </g>
-  <g fill="#7c5036" opacity="0.85">
-    <path d="M430 560 a60 32 0 0 1 120 0 z"/>
-    <path d="M430 560 a60 24 0 0 0 120 0" fill="#8f603f"/>
-    <path d="M490 600 q-4 34 12 52 M510 604 q0 30 14 46" stroke="#7c5036" stroke-width="8" fill="none" stroke-linecap="round"/>
-  </g>
-  <g fill="#493126" opacity="0.7">
-    <path d="M240 220 c-30 8 -36 44 -10 58 c-20 18 -6 50 22 48 l80 0 c30 2 46 -34 22 -52 c18 -22 -2 -54 -28 -50 c-12 -20 -50 -22 -60 -4 c-10 -8 -20 -8 -26 0z" opacity="0"/>
-    <circle cx="300" cy="250" r="34"/>
-    <path d="M300 270 q-6 44 -34 62 M300 270 q10 40 38 56" stroke="#493126" stroke-width="7" fill="none" stroke-linecap="round"/>
-  </g>
-  <rect x="0" y="760" width="1600" height="140" fill="#a58b73" opacity="0.45"/>
-  <g stroke="#7c5036" stroke-width="4" opacity="0.4">
-    <line x1="0" y1="790" x2="1600" y2="790"/><line x1="0" y1="830" x2="1600" y2="830"/>
-    <line x1="200" y1="760" x2="160" y2="900"/><line x1="560" y1="760" x2="520" y2="900"/>
-    <line x1="920" y1="760" x2="880" y2="900"/><line x1="1280" y1="760" x2="1240" y2="900"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f6ead8"/><stop offset="1" stop-color="#dcc0a2"/></linearGradient>
+ <pattern id="plaid" width="170" height="170" patternUnits="userSpaceOnUse"><rect width="170" height="170" fill="#d7b99a"/><path d="M0 42h170M0 128h170M42 0v170M128 0v170" stroke="#9b7157" stroke-width="28" opacity=".32"/><path d="M0 85h170M85 0v170" stroke="#fff4e4" stroke-width="10" opacity=".55"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="#eee1cf"/><rect width="1600" height="1000" fill="url(#plaid)" opacity=".9"/>
+<g opacity=".9"><rect x="52" y="-30" width="180" height="1060" fill="#111"/><path d="M72 35h140M72 135h140M72 235h140M72 335h140M72 435h140M72 535h140M72 635h140M72 735h140M72 835h140M72 935h140" stroke="#fff" stroke-width="26" stroke-dasharray="36 48"/></g>
+<rect x="360" y="166" width="1050" height="620" rx="18" fill="#76513b" opacity=".25" filter="url(#shadow)"/>
+<path d="M330 130 L1415 146 1370 806 345 780Z" fill="url(#paper)" stroke="#b38b6b" stroke-width="5"/>
+<path d="M390 232h890M392 680h860" stroke="#c49c7a" stroke-width="4" opacity=".5" stroke-dasharray="12 16"/>
+<g transform="translate(1000 178)"><path d="M0 112c35-68 85-105 148-72 57 30 44 100-15 121-62 22-125-3-133-49Z" fill="#b67743" stroke="#704327" stroke-width="9"/><path d="M26 90q48-48 100 0M53 113q46-42 89 2M75 136q38-28 69 3" fill="none" stroke="#e4b678" stroke-width="10"/></g>
+<g transform="translate(545 420)"><ellipse cx="170" cy="174" rx="190" ry="34" fill="#6c4a36" opacity=".25"/><path d="M35 72h270v148q-30 78-135 78T35 220Z" fill="#faf1e3" stroke="#6b432d" stroke-width="12"/><ellipse cx="170" cy="76" rx="135" ry="38" fill="#5b3522" stroke="#6b432d" stroke-width="12"/><path d="M72 76q98-68 196 0M120 70q52-35 105 0" fill="none" stroke="#9e6741" stroke-width="10"/><path d="M304 111q105-23 102 77-5 78-104 47" fill="none" stroke="#6b432d" stroke-width="16"/><path d="M120 22q-30-78 10-105M178 18q-18-96 34-132M238 26q-8-77 42-104" fill="none" stroke="#fff" stroke-width="12" opacity=".75" stroke-linecap="round"/></g>
+<g transform="translate(420 250)"><rect width="190" height="112" fill="#fffdf7"/><text x="20" y="46" font-family="Georgia" font-size="25" fill="#704327">more coffee</text><text x="20" y="80" font-family="Georgia" font-style="italic" font-size="24" fill="#704327">less worries</text></g>
+<g transform="translate(1160 520) rotate(9)"><rect width="190" height="108" rx="22" fill="#e9ddd0" stroke="#453026" stroke-width="8"/><circle cx="94" cy="55" r="35" fill="#9b6d50" stroke="#453026" stroke-width="8"/><circle cx="94" cy="55" r="18" fill="#e8c29d"/><path d="M25 28h35M130 28h35" stroke="#453026" stroke-width="12"/></g>
+<g transform="translate(950 730)"><path d="M80 0q-36 45-74 66l66 25-12 160q75-83 152 0l-12-160 66-25Q228 45 190 0Z" fill="#68412d" stroke="#4b2e23" stroke-width="8"/><path d="M105 83q-20 86-28 142M171 83q20 86 28 142" stroke="#b2815c" stroke-width="9"/></g>
+<g transform="translate(180 690)"><circle cx="90" cy="92" r="66" fill="#f8efe2" stroke="#422c24" stroke-width="10"/><path d="M45 62q45-65 90 0" fill="none" stroke="#422c24" stroke-width="12"/><circle cx="68" cy="94" r="8"/><circle cx="112" cy="94" r="8"/><path d="M70 127q20 17 40 0" fill="none" stroke="#422c24" stroke-width="7"/><path d="M30 160q60 48 120 0v100H30Z" fill="#e8ddd2" stroke="#422c24" stroke-width="10"/></g>
+<text x="690" y="350" font-family="Georgia" font-style="italic" font-size="96" fill="#241912">Coffee</text><text x="710" y="420" font-family="Georgia" font-size="25" letter-spacing="8" fill="#704327">SLOW MORNINGS · WARM STORIES</text>
 </svg>

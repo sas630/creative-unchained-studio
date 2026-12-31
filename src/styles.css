@@ -1788,9 +1788,191 @@ html[data-appearance="daydreamer"] .chat-shell > header p {
   font-size: 1.4rem;
 }
 
-/* As versões Estética usam a mesma base visual do original. O cenário anime só aparece quando o usuário ativa o papel de parede. */
+/* As versões Estética têm uma leitura própria do original, com ou sem papel de parede. */
 html[data-estetica="true"] body {
   background-attachment: fixed;
+}
+
+html[data-estetica="true"] .chat-bubble {
+  border-width: 1px;
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--theme-ink) 10%, transparent);
+}
+
+html[data-estetica="true"][data-appearance="coffee-collage"] body {
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--border) 9%, transparent) 1px, transparent 1px),
+    radial-gradient(ellipse 220px 90px at 83% 12%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 75%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="coffee-collage"] .chat-shell > header,
+html[data-estetica="true"][data-appearance="coffee-collage"] .chat-composer {
+  background: color-mix(in oklab, var(--card) 88%, var(--secondary));
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+}
+
+html[data-estetica="true"][data-appearance="rainy-mono"] body {
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 18%, transparent) 1px, transparent 1px),
+    repeating-linear-gradient(112deg, transparent 0 38px, color-mix(in oklab, var(--foreground) 6%, transparent) 39px, transparent 40px),
+    linear-gradient(180deg, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 42%);
+  background-size: 50% 100%, 100% 100%, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="rainy-mono"] .chat-bubble {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html[data-estetica="true"][data-appearance="cherry-mono"] body {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--theme-ink) 17%, transparent) 1px, transparent 1.2px),
+    linear-gradient(135deg, transparent 0 68%, color-mix(in oklab, var(--border) 24%, transparent) 68% 69%, transparent 69%);
+  background-size: 18px 18px, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="cherry-mono"] .chat-bubble {
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 color-mix(in oklab, var(--border) 45%, transparent);
+}
+
+html[data-estetica="true"][data-appearance="mono-cats"] body {
+  background-image:
+    linear-gradient(45deg, color-mix(in oklab, var(--border) 17%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--border) 17%, transparent) 75%),
+    linear-gradient(45deg, color-mix(in oklab, var(--border) 17%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--border) 17%, transparent) 75%);
+  background-position: 0 0, 18px 18px;
+  background-size: 36px 36px;
+}
+html[data-estetica="true"][data-appearance="mono-cats"] .chat-bubble {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--card) 92%, transparent), 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+html[data-estetica="true"][data-appearance="winter-collage"] body {
+  background-image:
+    radial-gradient(circle at 8% 12%, color-mix(in oklab, var(--card) 70%, transparent) 2px, transparent 3px),
+    radial-gradient(circle at 72% 34%, color-mix(in oklab, var(--card) 62%, transparent) 1px, transparent 2px),
+    linear-gradient(135deg, color-mix(in oklab, var(--primary) 7%, transparent) 25%, transparent 25% 75%, color-mix(in oklab, var(--primary) 7%, transparent) 75%);
+  background-size: 150px 150px, 100px 100px, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="winter-collage"] .chat-bubble {
+  box-shadow: 3px 4px 0 color-mix(in oklab, var(--border) 42%, transparent);
+}
+
+html[data-estetica="true"][data-appearance="kawaii-pop"] body {
+  background-image:
+    radial-gradient(circle at 14% 18%, color-mix(in oklab, var(--card) 76%, transparent) 0 34px, transparent 35px),
+    radial-gradient(circle at 84% 72%, color-mix(in oklab, var(--secondary) 42%, transparent) 0 48px, transparent 49px),
+    radial-gradient(color-mix(in oklab, var(--primary) 16%, transparent) 2px, transparent 2.5px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+}
+html[data-estetica="true"][data-appearance="kawaii-pop"] .chat-bubble {
+  border-width: 2px;
+  border-radius: 22px;
+}
+
+html[data-estetica="true"][data-appearance="sakura-otaku"] body {
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 12%, transparent) 1px, transparent 1px),
+    radial-gradient(ellipse 7px 4px at 18% 22%, color-mix(in oklab, var(--primary) 28%, transparent) 40%, transparent 70%),
+    radial-gradient(ellipse 6px 4px at 76% 74%, color-mix(in oklab, var(--primary) 24%, transparent) 40%, transparent 70%);
+  background-size: 96px 100%, 100% 100%, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="sakura-otaku"] .chat-bubble {
+  border-radius: 10px 18px 10px 18px;
+}
+
+html[data-estetica="true"][data-appearance="blue-melancholy"] body {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--primary) 9%, transparent) 0 1px, transparent 1px 36px),
+    radial-gradient(circle at 88% 12%, color-mix(in oklab, var(--card) 28%, transparent) 0 52px, transparent 53px),
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 8%, transparent), transparent 55%);
+}
+html[data-estetica="true"][data-appearance="blue-melancholy"] .chat-bubble {
+  box-shadow: 0 5px 18px color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+html[data-estetica="true"][data-appearance="study-night"] {
+  --theme-bg: #182019;
+  --theme-card: #263126;
+  --theme-secondary: #344233;
+  --theme-ink: #e8e7d2;
+  --theme-primary: #91ad70;
+  --theme-on-primary: #172117;
+  --theme-border: #65775b;
+  --bubble-user: #3a5138;
+  --bubble-assistant: #29362b;
+  --theme-bubble-user: #3a5138;
+  --theme-bubble-assistant: #29362b;
+}
+html[data-estetica="true"][data-appearance="study-night"] body {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--primary) 10%, transparent) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--border) 8%, transparent) 0 1px, transparent 1px 34px),
+    radial-gradient(circle at 82% 12%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 28%);
+}
+html[data-estetica="true"][data-appearance="study-night"] .chat-shell > header,
+html[data-estetica="true"][data-appearance="study-night"] .chat-composer {
+  background: color-mix(in oklab, var(--card) 92%, var(--background));
+}
+
+html[data-estetica="true"][data-appearance="forest-playlist"] {
+  --theme-bg: #101c16;
+  --theme-card: #1d2b21;
+  --theme-secondary: #2c4431;
+  --theme-ink: #e2e8cc;
+  --theme-primary: #88b276;
+  --theme-on-primary: #112016;
+  --theme-border: #57745a;
+  --bubble-user: #294431;
+  --bubble-assistant: #213124;
+  --theme-bubble-user: #294431;
+  --theme-bubble-assistant: #213124;
+}
+html[data-estetica="true"][data-appearance="forest-playlist"] body {
+  background-image:
+    linear-gradient(115deg, transparent 0 22%, color-mix(in oklab, var(--primary) 10%, transparent) 22% 23%, transparent 23% 47%, color-mix(in oklab, var(--primary) 7%, transparent) 47% 48%, transparent 48%),
+    radial-gradient(ellipse 90px 28px at 18% 18%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 120px 34px at 86% 78%, color-mix(in oklab, var(--primary) 11%, transparent), transparent 70%);
+}
+html[data-estetica="true"][data-appearance="forest-playlist"] .chat-shell > header,
+html[data-estetica="true"][data-appearance="forest-playlist"] .chat-composer {
+  background: color-mix(in oklab, var(--card) 92%, var(--background));
+}
+
+html[data-estetica="true"][data-appearance="delicate-bloom"] body {
+  background-image:
+    radial-gradient(circle at 18% 18%, color-mix(in oklab, var(--primary) 16%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 72%, color-mix(in oklab, var(--primary) 12%, transparent) 0 2px, transparent 3px),
+    repeating-linear-gradient(135deg, transparent 0 70px, color-mix(in oklab, var(--primary) 6%, transparent) 71px, transparent 72px);
+  background-size: 42px 42px, 58px 58px, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="delicate-bloom"] .chat-bubble {
+  border-color: color-mix(in oklab, var(--primary) 48%, var(--border));
+}
+
+html[data-estetica="true"][data-appearance="daydreamer"] {
+  --theme-bg: #2b2025;
+  --theme-card: #392a30;
+  --theme-secondary: #51343d;
+  --theme-ink: #f2e5dc;
+  --theme-primary: #bb6d7b;
+  --theme-on-primary: #281b20;
+  --theme-border: #81505c;
+  --bubble-user: #593741;
+  --bubble-assistant: #3c2c32;
+  --theme-bubble-user: #593741;
+  --theme-bubble-assistant: #3c2c32;
+}
+html[data-estetica="true"][data-appearance="daydreamer"] body {
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--border) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(155deg, transparent 0 56%, color-mix(in oklab, var(--primary) 13%, transparent) 56% 68%, transparent 68%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+html[data-estetica="true"][data-appearance="daydreamer"] .chat-shell > header,
+html[data-estetica="true"][data-appearance="daydreamer"] .chat-composer {
+  background: color-mix(in oklab, var(--card) 92%, var(--background));
 }
 
 /* Overrides manuais de fonte e balões */
