@@ -48,6 +48,12 @@ function ensureGraph(): boolean {
     limiter.release.value = 0.25;
     amp.connect(limiter);
     limiter.connect(ctx.destination);
+    // Sem gesto do usuário o contexto nasce suspenso e o som fica mudo:
+    // o primeiro toque em qualquer lugar da página o desperta.
+    const unlock = () => {
+      if (ctx?.state === "suspended") void ctx.resume().catch(() => undefined);
+    };
+    document.addEventListener("pointerdown", unlock, { once: false, capture: true });
     return true;
   } catch {
     ctx = null;
@@ -89,6 +95,9 @@ function scheduledRamp(to: number) {
  */
 export function attachBoostableMedia(el: HTMLMediaElement): boolean {
   if (!ensureGraph() || !ctx || !amp) return false;
+  // Contexto suspenso engole o som do elemento: sem gesto prévio, deixe-o no
+  // caminho nativo (funciona a até 100%) em vez de silenciá-lo.
+  if (ctx.state !== "running") return false;
   const existing = createdMap.get(el);
   if (existing) return true;
   try {

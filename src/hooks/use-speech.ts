@@ -117,7 +117,8 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       if (voice) utterance.voice = voice;
       utterance.rate = options.rate;
       utterance.pitch = options.pitch;
-      utterance.volume = getMasterFactor();
+      // A voz do aparelho não passa pelo grafo amplificado: o máximo válido é 100%.
+      utterance.volume = Math.min(1, getMasterFactor());
       let watchdog = 0;
       const clearWatchdog = () => window.clearTimeout(watchdog);
       utterance.onend = () => {
@@ -349,10 +350,18 @@ export function useSpeech(keys: string, options: VoiceOptions) {
     if (state.phase === "paused") {
       if (state.source === "device") {
         // Recomeça da frase pendente; evita o pause() nativo que trava no Android.
-        if (!resumeDevice.current?.(sentenceIndex.current)) setState(IDLE);
+        // O pequeno atraso depois do cancel() impede o Chrome de engolir a fala nova.
+        window.setTimeout(() => {
+          if (!resumeDevice.current?.(sentenceIndex.current)) setState(IDLE);
+        }, 180);
         return;
       }
-      void audioRef.current?.play().catch(() => {
+      const audio = audioRef.current;
+      if (!audio) {
+        setState(IDLE);
+        return;
+      }
+      void audio.play().catch(() => {
         stop();
         toast.error("Não foi possível retomar o áudio.");
       });
@@ -361,7 +370,12 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       if (state.source === "device") {
         // Cancela em vez de pause(): a frase atual volta a ser falada ao retomar.
         window.speechSynthesis?.cancel();
-      } else audioRef.current?.pause();
+      } else if (audioRef.current) {
+        audioRef.current.pause();
+      } else {
+        setState(IDLE);
+        return;
+      }
       setState((current) => ({ ...current, phase: "paused" }));
     }
   }
