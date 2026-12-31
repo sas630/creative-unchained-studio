@@ -256,13 +256,9 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         window.clearTimeout(timer);
       }
     }
+    const startFrom = resumeAtChunk.current;
     // Only one generation in flight; prepare the next bounded block while this one plays.
     let prepared: Promise<Blob | null> | null = null;
-
-    // Retomada por trecho: retomar do trecho N recomeça o loop a partir dele,
-    // com cache garantindo que os trechos já gerados não sejam pedidos de novo.
-    const startFrom = resumeAtChunk.current;
-    resumeAtChunk.current = 0;
 
     for (let index = startFrom; index < chunks.length; index++) {
       const chunk = chunks[index];
@@ -315,6 +311,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         });
         const next = chunks[index + 1];
         if (next && ticket.current()) prepared = loadChunk(next).catch(() => null);
+        resumeAtChunk.current = index + 1;
         if (!(await completion)) {
           if (ticket.current()) {
             stop();

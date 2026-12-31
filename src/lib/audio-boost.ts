@@ -26,6 +26,25 @@ let targetGain = 1;
 let rampTimer: number | undefined;
 const sources = new Set<MediaElementAudioSourceNode>();
 const createdMap = new WeakMap<HTMLMediaElement, MediaElementAudioSourceNode>();
+// Elementos recusados porque o contexto ainda estava suspenso: entram no grafo
+// assim que ele despertar, em vez de ficarem para sempre sem amplificação.
+const pendingMedia = new Set<HTMLMediaElement>();
+
+function adoptPendingMedia() {
+  if (!ctx || !amp || ctx.state !== "running") return;
+  for (const el of pendingMedia) {
+    pendingMedia.delete(el);
+    try {
+      const node = ctx.createMediaElementSource(el);
+      node.connect(amp);
+      sources.add(node);
+      createdMap.set(el, node);
+      el.volume = 1;
+    } catch {
+      /* elemento sem fonte tocável: segue no caminho nativo */
+    }
+  }
+}
 
 function ensureGraph(): boolean {
   if (ctx) {
@@ -50,10 +69,18 @@ function ensureGraph(): boolean {
     limiter.connect(ctx.destination);
     // Sem gesto do usuário o contexto nasce suspenso e o som fica mudo:
     // o primeiro toque em qualquer lugar da página o desperta.
-    const unlock = () => {
-      if (ctx?.state === "suspended") void ctx.resume().catch(() => undefined);
+    if (typeof document !== "undefined") {
+      document.addEventListener(
+        "pointerdown",
+        () => {
+          if (ctx?.state === "suspended") void ctx.resume().catch(() => undefined);
+        },
+        { capture: true },
+      );
+    }
+    ctx.onstatechange = () => {
+      if (ctx?.state === "running") adoptPendingMedia();
     };
-    document.addEventListener("pointerdown", unlock, { once: false, capture: true });
     return true;
   } catch {
     ctx = null;
@@ -96,8 +123,11 @@ function scheduledRamp(to: number) {
 export function attachBoostableMedia(el: HTMLMediaElement): boolean {
   if (!ensureGraph() || !ctx || !amp) return false;
   // Contexto suspenso engole o som do elemento: sem gesto prévio, deixe-o no
-  // caminho nativo (funciona a até 100%) em vez de silenciá-lo.
-  if (ctx.state !== "running") return false;
+  // caminho nativo (funciona a até 100%) e adote-o quando o contexto despertar.
+  if (ctx.state !== "running") {
+    pendingMedia.add(el);
+    return false;
+  }
   const existing = createdMap.get(el);
   if (existing) return true;
   try {
@@ -118,6 +148,7 @@ export function isBoostAttached(el: HTMLMediaElement): boolean {
 
 /** Desconecta um elemento cujo áudio terminou (evita nós órfãos). */
 export function detachBoostableMedia(el: HTMLMediaElement): void {
+  pendingMedia.delete(el);
   const node = createdMap.get(el);
   if (!node) return;
   try {
