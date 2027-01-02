@@ -31,7 +31,6 @@ const COLORS_BY_FX: Record<
   { tint: string; glow: string }
 > = {
   rain: { tint: "#9db8d8", glow: "#cfe0f5" },
-  storm: { tint: "#8fa6c4", glow: "#e5eeff" },
   waves: { tint: "#7fc4d8", glow: "#b8e6f0" },
   ember: { tint: "#f0a35e", glow: "#ff8c3a" },
   leaves: { tint: "#a8c89a", glow: "#d8e8c8" },

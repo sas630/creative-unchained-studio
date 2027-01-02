@@ -129,7 +129,7 @@ export async function handleTtsRequest(
     const pending = [...order];
     sweep: while (pending.length) {
       if (signal.aborted) return new Response(TIMEOUT_MESSAGE, { status: 408 });
-      const batch = Math.max(4, Math.ceil(pending.length / 10));
+      const batch = Math.ceil(pending.length / 10);
       const results = await Promise.all(pending.splice(0, batch).map(attempt));
       for (const result of results) {
         if (result.kind === "audio")

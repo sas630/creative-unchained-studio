@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GOOGLE_VOICES, isBrazilianVoice, readingText, splitSpeech } from "./voice-options";
 import { speechAction, VoiceCache, VoiceKeyRotation, VoiceSession } from "./voice-session";
 
@@ -42,27 +42,48 @@ describe("single voice session and reuse", () => {
     expect(speechAction(true, "loading")).toBe("cancel");
   });
   it("skips exhausted key positions and reaches later keys", () => {
-    const rotation = new VoiceKeyRotation();
-    rotation.failed([0, 1, 2], 1000);
-    expect(rotation.select(5, 1001)).toEqual([3, 4]);
+    vi.useFakeTimers();
+    try {
+      const rotation = new VoiceKeyRotation();
+      rotation.failed([0, 1, 2]);
+      vi.advanceTimersByTime(1);
+      expect(rotation.select(5)).toEqual([3, 4]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("returns every healthy key so the server can sweep any pool size", () => {
     const rotation = new VoiceKeyRotation();
-    expect(new Set(rotation.select(30, 1000)).size).toBe(30);
+    expect(new Set(rotation.select(30)).size).toBe(30);
   });
   it("retries exhausted keys after cooldown instead of permanently losing them", () => {
-    const rotation = new VoiceKeyRotation();
-    rotation.failed([0, 1], 1000);
-    expect(rotation.select(2, 1001)).toEqual([]);
-    expect(rotation.select(2, 61001)).toEqual([0, 1]);
+    vi.useFakeTimers();
+    try {
+      const rotation = new VoiceKeyRotation();
+      rotation.failed([0, 1]);
+      vi.advanceTimersByTime(1);
+      expect(rotation.select(2)).toEqual([]);
+      vi.advanceTimersByTime(60_000);
+      expect(rotation.select(2)).toEqual([0, 1]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("keeps daily-quota keys out of the pool for hours and reports the quarantine size", () => {
-    const rotation = new VoiceKeyRotation();
-    rotation.exhaust([0, 1], 1000);
-    expect(rotation.quarantined()).toBe(2);
-    expect(rotation.select(2, 1001)).toEqual([]);
-    expect(rotation.select(2, 1000 + 60 * 60_000)).toEqual([]);
-    expect(rotation.select(2, 1000 + 4 * 60 * 60_000 + 1)).toEqual([0, 1]);
+    vi.useFakeTimers();
+    try {
+      const rotation = new VoiceKeyRotation();
+      rotation.exhaust([0, 1]);
+      expect(rotation.quarantined()).toBe(2);
+      vi.advanceTimersByTime(1);
+      expect(rotation.select(2)).toEqual([]);
+      vi.advanceTimersByTime(60 * 60_000);
+      expect(rotation.select(2)).toEqual([]);
+      vi.advanceTimersByTime(3 * 60 * 60_000 + 1);
+      expect(rotation.select(2)).toEqual([0, 1]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("moves beyond failed key pairs without increasing the two-call budget", () => {
     const rotation = new VoiceKeyRotation();

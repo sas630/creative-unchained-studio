@@ -213,12 +213,12 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       return Math.min(seen, Math.max(0, sentencesList.current.length - 1));
     }
 
-    async function loadChunk(chunk: string, offset = 0): Promise<Blob> {
+    async function loadChunk(chunk: string): Promise<Blob> {
       const cacheKey = JSON.stringify([options.voice, options.voiceStyle, chunk]);
       const cached = cache.current.get(cacheKey);
       if (cached) return cached;
       const count = new Set(keys.split(/[\s,;]+/).filter(Boolean)).size;
-      const keyPositions = keyRotation.current.select(count, offset);
+      const keyPositions = keyRotation.current.select(count);
       if (!keyPositions.length) {
         // Chaves em quarentena longa = cota diária: voz do aparelho já, sem esperar o prazo.
         throw new QuotaError();

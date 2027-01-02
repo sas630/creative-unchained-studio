@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export type AmbientFxKind = "rain" | "storm" | "waves" | "ember" | "leaves" | "glass" | null;
+export type AmbientFxKind = "rain" | "waves" | "ember" | "leaves" | "glass" | null;
 
 type Drop = { x: number; y: number; len: number; speed: number; depth: number };
 type Streak = { x: number; y: number; len: number; speed: number; wobble: number; phase: number; size: number };
@@ -25,7 +25,7 @@ export function startAmbientFx(
   let stopped = false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const drops: Drop[] = Array.from({ length: kind === "storm" ? 90 : 60 }, () => ({
+  const drops: Drop[] = Array.from({ length: 60 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
     len: 8 + Math.random() * 14,
@@ -65,7 +65,7 @@ export function startAmbientFx(
   };
   window.addEventListener("resize", onResize);
 
-  function drawRain(storm: boolean) {
+  function drawRain() {
     ctx!.clearRect(0, 0, width, height);
     ctx!.strokeStyle = colors.tint;
     ctx!.lineWidth = 1;
@@ -83,18 +83,6 @@ export function startAmbientFx(
       }
     }
     ctx!.globalAlpha = 1;
-    if (storm) {
-      // Clarão distante: bem suave, raro e sem piscada forte.
-      frame += 1;
-      const flashCycle = frame % 900;
-      if (flashCycle > 860) {
-        const strength = (flashCycle - 860) / 40;
-        ctx!.fillStyle = colors.glow;
-        ctx!.globalAlpha = 0.06 * Math.sin(strength * Math.PI);
-        ctx!.fillRect(0, 0, width, height);
-        ctx!.globalAlpha = 1;
-      }
-    }
   }
 
   function drawWaves(t: number) {
@@ -197,8 +185,7 @@ export function startAmbientFx(
     if (stopped) return;
     timer = window.setTimeout(() => tick(now + 1), 50);
     if (reduced || document.hidden) return;
-    if (kind === "rain") drawRain(false);
-    else if (kind === "storm") drawRain(true);
+    if (kind === "rain") drawRain();
     else if (kind === "glass") drawGlass(now);
     else if (kind === "waves") drawWaves(now);
     else if (kind === "ember") drawEmbers(now);

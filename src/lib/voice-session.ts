@@ -10,20 +10,22 @@ export class VoiceKeyRotation {
   private offset = 0;
   private unavailable = new Map<number, number>();
   /** Daily-quota keys sit out for hours so the next tap dials the device voice at once. */
-  exhaust(indices: number[], now = Date.now()) {
+  exhaust(indices: number[]) {
     for (const index of indices)
-      if (Number.isSafeInteger(index) && index >= 0) this.unavailable.set(index, now + 4 * 60 * 60_000);
+      if (Number.isSafeInteger(index) && index >= 0)
+        this.unavailable.set(index, Date.now() + 4 * 60 * 60_000);
   }
-  failed(indices: number[], now = Date.now()) {
+  failed(indices: number[]) {
     for (const index of indices)
-      if (Number.isSafeInteger(index) && index >= 0) this.unavailable.set(index, now + 60_000);
+      if (Number.isSafeInteger(index) && index >= 0) this.unavailable.set(index, Date.now() + 60_000);
   }
   /** Keys currently in quarantine. */
   quarantined() {
     return this.unavailable.size;
   }
-  select(count: number, now = Date.now()) {
+  select(count: number) {
     const start = this.reserve(count);
+    const now = Date.now();
     return Array.from({ length: count }, (_, i) => (start + i) % count).filter(
       (i) => (this.unavailable.get(i) ?? 0) <= now,
     );
