@@ -31,16 +31,16 @@ function applyAppearance() {
   root.style.setProperty("--reading-size", `${snapshot.textSize}px`);
   root.style.setProperty("--comfort-opacity", `${(snapshot.comfortIntensity ?? 40) / 100}`);
   // Do Seu Jeito: cores dos balões escolhidas pelo usuário vão para variáveis
-  // PRÓPRIAS (--custom-bubble-*). Os temas continuam donos de --bubble-*;
-  // as regras dos balões escolhem: personalização > tema > padrão.
-  // Assim, zerar a cor devolve o tema na hora, e trocar de tema volta a funcionar.
+  // PRÓPRIAS (--custom-bubble-*), SEM transparência embutida — o fator de
+  // transparência é aplicado na pintura (CSS), uma única vez, valendo para
+  // tema e cor personalizada.
   if (snapshot.bubbleColorUser) {
-    root.style.setProperty("--custom-bubble-user", colorMixOver(snapshot.bubbleColorUser, snapshot.bubbleOpacity));
+    root.style.setProperty("--custom-bubble-user", snapshot.bubbleColorUser);
   } else {
     root.style.removeProperty("--custom-bubble-user");
   }
   if (snapshot.bubbleColorAssistant) {
-    root.style.setProperty("--custom-bubble-assistant", colorMixOver(snapshot.bubbleColorAssistant, snapshot.bubbleOpacity));
+    root.style.setProperty("--custom-bubble-assistant", snapshot.bubbleColorAssistant);
   } else {
     root.style.removeProperty("--custom-bubble-assistant");
   }
@@ -88,10 +88,6 @@ function applyAppearance() {
   );
 }
 
-// Cor do balão com transparência, mantendo o texto sempre legível (só o fundo esmaece).
-function colorMixOver(color: string, opacity: number): string {
-  return opacity >= 100 ? color : `color-mix(in srgb, ${color} ${opacity}%, transparent)`;
-}
 export function useAppearance() {
   return useSyncExternalStore(subscribe, () => snapshot, () => DEFAULT_APPEARANCE);
 }

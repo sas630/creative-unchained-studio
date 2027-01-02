@@ -537,11 +537,11 @@
 }
 
 .appearance-preview .chat-bubble-user {
-  background: var(--custom-bubble-user, var(--bubble-user));
+  background: color-mix(in srgb, var(--custom-bubble-user, var(--bubble-user)) calc(var(--bubble-opacity-factor, 1) * 100%), transparent);
 }
 
 .appearance-preview .chat-bubble-assistant {
-  background: var(--custom-bubble-assistant, var(--bubble-assistant));
+  background: color-mix(in srgb, var(--custom-bubble-assistant, var(--bubble-assistant)) calc(var(--bubble-opacity-factor, 1) * 100%), transparent);
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble {
@@ -551,12 +551,14 @@ html[data-appearance]:not([data-appearance="original"]) .chat-bubble {
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble-user {
-  /* Hierarquia: personalização explícita > tema > padrão. */
-  background: var(--custom-bubble-user, var(--bubble-user));
+  /* Hierarquia: personalização explícita > tema > padrão. O fator de
+     transparência é aplicado aqui, na pintura, então vale para tema E cor
+     personalizada — o texto nunca é afetado. */
+  background: color-mix(in srgb, var(--custom-bubble-user, var(--bubble-user)) calc(var(--bubble-opacity-factor, 1) * 100%), transparent);
 }
 
 html[data-appearance]:not([data-appearance="original"]) .chat-bubble-assistant {
-  background: var(--custom-bubble-assistant, var(--bubble-assistant));
+  background: color-mix(in srgb, var(--custom-bubble-assistant, var(--bubble-assistant)) calc(var(--bubble-opacity-factor, 1) * 100%), transparent);
 }
 
 html[data-appearance="y2k"] .chat-shell > header,
