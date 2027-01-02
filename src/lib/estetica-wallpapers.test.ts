@@ -4,14 +4,18 @@ import { getThemeScenes, getThemeWallpaperUrl, THEME_WALLPAPERS } from "./theme-
 import { AESTHETIC_WALLPAPERS } from "./aesthetic-wallpapers";
 
 describe("estetica theme duplicates", () => {
-  it("every base vibe has an estetica twin with its own illustrated scene", () => {
+  it("every base vibe has an estetica twin whose anime scenes come first", () => {
     for (const [twin, base] of Object.entries(ESTETICA_BASE) as [ThemeId, ThemeId][]) {
       expect(THEMES.some((t) => t.id === twin)).toBe(true);
       expect(THEMES.some((t) => t.id === base)).toBe(true);
-      expect(THEME_WALLPAPERS[twin].scenes[0]?.image).toMatch(/^\/scenes\/.+\.svg$/);
-      expect(THEME_WALLPAPERS[twin].scenes[0]?.scene).not.toBe(
-        getThemeScenes(base)[0]?.scene,
-      );
+      expect(AESTHETIC_WALLPAPERS[twin]).toBeDefined();
+      const scenes = THEME_WALLPAPERS[twin].scenes;
+      // Padrão = a cena de anime do próprio gêmeo no catálogo, com os desenhos
+      // próprios guardados no fim.
+      expect(scenes[0]?.scene).toBe(AESTHETIC_WALLPAPERS[twin]?.scenes[0]?.scene);
+      const artScenes = scenes.filter((s) => s.image?.startsWith("/scenes/"));
+      expect(artScenes.length).toBeGreaterThanOrEqual(1);
+      expect(artScenes.at(-1)?.image).toMatch(/^\/scenes\/.+\.svg$/);
     }
   });
 
@@ -20,11 +24,13 @@ describe("estetica theme duplicates", () => {
     expect(new Set(sceneIds).size).toBe(sceneIds.length);
   });
 
-  it("estetica twins use their own illustrated anime-inspired scene", () => {
+  it("estetica twins open with their base vibe's anime scene", () => {
     for (const theme of THEMES) {
       const url = getThemeWallpaperUrl(theme.id, "original");
       if (isEsteticaTheme(theme.id)) {
-        expect(url).toMatch(/^\/scenes\/.+\.svg$/);
+        expect(THEME_WALLPAPERS[theme.id].scenes[0]?.scene).toBe(
+          AESTHETIC_WALLPAPERS[theme.id]?.scenes[0]?.scene,
+        );
       } else if (theme.id === "coffee-collage") {
         expect(url).toMatch(/^\/[^\s]+\.jpg$/);
       }

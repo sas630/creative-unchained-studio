@@ -418,7 +418,14 @@ const ESTETICA_WALLPAPERS: Record<string, ThemeWallpaperSet> = {
 export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
   ...THEME_WALLPAPER_BASES,
   ...AESTHETIC_WALLPAPERS,
-  ...ESTETICA_WALLPAPERS,
+  // Gêmeas Estética: o anime do tema entra como padrão e o desenho próprio
+  // fica guardado no fim da lista, como opção extra.
+  ...Object.fromEntries(
+    Object.entries(ESTETICA_WALLPAPERS).map(([twin, art]) => {
+      const anime = AESTHETIC_WALLPAPERS[twin];
+      return [twin, anime ? { ...anime, scenes: [...anime.scenes, ...art.scenes] } : art];
+    }),
+  ),
 } as Record<ThemeId, ThemeWallpaperSet>;
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
