@@ -363,10 +363,8 @@ const THEME_WALLPAPER_BASES: Record<BaseThemeId, ThemeWallpaperSet> = {
 };
 
 // As versões "Estética" têm cena ilustrada própria, desenhada no espírito da foto
-// original — sem usar a imagem literal. As demais estéticas vêm de AESTHETIC_WALLPAPERS.
-export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
-  ...THEME_WALLPAPER_BASES,
-  ...AESTHETIC_WALLPAPERS,
+// original — sem usar a imagem literal.
+const ESTETICA_WALLPAPERS: Record<string, ThemeWallpaperSet> = {
   "coffee-collage-estetica": {
     sourcePage: "/scenes/coffee-collage.svg",
     scenes: [{ scene: "art-coffee-collage", title: "Vapor do café", image: "/scenes/coffee-collage.svg" }],
@@ -416,6 +414,12 @@ export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
     scenes: [{ scene: "art-daydreamer", title: "Poente de outono", image: "/scenes/daydreamer.svg" }],
   },
 };
+
+export const THEME_WALLPAPERS: Record<ThemeId, ThemeWallpaperSet> = {
+  ...THEME_WALLPAPER_BASES,
+  ...AESTHETIC_WALLPAPERS,
+  ...ESTETICA_WALLPAPERS,
+} as Record<ThemeId, ThemeWallpaperSet>;
 
 export function getThemeScenes(theme: ThemeId): WallpaperScene[] {
   return (THEME_WALLPAPERS[theme] ?? THEME_WALLPAPERS.original).scenes;

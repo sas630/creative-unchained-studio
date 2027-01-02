@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, Moon, SlidersHorizontal, Zap } from "lucide-react";
-import { useAppearance, updateAppearance } from "@/hooks/use-appearance";
+import { Volume2, VolumeX, Moon, SlidersHorizontal, Zap, Undo2 } from "lucide-react";
+import { useAppearance, updateAppearance, restoreAppearance } from "@/hooks/use-appearance";
 import { setMasterVolume } from "@/lib/master-volume";
 import { MAX_BOOST } from "@/lib/audio-boost";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -129,6 +129,19 @@ export function QuickControlsPanel() {
               Madrugada não recebe escuridão extra.
             </p>
           </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="w-full"
+            onClick={restoreAppearance}
+          >
+            <Undo2 className="size-4" /> Voltar ao visual seguro
+          </Button>
+          <p className="text-right text-[11px] leading-tight text-muted-foreground">
+            Sai de qualquer combinação escura com um toque: desliga o
+            escurecimento e volta ao tema e modo originais do Lumen.
+          </p>
         </div>
       </div>
     </div>

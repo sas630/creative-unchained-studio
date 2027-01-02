@@ -2206,8 +2206,9 @@ html[data-dim="true"] body::after {
   z-index: 9999;
   pointer-events: none;
   background: #000;
-  /* Trava de segurança: o véu nunca passa de 85%, então a tela nunca fica ilegível. */
-  opacity: min(calc(var(--dim-opacity, 0) * var(--dim-scale, 1)), 0.85);
+  /* Trava de segurança: o véu nunca passa do teto do perfil (--dim-cap),
+     então a tela nunca fica ilegível nem em intensidade máxima. */
+  opacity: min(calc(var(--dim-opacity, 0) * var(--dim-scale, 1)), var(--dim-cap, 0.7));
   transition: opacity 0.4s ease;
 }
 
@@ -2218,18 +2219,24 @@ html[data-dim="true"][data-dim-profile="light"] body::after {
 
 html[data-dim-profile="light"] {
   --dim-scale: 1;
+  /* Temas claros têm teto mais baixo: em 100% o véu fica em 60%,
+     escuro o bastante para a noite e sempre legível. */
+  --dim-cap: 0.6;
 }
 
 html[data-dim-profile="dark"] {
   --dim-scale: 0.45;
+  --dim-cap: 0.7;
 }
 
 html[data-dim-profile="midnight"] {
   --dim-scale: 0.15;
+  --dim-cap: 0.7;
 }
 
 html[data-dim-profile="custom"] {
   --dim-scale: 0.6;
+  --dim-cap: 0.7;
 }
 
 html[data-dim="false"] body::after {

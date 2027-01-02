@@ -35,6 +35,7 @@ const COLORS_BY_FX: Record<
   waves: { tint: "#7fc4d8", glow: "#b8e6f0" },
   ember: { tint: "#f0a35e", glow: "#ff8c3a" },
   leaves: { tint: "#a8c89a", glow: "#d8e8c8" },
+  glass: { tint: "#aebfd6", glow: "#e8f1fb" },
 };
 
 export function ambientFxKindFor(theme: ThemeId): AmbientFxKind {
