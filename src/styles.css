@@ -376,15 +376,16 @@
 [data-appearance="candycore"],
 [data-appearance="cutecore"],
 [data-appearance="decora-core"] {
-  --theme-bg: oklch(0.96 0.035 350);
+  /* Rosa acalorado: fundo menos ofuscante e rosa/bordas mais gentis na leitura longa. */
+  --theme-bg: oklch(0.94 0.022 350);
   --theme-ink: oklch(0.28 0.06 335);
-  --theme-card: oklch(0.99 0.018 350);
-  --theme-primary: oklch(0.58 0.18 345);
+  --theme-card: oklch(0.98 0.012 350);
+  --theme-primary: oklch(0.55 0.13 345);
   --theme-on-primary: oklch(0.99 0.01 350);
-  --theme-secondary: oklch(0.88 0.08 340);
-  --theme-border: oklch(0.68 0.12 340);
-  --bubble-user: oklch(0.86 0.1 345);
-  --bubble-assistant: oklch(0.93 0.04 240);
+  --theme-secondary: oklch(0.87 0.055 340);
+  --theme-border: oklch(0.66 0.09 340);
+  --bubble-user: oklch(0.85 0.07 345);
+  --bubble-assistant: oklch(0.93 0.03 240);
   --bubble-radius: 14px;
   --bubble-shadow: 2px 3px 0 color-mix(in oklab, var(--border) 60%, transparent);
 }
@@ -392,17 +393,18 @@
 [data-appearance="heiseiretro-core"],
 [data-appearance="webcore"],
 [data-appearance="galaxy-2016"] {
-  --theme-bg: oklch(0.2 0.04 250);
-  --theme-ink: oklch(0.96 0.02 90);
-  --theme-card: oklch(0.27 0.05 255);
-  --theme-primary: oklch(0.76 0.16 75);
+  /* Azul + dourado: dourado menos intenso e brilho dos balões mais discreto. */
+  --theme-bg: oklch(0.2 0.035 250);
+  --theme-ink: oklch(0.95 0.015 90);
+  --theme-card: oklch(0.27 0.045 255);
+  --theme-primary: oklch(0.74 0.11 75);
   --theme-on-primary: oklch(0.18 0.04 250);
-  --theme-secondary: oklch(0.36 0.08 250);
-  --theme-border: oklch(0.56 0.12 230);
-  --bubble-user: oklch(0.36 0.1 250);
-  --bubble-assistant: oklch(0.3 0.08 280);
+  --theme-secondary: oklch(0.36 0.06 250);
+  --theme-border: oklch(0.55 0.09 230);
+  --bubble-user: oklch(0.36 0.08 250);
+  --bubble-assistant: oklch(0.3 0.06 280);
   --bubble-radius: 4px;
-  --bubble-shadow: 0 0 12px color-mix(in oklab, var(--primary) 20%, transparent);
+  --bubble-shadow: 0 0 10px color-mix(in oklab, var(--primary) 12%, transparent);
 }
 
 [data-appearance="cottagore-core"],
@@ -418,7 +420,7 @@
   --theme-on-primary: oklch(0.98 0.02 125);
   --theme-secondary: oklch(0.82 0.08 115);
   --theme-border: oklch(0.58 0.1 135);
-  --bubble-user: oklch(0.78 0.1 125);
+  --bubble-user: oklch(0.78 0.07 125);
   --bubble-assistant: oklch(0.91 0.04 80);
   --bubble-radius: 18px;
 }
@@ -428,15 +430,16 @@
 [data-appearance="frutiger-aero"],
 [data-appearance="poolrooms"],
 [data-appearance="hopecore"] {
-  --theme-bg: oklch(0.94 0.035 210);
-  --theme-ink: oklch(0.24 0.055 220);
-  --theme-card: oklch(0.99 0.01 210);
-  --theme-primary: oklch(0.53 0.14 205);
+  /* Ciano: sem o branco azulado estourado; azul do balão mais suave. */
+  --theme-bg: oklch(0.93 0.018 210);
+  --theme-ink: oklch(0.24 0.05 220);
+  --theme-card: oklch(0.98 0.008 210);
+  --theme-primary: oklch(0.5 0.1 205);
   --theme-on-primary: oklch(0.98 0.015 210);
-  --theme-secondary: oklch(0.82 0.1 195);
-  --theme-border: oklch(0.57 0.1 205);
-  --bubble-user: oklch(0.78 0.11 200);
-  --bubble-assistant: oklch(0.98 0.01 210);
+  --theme-secondary: oklch(0.83 0.06 195);
+  --theme-border: oklch(0.57 0.08 205);
+  --bubble-user: oklch(0.79 0.07 200);
+  --bubble-assistant: oklch(0.97 0.008 210);
   --bubble-radius: 12px;
 }
 
@@ -445,17 +448,25 @@
 [data-appearance="scenecore"],
 [data-appearance="cybercore"],
 [data-appearance="arcadecore"] {
-  --theme-bg: oklch(0.16 0.035 285);
-  --theme-ink: oklch(0.96 0.03 170);
-  --theme-card: oklch(0.23 0.06 285);
-  --theme-primary: oklch(0.78 0.2 170);
+  /* Neon: cara de neon sem arder — verde-água e roxo acalmados, sombra discreta. */
+  --theme-bg: oklch(0.16 0.025 285);
+  --theme-ink: oklch(0.93 0.018 170);
+  --theme-card: oklch(0.23 0.045 285);
+  --theme-primary: oklch(0.72 0.12 170);
   --theme-on-primary: oklch(0.13 0.03 285);
-  --theme-secondary: oklch(0.31 0.12 300);
-  --theme-border: oklch(0.57 0.18 170);
-  --bubble-user: oklch(0.29 0.12 300);
-  --bubble-assistant: oklch(0.22 0.08 190);
+  --theme-secondary: oklch(0.3 0.07 300);
+  --theme-border: oklch(0.5 0.1 170);
+  --bubble-user: oklch(0.28 0.07 300);
+  --bubble-assistant: oklch(0.23 0.05 190);
   --bubble-radius: 3px;
-  --bubble-shadow: 3px 3px 0 oklch(0.68 0.2 85);
+  --bubble-shadow: 3px 3px 0 color-mix(in oklab, var(--border) 55%, transparent);
+}
+
+/* Variações leves nos pares com nome repetido: mesma família, matiz própria. */
+[data-appearance="glitch-core"] {
+  --theme-primary: oklch(0.72 0.12 185);
+  --theme-secondary: oklch(0.3 0.07 330);
+  --bubble-user: oklch(0.28 0.07 330);
 }
 
 [data-appearance="weird-core"],
@@ -466,7 +477,7 @@
   --theme-bg: oklch(0.17 0.018 80);
   --theme-ink: oklch(0.94 0.025 75);
   --theme-card: oklch(0.24 0.025 70);
-  --theme-primary: oklch(0.7 0.15 55);
+  --theme-primary: oklch(0.7 0.12 55);
   --theme-on-primary: oklch(0.16 0.02 70);
   --theme-secondary: oklch(0.34 0.05 70);
   --theme-border: oklch(0.56 0.08 55);
@@ -475,21 +486,36 @@
   --bubble-radius: 2px;
 }
 
+[data-appearance="weird-core"] {
+  --theme-primary: oklch(0.7 0.12 40);
+  --theme-border: oklch(0.56 0.08 40);
+}
+
 [data-appearance="angel-core"],
 [data-appearance="angelcore"],
 [data-appearance="dream-core"],
 [data-appearance="dreamcore"],
 [data-appearance="animecore"] {
-  --theme-bg: oklch(0.94 0.025 260);
+  --theme-bg: oklch(0.94 0.02 260);
   --theme-ink: oklch(0.26 0.045 255);
-  --theme-card: oklch(0.99 0.012 270);
-  --theme-primary: oklch(0.61 0.13 250);
+  --theme-card: oklch(0.99 0.01 270);
+  --theme-primary: oklch(0.61 0.11 250);
   --theme-on-primary: oklch(0.98 0.01 260);
-  --theme-secondary: oklch(0.85 0.07 275);
-  --theme-border: oklch(0.62 0.1 260);
-  --bubble-user: oklch(0.82 0.09 250);
-  --bubble-assistant: oklch(0.96 0.018 270);
+  --theme-secondary: oklch(0.85 0.055 275);
+  --theme-border: oklch(0.62 0.08 260);
+  --bubble-user: oklch(0.82 0.07 250);
+  --bubble-assistant: oklch(0.96 0.014 270);
   --bubble-radius: 16px;
+}
+
+[data-appearance="angel-core"] {
+  --theme-primary: oklch(0.61 0.11 275);
+  --bubble-user: oklch(0.82 0.07 275);
+}
+
+[data-appearance="dream-core"] {
+  --theme-bg: oklch(0.93 0.028 240);
+  --bubble-user: oklch(0.82 0.07 240);
 }
 
 [data-appearance="dark-academy"] {
