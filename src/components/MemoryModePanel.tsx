@@ -172,6 +172,7 @@ export function MemoryModePanel({ chatId, messages }: { chatId: string; messages
         chatId,
         messages,
         existing: (memories.data ?? []).map((m) => ({
+          id: m.id,
           subject: m.subject,
           detail: m.detail,
           content: m.content,

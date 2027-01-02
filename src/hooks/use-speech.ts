@@ -22,6 +22,8 @@ export type SpeechState = {
 };
 const IDLE: SpeechState = { id: null, phase: "idle", chunk: 0, total: 0, source: "google" };
 
+class QuotaError extends Error {}
+
 export function useSpeech(keys: string, options: VoiceOptions) {
   const [state, setState] = useState<SpeechState>(IDLE);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -218,11 +220,8 @@ export function useSpeech(keys: string, options: VoiceOptions) {
       const count = new Set(keys.split(/[\s,;]+/).filter(Boolean)).size;
       const keyPositions = keyRotation.current.select(count, offset);
       if (!keyPositions.length) {
-        // As chaves falhadas ficam de quarentena por 1 minuto; se TODAS estão nela, é cota diária.
-        toast.message(
-          "As chaves do Google esgotaram a cota de hoje. Usando a voz do aparelho — as vozes do Google recarregam por volta de meia-noite, horário do Pacífico.",
-        );
-        throw new Error("As chaves estão temporariamente sem cota.");
+        // Chaves em quarentena longa = cota diária: voz do aparelho já, sem esperar o prazo.
+        throw new QuotaError();
       }
       // AbortSignal.any/timeout não existem em navegadores mais antigos.
       const controller = new AbortController();
@@ -254,7 +253,10 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         keyRotation.current.failed(failures);
         if (!response.ok) {
           await response.body?.cancel();
-          throw new Error("Google indisponível");
+          // 424 com todas as chaves marcadas = cota diária do Google esgotada.
+          const exhausted = response.status === 424 && keyRotation.current.quarantined() >= count;
+          if (exhausted) keyRotation.current.exhaust(keyPositions);
+          throw exhausted ? new QuotaError() : new Error("Google indisponível");
         }
         const blob = await response.blob();
         if (!ticket.current()) throw new Error("Cancelado");
@@ -344,7 +346,7 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         }
         release.current = null;
         audioRef.current = null;
-      } catch {
+      } catch (e) {
         if (!ticket.current()) return;
         release.current?.();
         release.current = null;
@@ -352,9 +354,14 @@ export function useSpeech(keys: string, options: VoiceOptions) {
         audioRef.current = null;
         nextAudioRef.current = null;
         setDucked(false);
-        if (await device(chunks.slice(index).join(" ")))
-          toast.message("Usando a voz pt-BR do aparelho; Google indisponível.");
-        else {
+        const quotaError = e instanceof QuotaError;
+        if (await device(chunks.slice(index).join(" "))) {
+          toast.message(
+            quotaError
+              ? "As chaves do Google esgotaram a cota de hoje. Usando a voz do aparelho — as vozes do Google recarregam por volta de meia-noite, horário do Pacífico."
+              : "Usando a voz pt-BR do aparelho; Google indisponível.",
+          );
+        } else {
           setState(IDLE);
           toast.error("A voz do Google demorou ou falhou. Tente novamente.");
         }

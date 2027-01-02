@@ -56,6 +56,14 @@ describe("single voice session and reuse", () => {
     expect(rotation.select(2, 1001)).toEqual([]);
     expect(rotation.select(2, 61001)).toEqual([0, 1]);
   });
+  it("keeps daily-quota keys out of the pool for hours and reports the quarantine size", () => {
+    const rotation = new VoiceKeyRotation();
+    rotation.exhaust([0, 1], 1000);
+    expect(rotation.quarantined()).toBe(2);
+    expect(rotation.select(2, 1001)).toEqual([]);
+    expect(rotation.select(2, 1000 + 60 * 60_000)).toEqual([]);
+    expect(rotation.select(2, 1000 + 4 * 60 * 60_000 + 1)).toEqual([0, 1]);
+  });
   it("moves beyond failed key pairs without increasing the two-call budget", () => {
     const rotation = new VoiceKeyRotation();
     expect(rotation.reserve(5)).toBe(0);

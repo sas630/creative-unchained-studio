@@ -471,6 +471,7 @@ function ChatSurface({
           chatId,
           messages: messages.map((m) => ({ role: m.role, content: textOf(m) })),
           existing: (memoriesQuery.data ?? []).map((m) => ({
+            id: m.id,
             subject: m.subject,
             detail: m.detail,
             content: m.content,

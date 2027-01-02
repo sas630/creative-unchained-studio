@@ -9,9 +9,18 @@ export function speechAction(active: boolean, phase: "idle" | "loading" | "playi
 export class VoiceKeyRotation {
   private offset = 0;
   private unavailable = new Map<number, number>();
+  /** Daily-quota keys sit out for hours so the next tap dials the device voice at once. */
+  exhaust(indices: number[], now = Date.now()) {
+    for (const index of indices)
+      if (Number.isSafeInteger(index) && index >= 0) this.unavailable.set(index, now + 4 * 60 * 60_000);
+  }
   failed(indices: number[], now = Date.now()) {
     for (const index of indices)
       if (Number.isSafeInteger(index) && index >= 0) this.unavailable.set(index, now + 60_000);
+  }
+  /** Keys currently in quarantine. */
+  quarantined() {
+    return this.unavailable.size;
   }
   select(count: number, now = Date.now()) {
     const start = this.reserve(count);
