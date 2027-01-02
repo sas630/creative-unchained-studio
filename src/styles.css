@@ -2206,7 +2206,8 @@ html[data-dim="true"] body::after {
   z-index: 9999;
   pointer-events: none;
   background: #000;
-  opacity: calc(var(--dim-opacity, 0) * var(--dim-scale, 1));
+  /* Trava de segurança: o véu nunca passa de 85%, então a tela nunca fica ilegível. */
+  opacity: min(calc(var(--dim-opacity, 0) * var(--dim-scale, 1)), 0.85);
   transition: opacity 0.4s ease;
 }
 
